@@ -1,0 +1,86 @@
+[
+  {
+    "id": 1,
+    "name": "Public Administration"
+  },
+  {
+    "id": 2,
+    "name": "Policy Analysis"
+  },
+  {
+    "id": 3,
+    "name": "Open Data"
+  },
+  {
+    "id": 4,
+    "name": "Digital Government"
+  },
+  {
+    "id": 10,
+    "name": "Digital Strategy"
+  },
+  {
+    "id": 11,
+    "name": "eGovernment"
+  },
+  {
+    "id": 12,
+    "name": "Interoperability"
+  },
+  {
+    "id": 13,
+    "name": "Artificial Intelligence"
+  },
+  {
+    "id": 14,
+    "name": "Data Governance"
+  },
+  {
+    "id": 15,
+    "name": "AI Governance"
+  },
+  {
+    "id": 16,
+    "name": "Public Service Reform"
+  },
+  {
+    "id": 17,
+    "name": "Civil Service"
+  },
+  {
+    "id": 18,
+    "name": "Public Service Transformation"
+  },
+  {
+    "id": 19,
+    "name": "Workforce Planning"
+  },
+  {
+    "id": 20,
+    "name": "Public Expenditure"
+  },
+  {
+    "id": 21,
+    "name": "Local Government"
+  },
+  {
+    "id": 22,
+    "name": "Citizen Engagement"
+  },
+  {
+    "id": 23,
+    "name": "Public Procurement"
+  },
+  {
+    "id": 24,
+    "name": "Regulation"
+  },
+  {
+    "id": 25,
+    "name": "Records Management"
+  },
+  {
+    "id": 26,
+    "name": "Open Government"
+  }
+]

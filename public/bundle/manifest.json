@@ -1,0 +1,728 @@
+{
+  "schema": "compiled-intelligence.bundle.v1",
+  "application": {
+    "id": "ipa-library",
+    "name": "IPA Library"
+  },
+  "application_revision": "d6d046a45b492a79d34fd519656185890809c622",
+  "compiler_version": "ipa-compiler/1",
+  "bundle_version": "1.0.0",
+  "compiled_at": "2026-12-13T17:40:07.537067+00:00",
+  "profile": "public-demo",
+  "corpus_fingerprint": "55f1fdcc31639bac72433638f86d9b20078f51a8b85060a48b2ff2e952a283a4",
+  "export_policy": {
+    "fail_closed": true,
+    "rule": "published AND non-private AND explicit redistributable licence AND checksum",
+    "decisions": [
+      {
+        "document_id": 32,
+        "title": "National Digital Strategy",
+        "license": "CC BY 4.0 (Irish PSI licence)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 33,
+        "title": "eGovernment Strategy 2017-2020",
+        "license": "CC BY 4.0 (Irish PSI licence)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 34,
+        "title": "Connecting Government 2030: A Digital and ICT Strategy for Ireland's Public Service",
+        "license": "CC BY 4.0 (Irish PSI licence)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 35,
+        "title": "Digital Ireland: National Digital and AI Strategy 2030",
+        "license": "CC BY 4.0 (Irish PSI licence)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 36,
+        "title": "Digital Decade Policy Programme: Ireland's National Strategic Roadmap",
+        "license": "CC BY 4.0 (Irish PSI licence)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 37,
+        "title": "Digital Decade 2025: Ireland Country Report",
+        "license": "CC BY 4.0 (Irish PSI licence)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 38,
+        "title": "Public Service ICT Strategy",
+        "license": "CC BY 4.0 (Irish PSI licence)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 39,
+        "title": "Harnessing Digital: The Digital Ireland Framework",
+        "license": "CC BY 4.0 (Irish PSI licence)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 40,
+        "title": "Interim Guidelines for Use of AI in the Public Service",
+        "license": "CC BY 4.0 (Irish PSI licence)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 41,
+        "title": "Guidelines for the Responsible Use of AI in the Public Service",
+        "license": "CC BY 4.0 (Irish PSI licence)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 42,
+        "title": "National AI Strategy Refresh 2024",
+        "license": "CC BY 4.0 (Irish PSI licence)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 43,
+        "title": "AI Advisory Council Recommendations: Helping to Shape Ireland's AI Future",
+        "license": "CC BY 4.0 (Irish PSI licence)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 44,
+        "title": "National Artificial Intelligence Strategy for Ireland",
+        "license": "CC BY 4.0 (Irish PSI licence)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 45,
+        "title": "Open Data Strategy",
+        "license": "CC BY 4.0 (Irish PSI licence)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 46,
+        "title": "Open Data Strategy 2017-2022",
+        "license": "CC BY 4.0 (Irish PSI licence)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 50,
+        "title": "Public Service Data Strategy 2019-2023",
+        "license": "CC BY 4.0 (Irish PSI licence)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 64,
+        "title": "Public Service Data Strategy 2030",
+        "license": "CC BY 4.0 (Irish PSI licence)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 71,
+        "title": "Data Governance Board Annual Report 2023",
+        "license": "CC BY 4.0 (Irish PSI licence)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 72,
+        "title": "Data Governance Board Annual Report 2024",
+        "license": "CC BY 4.0 (Irish PSI licence)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 78,
+        "title": "Creating Value through Open Data",
+        "license": "CC BY 4.0 (Irish PSI licence)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 80,
+        "title": "Civil Service Renewal 2030 Strategy: Building on our Strengths",
+        "license": "CC BY 4.0 (Irish PSI licence)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 81,
+        "title": "Better Public Services: Public Service Transformation 2030 Strategy",
+        "license": "CC BY 4.0 (Irish PSI licence)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 82,
+        "title": "Strengthening Public Services: Public Service Agreement 2026-2029",
+        "license": "CC BY 4.0 (Irish PSI licence)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 83,
+        "title": "Public Service Performance Report 2025",
+        "license": "CC BY 4.0 (Irish PSI licence)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 84,
+        "title": "Our Public Service 2020: Strategic Workforce Planning Guide",
+        "license": "CC BY 4.0 (Irish PSI licence)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 85,
+        "title": "Shaping the Future of Work in the Civil Service in Ireland",
+        "license": "CC BY 4.0 (Irish PSI licence)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 86,
+        "title": "People Strategy 2025-2028",
+        "license": "CC BY 4.0 (Irish PSI licence)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 87,
+        "title": "2024 Expenditure Report",
+        "license": "CC BY 4.0 (Irish PSI licence)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 88,
+        "title": "Project Ireland 2040 Annual Report 2024",
+        "license": "CC BY 4.0 (Irish PSI licence)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 89,
+        "title": "Public Service Agreement 2024-2026 Progress Report September 2025",
+        "license": "CC BY 4.0 (Irish PSI licence)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 90,
+        "title": "Putting People First: Action Programme for Effective Local Government",
+        "license": "CC BY 4.0 (Irish PSI licence)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 91,
+        "title": "Local Democracy Taskforce: Final Report",
+        "license": "CC BY 4.0 (Irish PSI licence)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 92,
+        "title": "A Guide for Inclusive Community Engagement in Local Planning and Decision Making",
+        "license": "CC BY 4.0 (Irish PSI licence)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 93,
+        "title": "Public Procurement Guidelines for Goods and Services 2023",
+        "license": "CC BY 4.0 (Irish PSI licence)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 94,
+        "title": "Strategic Public Procurement Roadmap",
+        "license": "CC BY 4.0 (Irish PSI licence)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 95,
+        "title": "Regulatory Impact Analysis Guidelines",
+        "license": "CC BY 4.0 (Irish PSI licence)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 96,
+        "title": "Better Regulation White Paper",
+        "license": "CC BY 4.0 (Irish PSI licence)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 97,
+        "title": "Report of the Steering Group on Local Authority Records and Archives",
+        "license": "CC BY 4.0 (Irish PSI licence)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 98,
+        "title": "Ireland's Open Government Partnership National Action Plan 2016-2018",
+        "license": "CC BY 4.0 (Irish PSI licence)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 111,
+        "title": "Synthetic Brief: Open Data Policy Framework",
+        "license": "CC-BY-4.0 (demonstration)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 112,
+        "title": "Synthetic Brief: Records Management in Public Administration",
+        "license": "CC-BY-4.0 (demonstration)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 113,
+        "title": "Synthetic Brief: Digital Service Delivery Standards",
+        "license": "CC-BY-4.0 (demonstration)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      }
+    ],
+    "exported_documents": 42,
+    "excluded_documents": []
+  },
+  "documents": [
+    {
+      "id": 32,
+      "title": "National Digital Strategy",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (Irish PSI licence)",
+      "checksum": "d64fa2b42ebad00fe47f96c4aa658ea2978406cbca102d0f66f935a2abe42e12"
+    },
+    {
+      "id": 33,
+      "title": "eGovernment Strategy 2017-2020",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (Irish PSI licence)",
+      "checksum": "69925702257387667ecb4e53d671a145d10334b9c06c123dd780d3b9340591cd"
+    },
+    {
+      "id": 34,
+      "title": "Connecting Government 2030: A Digital and ICT Strategy for Ireland's Public Service",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (Irish PSI licence)",
+      "checksum": "54659c16df8e7b86b599575786fe96f6f613bc874353da1cf66555b4be9c3574"
+    },
+    {
+      "id": 35,
+      "title": "Digital Ireland: National Digital and AI Strategy 2030",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (Irish PSI licence)",
+      "checksum": "69f09d2ec7f56fd708a05c14e6b8e8295c4682008695eaf83858ce1093ba107e"
+    },
+    {
+      "id": 36,
+      "title": "Digital Decade Policy Programme: Ireland's National Strategic Roadmap",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (Irish PSI licence)",
+      "checksum": "c0a2e20d1868deb3388f421ddc1feef8328c56bfa10b7943ca65e9c18f739ac1"
+    },
+    {
+      "id": 37,
+      "title": "Digital Decade 2025: Ireland Country Report",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (Irish PSI licence)",
+      "checksum": "04855856a809f2c7cb118f4f21f7ca4939e8cc50e35532628f8f48c6486ab143"
+    },
+    {
+      "id": 38,
+      "title": "Public Service ICT Strategy",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (Irish PSI licence)",
+      "checksum": "d737b490ed8b136a3bad7e3efa182421b4b27f485f608b7fc4c5bd42c19aa6ac"
+    },
+    {
+      "id": 39,
+      "title": "Harnessing Digital: The Digital Ireland Framework",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (Irish PSI licence)",
+      "checksum": "7efa7bd5ec46ae08f27da1e6cc0d5d7ff3a42e1af82ff80ed2925b087d4e5b14"
+    },
+    {
+      "id": 40,
+      "title": "Interim Guidelines for Use of AI in the Public Service",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (Irish PSI licence)",
+      "checksum": "d326d271364c0b217dc0ca653019959d24ebab2b71c413e9561aee899ee3b15c"
+    },
+    {
+      "id": 41,
+      "title": "Guidelines for the Responsible Use of AI in the Public Service",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (Irish PSI licence)",
+      "checksum": "c064ed658f89714c73d27db5c473ad257af2395312e421d841e971ff24f8fc82"
+    },
+    {
+      "id": 42,
+      "title": "National AI Strategy Refresh 2024",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (Irish PSI licence)",
+      "checksum": "cb13bd4abc00518bf7bddb6c24688ceb2771eeb8927dd38df4a9818a58bc2d03"
+    },
+    {
+      "id": 43,
+      "title": "AI Advisory Council Recommendations: Helping to Shape Ireland's AI Future",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (Irish PSI licence)",
+      "checksum": "78a5d98efe3cee2678bdd0fddfcb94bcc6c3b386056cd965ca79652c035c8914"
+    },
+    {
+      "id": 44,
+      "title": "National Artificial Intelligence Strategy for Ireland",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (Irish PSI licence)",
+      "checksum": "fc779d083c22459b045aaca3b6c1c884bbc5fe8b350d8e866d5bf640aaf88d42"
+    },
+    {
+      "id": 45,
+      "title": "Open Data Strategy",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (Irish PSI licence)",
+      "checksum": "a57f64920684e588dd7346da0be562a2247ceafd3cbfdf4b68d0639dd66b0e07"
+    },
+    {
+      "id": 46,
+      "title": "Open Data Strategy 2017-2022",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (Irish PSI licence)",
+      "checksum": "f5469e9287eae2f3999ac411ecf615fbf8e4f7eebbae402a28e8aaceac91763e"
+    },
+    {
+      "id": 50,
+      "title": "Public Service Data Strategy 2019-2023",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (Irish PSI licence)",
+      "checksum": "9d609b76221200d982df4bd9eadb191a75e1b303720d161ad7b640231ba3c1d0"
+    },
+    {
+      "id": 64,
+      "title": "Public Service Data Strategy 2030",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (Irish PSI licence)",
+      "checksum": "72a24d271b5847558d42396a0f37d1b64d14f9a6c7012e51a7e2645f8cbbc345"
+    },
+    {
+      "id": 71,
+      "title": "Data Governance Board Annual Report 2023",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (Irish PSI licence)",
+      "checksum": "bf587015e34483d8b7e6f58820f3f7187bd388155d0f7f2d24441b5e68c4efe9"
+    },
+    {
+      "id": 72,
+      "title": "Data Governance Board Annual Report 2024",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (Irish PSI licence)",
+      "checksum": "c649cef69170abb1dd262f80e185260a45befd4fa05b35b45b23e6912ba5a976"
+    },
+    {
+      "id": 78,
+      "title": "Creating Value through Open Data",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (Irish PSI licence)",
+      "checksum": "a441cc8d53cc8d76ae279a4b619d0bad406966f38a3125e95c1b7198f9047385"
+    },
+    {
+      "id": 80,
+      "title": "Civil Service Renewal 2030 Strategy: Building on our Strengths",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (Irish PSI licence)",
+      "checksum": "adc0e7b90bf8cd56ef803a4a4ae3329b8fed56403068c1bb744653f30efe82de"
+    },
+    {
+      "id": 81,
+      "title": "Better Public Services: Public Service Transformation 2030 Strategy",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (Irish PSI licence)",
+      "checksum": "78b7dfee4709bc66bc4e8ecbfc191654cba408dcc8f7fbc5cd8557c6702fa27e"
+    },
+    {
+      "id": 82,
+      "title": "Strengthening Public Services: Public Service Agreement 2026-2029",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (Irish PSI licence)",
+      "checksum": "6d3f5492d3c5619d6d124df52fb28f501936ebf54027b55aff846feb367adb2e"
+    },
+    {
+      "id": 83,
+      "title": "Public Service Performance Report 2025",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (Irish PSI licence)",
+      "checksum": "04253e27451fc40f7e17593fe55f4737733c735abf45416f74aa94f7b574201c"
+    },
+    {
+      "id": 84,
+      "title": "Our Public Service 2020: Strategic Workforce Planning Guide",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (Irish PSI licence)",
+      "checksum": "b792efd20b9b98fb92f07110610ef84a8d2fb024295b081b888f66a00be1a258"
+    },
+    {
+      "id": 85,
+      "title": "Shaping the Future of Work in the Civil Service in Ireland",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (Irish PSI licence)",
+      "checksum": "b8fda7eacc9390805f0af7ae9abb92042dc49db5adcdd07ac6bbcc382463bf38"
+    },
+    {
+      "id": 86,
+      "title": "People Strategy 2025-2028",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (Irish PSI licence)",
+      "checksum": "1fa8b7115732be6ed846f5137d9755d29e10e45f3aa07ed6292612f58a49acf2"
+    },
+    {
+      "id": 87,
+      "title": "2024 Expenditure Report",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (Irish PSI licence)",
+      "checksum": "4d76ab383c59660aac09a174cabbb289c530ed8fdef7a17ae27d6de3535c2f87"
+    },
+    {
+      "id": 88,
+      "title": "Project Ireland 2040 Annual Report 2024",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (Irish PSI licence)",
+      "checksum": "e1d12122e41a49ff56804ae5ad30c6f36b79a9a7b7be5f7ea06edc40440a6359"
+    },
+    {
+      "id": 89,
+      "title": "Public Service Agreement 2024-2026 Progress Report September 2025",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (Irish PSI licence)",
+      "checksum": "23f8f09c142e1974876ae0833929623bf77b937da10538d2f5fa4f26b381bec0"
+    },
+    {
+      "id": 90,
+      "title": "Putting People First: Action Programme for Effective Local Government",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (Irish PSI licence)",
+      "checksum": "ed1f224adf6152f645b27a90d2f74a8cb5093010723adfcc4f864868a8b84199"
+    },
+    {
+      "id": 91,
+      "title": "Local Democracy Taskforce: Final Report",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (Irish PSI licence)",
+      "checksum": "c1c20228758085be1d3592e9cb578056402e7760a8451232507f82e895e820f2"
+    },
+    {
+      "id": 92,
+      "title": "A Guide for Inclusive Community Engagement in Local Planning and Decision Making",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (Irish PSI licence)",
+      "checksum": "4e2197ceaf14978b24327e4f5897c603679e9cfee31204170b67cb95ba5fc94b"
+    },
+    {
+      "id": 93,
+      "title": "Public Procurement Guidelines for Goods and Services 2023",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (Irish PSI licence)",
+      "checksum": "5411ada43112f4f2aeadf7393fb3c090d3e4bed545a9b2f26d30981e7bc29f0a"
+    },
+    {
+      "id": 94,
+      "title": "Strategic Public Procurement Roadmap",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (Irish PSI licence)",
+      "checksum": "ce0d5a28a695135ec080e856df3e47de3ee97c7d33112052d89876b446e249c1"
+    },
+    {
+      "id": 95,
+      "title": "Regulatory Impact Analysis Guidelines",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (Irish PSI licence)",
+      "checksum": "70ad2f688a05c862df10d1b7531f9ff4273ce27d731cce06c951639e5660469d"
+    },
+    {
+      "id": 96,
+      "title": "Better Regulation White Paper",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (Irish PSI licence)",
+      "checksum": "7319819e3736d9f63f0177bc2770df240c578921952ab528b7e01cb82095e3e6"
+    },
+    {
+      "id": 97,
+      "title": "Report of the Steering Group on Local Authority Records and Archives",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (Irish PSI licence)",
+      "checksum": "6ab4d48ff0aa27665febcc9868eec2a124258124543dbf0229be2fdd3b7d7eee"
+    },
+    {
+      "id": 98,
+      "title": "Ireland's Open Government Partnership National Action Plan 2016-2018",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (Irish PSI licence)",
+      "checksum": "1017f1ad4bc8dd57ee5f43d3664d1d3d38e985e1bc0eec356f2000ee00ad18ff"
+    },
+    {
+      "id": 111,
+      "title": "Synthetic Brief: Open Data Policy Framework",
+      "state": "published",
+      "private": false,
+      "license": "CC-BY-4.0 (demonstration)",
+      "checksum": "4b7736a7e10ea3b93f22a5d87b47f4b5b3c4266c0963410e6a5f5b4f5e81d2d6"
+    },
+    {
+      "id": 112,
+      "title": "Synthetic Brief: Records Management in Public Administration",
+      "state": "published",
+      "private": false,
+      "license": "CC-BY-4.0 (demonstration)",
+      "checksum": "c2ff5fdd0f5df61a34454ca7a6a45bddc6781fc802802e05eb3f2e674dc73dcc"
+    },
+    {
+      "id": 113,
+      "title": "Synthetic Brief: Digital Service Delivery Standards",
+      "state": "published",
+      "private": false,
+      "license": "CC-BY-4.0 (demonstration)",
+      "checksum": "8a028ee26b610383457e9f2870ed29c5be21973eafb0be360948f03e7d0f3567"
+    }
+  ],
+  "passage_manifest": {
+    "file": "library/passages.json",
+    "count": 5790,
+    "documents": 42
+  },
+  "embeddings": {
+    "file": "library/embeddings.f32",
+    "model": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "dimension": 384,
+    "dtype": "float32",
+    "byte_order": "little-endian",
+    "normalisation": "L2",
+    "count": 5790,
+    "stride_bytes": 1536,
+    "description": "Row-major passage embeddings in embedding_index order."
+  },
+  "search": {
+    "mode": "keyword_then_optional_semantic",
+    "tokenizer": "browser-lowercase-unigram-bigram",
+    "exact_vector_search": true,
+    "dimension": 384
+  },
+  "capabilities": {
+    "supported": [
+      "browse_documents",
+      "keyword_search",
+      "passage_retrieval",
+      "extractive_research",
+      "workspace_persistence",
+      "markdown_export",
+      "json_export"
+    ],
+    "experimental": [
+      "browser_managed_ai"
+    ],
+    "unavailable_in_this_release": [
+      "browser_query_embeddings",
+      "semantic_search",
+      "webmcp_tools"
+    ],
+    "notes": [
+      "Browser-managed AI is capability-detected and requires explicit user activation.",
+      "Document embeddings are precomputed; no query embedding model is shipped in this release."
+    ]
+  },
+  "runtime_requirements": {
+    "backend_required": false,
+    "database_required": false,
+    "https_recommended": true,
+    "javascript": true
+  },
+  "attribution": {
+    "publisher": "Government of Ireland documents are attributed per document.",
+    "licenses": [
+      "CC BY 4.0 (Irish PSI licence)",
+      "CC-BY-4.0 (demonstration)"
+    ],
+    "primary_source": "IPA Library public corpus"
+  },
+  "evaluation_evidence": {
+    "note": "Historical IPA Library evaluation results are referenced, not re-executed in this compiled edition.",
+    "documents": [
+      "docs/QUALIFICATION_09D_02.md",
+      "docs/SMALL_MODEL_RESEARCH.md"
+    ]
+  },
+  "checksums": {
+    "library/authors.json": "2def741a81a9806e1292f85ef94cd93a917f6ba8793900061b6428a09f87b6f7",
+    "library/collections.json": "436b3a15d666b3c66ae1b27bbc0b23d78fe795caa673cfb14feb91f86e805baa",
+    "library/documents.json": "6ec34e4b3ac94cfb58d2bb808ea8c1275c39d759cc2ef9d8b7695b0c22b478b3",
+    "library/embeddings.f32": "3ca636dcd324c16cfaafca3878901a15ff23a04a20266ad63edfb0cf43636412",
+    "library/passages.json": "054f404b03b8c89d1b731a347a92f3267be1fe5b72fa2924ef17c3f8013be261",
+    "library/subjects.json": "f235071d687f00872b646cee046e205f1e1b1ef2edb87918dc887b323bee45e5"
+  }
+}
