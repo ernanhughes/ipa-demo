@@ -28,4 +28,4 @@ release/rollback/
 release/.validate/
 
 
-release/ipa-demo-v*/\n
+release/ipa-demo-v*/
