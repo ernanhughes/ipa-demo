@@ -1,51 +1,54 @@
 # Browser AI Runtime
 
-Implementation: `src/lib/browserAI.ts`.
+Implementation: `src/lib/browserAI.ts`, `src/lib/embeddings.ts`, `src/workers/embedding.worker.ts`, `src/lib/observability.ts`.
 
-## Capability detection
+## 1. Two distinct mechanisms
 
-The adapter looks for the browser-managed Prompt API (`LanguageModel`, or
-`ai.languageModel`). It calls `availability()` and maps the result:
+| Mechanism | Learned component | Who manages it | Status |
+|---|---|---|---|
+| Browser embedding inference | BGE-small ONNX (q8) | The application, running in a Web Worker via ONNX Runtime Web | Implemented and executed |
+| Browser-managed generative AI | Browser's own model | The browser | Adapter implemented; **live inference not qualified** |
+| Application-managed generation | None shipped | - | Not implemented |
 
-| Browser result | Application state |
-|---|---|
-| API absent | `unsupported` |
-| `available` | `ready` |
-| `downloadable` | `downloadable` |
-| `downloading` | `downloading` |
-| `unavailable` | `unavailable` |
-| any error | `unavailable` with the error recorded |
+## 2. Embedding inference lifecycle
 
-The application never assumes availability and never requires experimental
-flags. When the API is absent, extractive research remains fully available.
+1. The visitor clicks **Enable semantic search** (explicit action).
+2. A Web Worker loads `Xenova/bge-small-en-v1.5` through Transformers.js; progress is shown.
+3. The model is cached by the browser.
+4. Queries are embedded with CLS pooling and L2 normalisation, matching the canonical IPA adapter.
+5. Exact cosine ranking runs over the compiled vectors.
+6. The worker is terminated when the page unmounts.
 
-## Lifecycle
+Failure never disables keyword search. Model weights are downloaded from the Hugging Face CDN at runtime; they are not distributed with the application.
 
-1. Check capability (no download).
-2. Explicit user action creates a session with a bounded system prompt.
-3. Streaming prompt execution records state `running`, then `ready`.
-4. Cancellation destroys the reader/session.
-5. Failures record `failed` with a bounded message.
+## 3. Browser-managed AI lifecycle
 
-States exposed: `unsupported`, `unavailable`, `downloadable`, `downloading`,
-`loading`, `ready`, `running`, `cancelled`, `failed`.
+`detectBrowserAI()` looks for `LanguageModel` (or `ai.languageModel`) and calls `availability()`. States: `unsupported`, `unavailable`, `downloadable`, `downloading`, `loading`, `ready`, `running`, `cancelled`, `failed`.
 
-## Rules
+A session is created only after an explicit click. The adapter never requires experimental flags, never downloads silently, and never contacts a cloud service.
 
-- No silent model download: a session is created only after the user clicks.
-- No cloud inference: the adapter only uses a browser-provided model object.
-- No authority: browser AI output is advisory text, never an accepted library
-  decision.
-- Recorded traces are not presented as live executions.
+## 4. Runtime qualification (stub detection)
 
-## Measured in this environment
+`classifyRuntimeOutput(output, prompt)` classifies what an executed prompt actually produced:
 
-The qualification browser (Chromium headless) does not expose the Prompt API, so
-the observed state was `unsupported`. Browser-managed generation is therefore
-**NOT RUN**; capability detection and fallback are what was verified.
+- `stub_or_echo_detected` - known stub markers, or more than 80% of a sufficiently long prompt repeated verbatim;
+- `capability_unavailable` - empty output;
+- `generated_output` - different text, still requiring behavioural evaluation;
+- `behaviorally_qualified` - reserved; never granted automatically.
 
-## Semantic embeddings
+Observed in Chromium: the API was exposed and reported `downloadable`; a session was created and returned output containing *"On-device model is not available in Chromium, this API is just echoing back the input"*. That output is a retained regression fixture. **API availability is not AI capability; successful execution is not intelligent execution.**
 
-Document embeddings are precomputed. Query embeddings would require shipping a
-browser-compatible BGE-small model; that is not in this release. Semantic search
-is reported as unavailable rather than simulated.
+## 5. Cancellation
+
+The adapter supports destroying a session. Generation cancellation during an in-flight prompt and crash recovery were not demonstrated.
+
+## 6. Traces
+
+`ExecutionTrace` records event types, timings and counts in an Observatory-compatible vocabulary (`capability_check`, `model_acquisition`, `model_ready`, `query_embedding`, `retrieval`, `generation`, `completion`, `cancellation`, `failure`). Prompts and questions are excluded by default. Traces are downloadable from the Capabilities page.
+
+## 7. Limitations
+
+- No live browser-managed generation has been qualified.
+- Embedding-model download requires Internet on first use.
+- Scores are not assumed calibrated.
+- Cross-model agreement is not human adjudication.

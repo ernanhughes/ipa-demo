@@ -1,92 +1,110 @@
 # Compiled Intelligence Standard
 
-## Definition
+A reusable architectural pattern for distributing AI applications as static websites. IPA Demo is the reference implementation. This document defines the pattern and separates what is implemented from what is a future objective.
 
-**Compiled Intelligence** is a static web application that combines:
+## 1. Definition
 
-1. **Precomputed intelligence** - knowledge, embeddings, indexes and metadata
-   built ahead of time by a full application.
-2. **Deterministic intelligence** - retrieval, ranking, filtering, citation and
-   evidence management executed by ordinary software.
-3. **Runtime intelligence** - language-model operations executed on the
-   visitor's device, only where the device and browser volunteer the capability.
+**Compiled Intelligence**: a static web application combining precomputed knowledge, deterministic software and optional device-local learned inference, such that a visitor can use intelligent functionality without a backend service, a database or an external inference API.
 
-The expensive preparation happens once on our infrastructure. The static
-distribution carries the result. The visitor's browser supplies the runtime.
+## 2. The fourteen principles
 
-## Bundle contract
+| # | Principle | Meaning | Status in IPA Demo |
+|---|---|---|---|
+| 1 | Canonical source application | One authoritative system owns the knowledge | Implemented (IPA Library) |
+| 2 | Knowledge compilation | Knowledge is transformed into a distributable form | Implemented (`export_demo`) |
+| 3 | Publication authorisation | Fail-closed policy decides what may be distributed | Implemented (licence + state + privacy + checksum) |
+| 4 | Versioned intelligence bundle | A self-describing contract identifies the payload | Implemented (`compiled-intelligence.bundle.v1`) |
+| 5 | Precomputed intelligence | Embeddings, indexes and metadata are built ahead of time | Implemented (5,790 vectors) |
+| 6 | Deterministic browser intelligence | Ranking, filters, citations and exports run as ordinary code | Implemented (BM25, exact cosine, RRF) |
+| 7 | Application-managed inference | The application ships and runs its own model | Not implemented |
+| 8 | Browser-managed inference | The browser's own model performs generation | Adapter implemented; live inference **not qualified** |
+| 9 | Capability detection and graceful degradation | The app states what is available and remains useful | Implemented |
+| 10 | Evidence and provenance | Every claim traces to source identity and hashes | Implemented for extractive output |
+| 11 | Evaluation and observability | Measured results and execution traces | Partial (development evaluation; trace without generation events) |
+| 12 | Static distribution | Ordinary static hosting | Implemented |
+| 13 | Governed recompilation | Controlled rebuild and continuous improvement | Partial (manual governed pipeline) |
+| 14 | Release admission and rollback | Validated artifacts, retained previous release | Implemented (manifest, checksums, rollback outside payload) |
 
-`compiled-intelligence.bundle.v1`:
+## 3. Architecture
 
-```json
-{
-  "schema": "compiled-intelligence.bundle.v1",
-  "application": {"id": "ipa-library", "name": "IPA Library"},
-  "application_revision": "<git sha>",
-  "compiler_version": "ipa-compiler/1",
-  "bundle_version": "1.0.0",
-  "compiled_at": "<iso timestamp>",
-  "profile": "public-demo",
-  "corpus_fingerprint": "<sha256>",
-  "export_policy": {"fail_closed": true, "rule": "...", "decisions": []},
-  "documents": [],
-  "passage_manifest": {"file": "library/passages.json", "count": 0},
-  "embeddings": {"file": "library/embeddings.f32", "dimension": 384, "dtype": "float32", "count": 0, "normalisation": "L2"},
-  "search": {},
-  "capabilities": {"supported": [], "experimental": [], "unavailable_in_this_release": []},
-  "runtime_requirements": {},
-  "attribution": {},
-  "evaluation_evidence": {},
-  "checksums": {"<relative path>": "<sha256>"}
-}
+```mermaid
+flowchart LR
+  S[Canonical source application] --> C[Compiler]
+  C --> V[Validation and policy]
+  V --> B[Versioned bundle]
+  B --> A[Browser application]
+  A --> D[Deterministic intelligence]
+  A --> L[Device-local learned intelligence]
+  A --> H[Static host]
+  H --> U[Visitor device]
 ```
 
-Requirements:
+## 4. Ownership boundary
 
-- The bundle is self-describing and versioned.
-- Every file is checksummed.
-- Embeddings are row-major little-endian float32 with explicit dimension,
-  normalisation and model identity.
-- Capabilities are explicitly classified as supported, experimental or
-  unavailable.
-- The application must remain useful if optional capabilities are absent.
+The source application owns knowledge and authorisation; the compiled application owns the browser experience; the publisher owns presentation. Dependencies never point from source to compiled or from compiled to publisher internals. The boundary is the versioned bundle contract.
 
-## Export safety
+## 5. Intelligence allocation
 
-Public visibility is not redistribution permission. A document is exported only
-when it is:
+Select the mechanism appropriate to the operation rather than expecting one model to do everything:
 
-- published;
-- in a non-private collection;
-- covered by an explicit redistributable licence;
-- content-addressed by checksum.
+| Operation | Preferred mechanism |
+|---|---|
+| Knowledge discovery | Retrieval over compiled embeddings and text |
+| Ranking | Deterministic scoring with measured comparison |
+| Enumeration | Deterministic checks |
+| Qualifier preservation | Deterministic parsing |
+| Temporal validity | Deterministic metadata rules |
+| Semantic stance | Specialist classifier where qualified; otherwise generative assessment with explicit uncertainty |
+| Final conclusion | Governed decision policy; human adjudication for qualification |
 
-The bundle is built in staging, validated (schema, checksums, passage/document
-traceability, embedding count), and only then promoted. The previous accepted
-bundle is retained for rollback.
+## 6. Proposed nightly compilation lifecycle
 
-## Application requirements
+```mermaid
+flowchart LR
+  O[Observe<br/>changes] --> C[Compile<br/>affected assets]
+  C --> E[Evaluate<br/>regression + retrieval]
+  E --> Q[Qualify<br/>compare with accepted]
+  Q --> P[Publish<br/>after approval]
+  P --> M[Monitor<br/>runtime evidence]
+```
 
-- Relative asset paths; works under any subdirectory.
-- Lazy loading of large assets.
-- No server-side routing.
-- An explicit capability panel.
-- Clear distinction between live execution and recorded traces.
-- Attribution and licence display.
+| Stage | Implemented? |
+|---|---|
+| Observe | No automatic change detection |
+| Compile | Yes, manual pipeline |
+| Evaluate | Yes (unit, browser, retrieval scripts) |
+| Qualify | Partial (comparison against the previous release by a human) |
+| Approve | Manual |
+| Publish | Manual copy; no unattended publication |
+| Monitor | Minimal local execution trace only |
 
-## Privacy
+Recursive self-improvement, automatic best-of-breed component selection and unattended nightly publication are **not** implemented.
 
-No private document, embedding, passage, credential, user record or
-administrative record may be exported. Visitor questions are not transmitted to
-cloud inference by the compiled application.
+## 6.1 What exists versus what is intended
 
-## Economics
+| Mechanism | State |
+|---|---|
+| Static compiled application | Implemented |
+| Browser semantic retrieval | Implemented and measured (10 development queries) |
+| Stub-runtime detection | Implemented |
+| Browser-managed generation | Not qualified |
+| Specialist NLI in the compiled app | Not shipped |
+| Nightly governed publication | Intended only |
+| Shared framework extraction | Intended only |
 
-Static hosting plus client execution avoids dedicated servers and per-request
-inference charges for this class of application. Storage, bandwidth, development
-and the visitor's device resources are real costs and are not claimed to be zero.
+## 7. Applying the pattern to a new application
 
-## Scope
+1. Identify the canonical knowledge and its authorisation rules.
+2. Define a versioned bundle contract with checksums and capability declarations.
+3. Build the compiler with a fail-closed policy and staging validation.
+4. Build the browser application against the bundle only.
+5. Measure retrieval and inference separately.
+6. Detect runtime capability honestly; never simulate inference.
+7. Package, validate and retain the previous release.
+8. Publish to static hosting after human approval.
 
-This document defines a method, not a framework repository. Each application
-compiles its own bundle and owns its own domain logic.
+Candidate applications: Writer (interactive technical books), AIRCE (regulatory demonstrator), Concept Compiler, ZeroModel, CHECK, Mission Control, Video Harness. Each would compile its own bundle; none is implemented.
+
+## 8. Limits
+
+Compiled Intelligence does not remove costs (storage, bandwidth, development, device resources), does not guarantee model availability on the visitor's device, and does not by itself provide semantic correctness. Measurements in IPA Demo are development results on a small labelled set.

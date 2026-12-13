@@ -1,63 +1,130 @@
 # Deployment
 
-## Build
+The compiled application is a plain static directory. It requires no backend,
+database or inference server.
+
+## 1. Build
 
 ```powershell
 cd C:\Projects\ipa-demo
 npm install
-npm test
 npm run build
 ```
 
-`dist/` is a complete static directory: `index.html`, hashed assets and
-`bundle/`. No backend, database or API is required.
+`dist/` contains `index.html`, hashed assets, the ONNX WASM runtime, and
+`bundle/` (the compiled knowledge). Serve or copy the **contents** of `dist/`.
 
-## Local verification
+## 2. Local static server
 
 ```powershell
-# Serve a nested path to prove relative URLs
-New-Item -ItemType Directory -Force "$env:TEMP\ipa-site\demos\ipa-library" | Out-Null
-Copy-Item dist\* "$env:TEMP\ipa-site\demos\ipa-library" -Recurse
-python -m http.server 5199 --bind 127.0.0.1 --directory "$env:TEMP\ipa-site"
+node scripts/serve-nested.mjs dist
+# http://127.0.0.1:5299/demos/ipa-library/
 ```
 
-Open `http://127.0.0.1:5199/demos/ipa-library/`.
+This deliberately serves under a nested path. A plain server also works:
 
-## Target publication layout
+```powershell
+python -m http.server 5301 --directory dist
+```
+
+The application uses relative asset URLs (`base: "./"`) and hash routing, so it
+works at any depth without server-side rewrites.
+
+## 3. Nested URL path support
+
+The intended public path is `https://aibussin.com/demos/ipa-library/`.
+Requirements:
+
+- All assets are referenced relatively.
+- No absolute `/api` or `localhost` references exist in the build (validated by
+  the release integrity check).
+- Routing uses `#/...` fragments, so no `404` fallback rule is needed.
+
+## 4. MIME requirements
+
+| Asset | Required Content-Type |
+|---|---|
+| `.js` | `text/javascript` |
+| `.wasm` | `application/wasm` |
+| `.json` | `application/json` |
+| `.f32` | `application/octet-stream` |
+| `.onnx` | `application/octet-stream` |
+
+An incorrect WASM MIME type prevents ONNX Runtime from instantiating.
+
+## 5. HTTPS
+
+Model download and WebAssembly work on `localhost` without HTTPS. For a public
+host, use HTTPS: browser-managed AI and several storage APIs require a secure
+context.
+
+## 6. Model acquisition and caching
+
+The embedding model (~33 MB, `Xenova/bge-small-en-v1.5`) is **not** in `dist/`.
+It is downloaded from the Hugging Face CDN only after the visitor clicks
+**Enable semantic search**, then cached by the browser. After the first download
+the application works offline; keyword search works with no download at all.
+
+## 7. AI Bus / Hugo publication example
+
+Target layout:
 
 ```
 aibussin.com/
-├── content/products/ipa-library/*.md
+├── content/products/ipa-library/_index.md
 └── static/demos/ipa-library/
     ├── index.html
     ├── assets/
     └── bundle/
 ```
 
-Public URL: `https://aibussin.com/demos/ipa-library/`.
+Copy commands (run only when deploying; this repository has no local AI Bus
+checkout):
 
-The AI Bus repository was **not available** in this environment
-(`C:\Projects` contains no aibussin.com checkout), so publication is
-**NOT RUN**. The prepared `dist/` is the deployable artifact.
+```powershell
+# 1. Build a validated release
+cd C:\Projects\ipa-demo
+npm run build
 
-## Release checklist
+# 2. Copy the static application (never the rollback or staging directories)
+$target = "<path-to-aibussin.com>\static\demos\ipa-library"
+if (Test-Path $target) { Move-Item $target "$target.previous" }
+New-Item -ItemType Directory -Force -Path $target | Out-Null
+Copy-Item dist\* $target -Recurse
 
-1. Export a validated bundle from IPA Library.
-2. `npm test` and `npm run build`.
-3. Verify the nested-path browser smoke test.
-4. Record the release manifest and checksums.
-5. Compare against the previous accepted release.
-6. Copy `dist/` to the website's static directory only after approval.
-7. Keep the previous release for rollback.
+# 3. Copy the Hugo product page
+Copy-Item publication\content\products\ipa-library\* "<path-to-aibussin.com>\content\products\ipa-library\" -Recurse
+```
 
-## Rollback
+Then link the demo from the main page:
 
-Keep the last accepted directory (`static/demos/ipa-library.previous/`) and
-restore it by renaming. No database state is involved.
+```markdown
+[Launch Live AI Demo](/demos/ipa-library/)
+```
 
-## Limits
+## 8. Release archives
 
-- Original PDFs are not included by default (160 MB public corpus). The export
-  compiler supports `--include-originals` when hosting capacity is confirmed.
-- Browser-managed AI depends on the visitor's browser.
-- The demo is an independent demonstrator, not an official IPA service.
+Versioned archives (`ipa-demo-v0.1.1.zip`) are produced by
+`node scripts/package-release.mjs`. They are retained locally under `release/`
+and are intentionally not committed. See [RELEASE_PROCESS.md](RELEASE_PROCESS.md).
+
+## 9. Deployment verification
+
+```powershell
+$base = "http://127.0.0.1:5299/demos/ipa-library/"
+(Invoke-WebRequest $base).StatusCode                       # 200
+(Invoke-RestMethod ($base + "bundle/manifest.json")).schema # compiled-intelligence.bundle.v1
+```
+
+Then open the URL in a browser and run the smoke workflow.
+
+## 10. Rollback
+
+Keep the previous release directory (`ipa-library.previous`). To roll back:
+
+```powershell
+Remove-Item <target>
+Rename-Item <target.previous> <target>
+```
+
+No database state is involved.

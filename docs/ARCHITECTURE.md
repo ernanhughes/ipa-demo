@@ -64,3 +64,32 @@ All computation happens in the visitor's browser. Saved research stays in
 `localStorage`. Questions are never sent to a cloud inference service by this
 application. The bundle contains only published public documents with explicit
 redistributable licences.
+
+## Bundle structure (`compiled-intelligence.bundle.v1`)
+
+```
+bundle/
+├── manifest.json            identity, policy, manifests, capabilities, checksums
+└── library/
+    ├── documents.json       authorised public metadata
+    ├── passages.json        passage text, chunk ids, sections, pages, quote hashes
+    ├── embeddings.f32       row-major float32, 384 dims, L2, embedding_index order
+    ├── collections.json
+    ├── authors.json
+    └── subjects.json
+```
+
+Optional originals live in `originals/` only when a release profile includes them.
+
+## Data flow
+
+1. IPA Library queries published, non-private, licensed documents.
+2. The compiler writes a staging bundle, validates it and promotes it atomically.
+3. IPA Demo loads `manifest.json` at startup and lazily fetches documents and passages.
+4. Embeddings (8.9 MB) load only when semantic search is enabled.
+5. Keyword ranking (BM25) always works; semantic ranking uses exact cosine; hybrid uses RRF.
+6. Research briefs are built extractively, saved to `localStorage`, and exported as Markdown/JSON.
+
+## Why no server is required
+
+Every operation is either precomputed (knowledge, vectors) or executed by local software (ranking, grouping, hashing, export) or by the visitor's browser runtime (query embeddings, optional browser-managed generation). There is no server-side state: the workspace is local and the bundle is static.

@@ -1,1 +1,246 @@
-# ipa-demo
+# IPA Demo
+
+The **compiled browser edition** of [IPA Library](https://github.com/ernanhughes/ipa-library): an intelligent research library that runs entirely in the visitor's browser.
+
+[![CI](https://github.com/ernanhughes/ipa-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/ernanhughes/ipa-demo/actions/workflows/ci.yml)
+
+## What this is
+
+IPA Library is a full intelligent research repository backed by PostgreSQL, pgvector, FastAPI and local models. IPA Demo is a **static application** compiled from a subset of that knowledge. It solves a practical distribution problem: a visitor can experience real library intelligence without an account, a backend, a database or an inference server.
+
+It is the first implementation of the **Compiled Intelligence** pattern:
+
+- **Precomputed intelligence** - authorised documents, passages and embeddings compiled ahead of time.
+- **Deterministic intelligence** - retrieval, ranking, citation, filtering and export executed by ordinary browser software.
+- **Runtime intelligence** - query embeddings and browser-managed AI executed on the visitor's device where the browser genuinely provides them.
+
+No query is sent to a cloud inference service. No PostgreSQL, FastAPI or dedicated inference server is required by the deployed demonstration.
+
+## Live demonstration
+
+Planned URL: **https://aibussin.com/demos/ipa-library/** - **not yet published** (the AI Bus repository was not available for deployment). The deployable artifact is produced locally.
+
+## Features
+
+| Capability | Status |
+|---|---|
+| Document browsing, collections, authors, subjects | Implemented and browser-tested |
+| Keyword search (BM25 over passages) | Implemented and browser-tested |
+| Semantic search (browser query embeddings + exact cosine over 5,790 compiled vectors) | Implemented and browser-executed in Chromium |
+| Hybrid retrieval (reciprocal rank fusion) | Implemented and browser-executed |
+| Browser-based embedding inference (transformers.js ONNX/WASM in a Web Worker) | Implemented and executed |
+| Evidence-backed extractive research with verbatim, cited passages | Implemented and browser-tested |
+| Source citations (document id, passage id, quote SHA-256) | Implemented |
+| Research Workspace with local persistence | Implemented and tested |
+| Markdown and JSON export | Implemented and tested |
+| Browser intelligence capability inspection and fallback | Implemented and browser-tested |
+| Execution traces (Observatory-compatible vocabulary, no prompts) | Implemented; generation events unexercised |
+| Browser-managed generative AI | **Experimental / not qualified** - the API may exist while no on-device model executes |
+| Optional application-managed generative model | **Not implemented** |
+| WebMCP tools | **Not implemented** |
+
+## Architecture
+
+```mermaid
+flowchart LR
+  A[IPA Library<br/>PostgreSQL + pgvector] --> B[Export compiler<br/>fail-closed policy]
+  B --> C[Compiled Intelligence Bundle<br/>documents · passages · embeddings · manifest]
+  C --> D[IPA Demo<br/>React + TypeScript]
+  D --> E[Static website<br/>aibussin.com]
+  E --> F[Visitor browser<br/>BM25 · exact cosine · optional browser AI]
+```
+
+Ownership boundaries (details in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)):
+
+- **IPA Library** owns canonical documents, metadata, embeddings, ingestion, full research, evaluation and export authorisation.
+- **IPA Demo** owns the browser application, bundle reader, browser search, inference adapters and workspace.
+- **AI Bus** owns publication and product presentation.
+
+IPA Demo never imports Python application internals; the boundary is the versioned bundle contract `compiled-intelligence.bundle.v1`.
+
+Document embeddings are precomputed and shipped in the bundle. A query is embedded live in the browser with the same BGE model family, then compared by exact cosine similarity. Keyword ranking uses BM25; hybrid mode fuses both rankings with reciprocal rank fusion.
+
+## Technology stack
+
+| Technology | Version / role |
+|---|---|
+| React | 18.3.1 |
+| TypeScript | 5.6 |
+| Vite | 5.4.21 |
+| @huggingface/transformers (Transformers.js) | 4.3.2 |
+| ONNX Runtime Web (WASM) | bundled by Transformers.js |
+| WebAssembly / Web Workers | inference off the main thread |
+| BGE-small-en-v1.5 | 384-dimensional embeddings, CLS pooling, L2 normalisation |
+| BM25 | deterministic keyword ranking |
+| Exact cosine similarity | over 5,790 compiled passage vectors |
+| Reciprocal rank fusion | k = 60 |
+| Browser-managed AI | Chrome Prompt API (`LanguageModel`) where genuinely available |
+| Browser storage | `localStorage` for the research workspace |
+| Vitest | 2.1.9 |
+| Playwright | 1.66 |
+
+## Quick start
+
+Prerequisites: Node.js 20+, npm, and a compiled bundle in `public/bundle/`.
+
+```powershell
+git clone https://github.com/ernanhughes/ipa-demo.git
+cd ipa-demo
+npm install
+npm run dev        # Vite development server
+npm test           # unit tests
+npm run build      # production build into dist/
+npm run e2e        # Playwright smoke test over the built app
+```
+
+A bundle is already committed under `public/bundle/`. To regenerate it from the source library, see [docs/GENERATING_THE_DEMO.md](docs/GENERATING_THE_DEMO.md).
+
+## Generate the demonstration from IPA Library
+
+This is the complete documented operation. The authoritative guide is [docs/GENERATING_THE_DEMO.md](docs/GENERATING_THE_DEMO.md).
+
+```powershell
+# 1. Start the full application stack
+cd C:\Projects\ipa-library
+docker compose up -d --build
+
+# 2. Compile the public bundle and rebuild/test the demo
+cd backend
+$env:DATABASE_URL = "postgresql+asyncpg://ipa:ipa@localhost:5433/ipa"
+python -m scripts.compile_demo --demo-root C:\Projects\ipa-demo
+```
+
+`compile_demo` exports the authorised public bundle, validates it, builds the demo, runs the unit and browser tests, inspects the publication payload and writes a release manifest. It never publishes automatically.
+
+For a manual export only:
+
+```powershell
+cd C:\Projects\ipa-library\backend
+$env:DATABASE_URL = "postgresql+asyncpg://ipa:ipa@localhost:5433/ipa"
+python -m scripts.export_demo --output C:\Projects\ipa-demo\public\bundle
+```
+
+Inside Docker:
+
+```powershell
+docker exec ipa-library-backend python -m scripts.export_demo --output /tmp/bundle
+```
+
+## Publish the demonstration
+
+```powershell
+cd C:\Projects\ipa-demo
+npm run build
+# Copy dist/ into the website's static demo path:
+Copy-Item dist\* <aibussin.com>\static\demos\ipa-library\ -Recurse -Force
+```
+
+Full instructions, including Hugo content, nested paths, MIME requirements and rollback: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+## Browser requirements
+
+| Capability | Requirement |
+|---|---|
+| Core application (browse, keyword search, extractive research, workspace) | Any modern browser with JavaScript |
+| Semantic search | Browser with WebAssembly and Web Workers; the embedding model (~33 MB) is downloaded once on explicit request and cached |
+| Browser-managed generative AI | A browser that exposes the Prompt API **and** a genuinely functioning on-device model, with explicit user activation |
+| Optional application-managed generation | Not implemented |
+
+Qualification results: Chromium, the Chrome channel and Edge all pass the core application. Semantic search was qualified only in Chromium. Firefox was not executed.
+
+**Important:** the Prompt API can be exposed and report `downloadable` while no on-device model exists. In the qualification environment a session was created and returned output that stated: *"On-device model is not available in Chromium, this API is just echoing back the input."* API presence and a non-empty response are **not** evidence of inference. Live generative inference is **not qualified**.
+
+## Performance and evaluation
+
+Ten developer-labelled public development queries:
+
+| Metric | Result |
+|---|---|
+| Public documents | 42 |
+| Indexed passages | 5,790 |
+| Embedding dimensions | 384 |
+| Browser/canonical mean cosine agreement | 0.9963 |
+| Minimum cosine agreement | 0.9944 |
+| Top-10 document overlap | 0.894 |
+| Browser semantic Recall@10 | 1.0000 |
+| Browser semantic MRR | 0.9500 |
+| Browser semantic nDCG@10 | 0.9505 |
+| Keyword Recall@10 / MRR / nDCG@10 | 0.9667 / 0.7083 / 0.7385 |
+| Warm semantic query latency | 99.8 ms |
+| Ten-query browser embedding batch | 223.4 ms |
+
+These are development measurements on ten queries, not independently validated or held-out performance. Full methodology: [docs/EVALUATION.md](docs/EVALUATION.md).
+
+## Privacy and security
+
+- All computation happens in the visitor's browser.
+- No external inference API is contacted; no question leaves the device.
+- The export policy is fail-closed: only published, non-private documents with an explicit redistributable licence and a checksum are compiled.
+- Embedding provenance (model, revision, dimension, normalisation) is recorded in the bundle manifest.
+- Workspace content is stored in the browser's `localStorage`.
+- The embedding model is downloaded only after an explicit user action.
+- Release payloads are checksummed, and rollback bundles are kept outside the published tree.
+- **Everything in a static publication bundle must be treated as publicly accessible.** Do not compile private material.
+
+## Limitations
+
+- Browser-managed generative AI is not qualified; the observed Chromium runtime was a stub/echo.
+- No optional application-managed generative model is implemented.
+- Retrieval evaluation covers ten development queries only.
+- Browser compatibility is incomplete (no Firefox execution; semantic search qualified only in Chromium).
+- Original PDFs are not included by default; the full 160 MB public corpus exceeds unverified hosting limits.
+- The compiled edition does not include server-side administration, ingestion or evaluation tooling.
+- The public URL is not yet live.
+
+## Development and testing
+
+```powershell
+npm install
+npx tsc --noEmit
+npm test                      # Vitest unit tests
+npm run build
+npm run e2e                   # Playwright smoke test (starts a nested-path server)
+node scripts/package-release.mjs --version 0.1.1 --source-revision <ipa-library-sha>
+```
+
+Project structure:
+
+```
+src/
+  App.tsx            routes and pages
+  styles.css
+  lib/               bundle reader, search, research, workspace, embeddings, browser AI, traces
+  workers/           embedding worker
+scripts/             nested-path server, release packaging and validation
+e2e/                 Playwright smoke test
+public/bundle/       compiled knowledge bundle
+docs/                engineering and user documentation
+```
+
+Secret scanning runs in CI with Gitleaks.
+
+## Documentation index
+
+- [Quick start](docs/QUICKSTART.md)
+- [Generating the demo from IPA Library](docs/GENERATING_THE_DEMO.md)
+- [Deployment](docs/DEPLOYMENT.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Browser AI runtime](docs/BROWSER_AI_RUNTIME.md)
+- [Evaluation](docs/EVALUATION.md)
+- [Release process](docs/RELEASE_PROCESS.md)
+- [Troubleshooting](docs/TROUBLESHOOTING.md)
+- [Compiled Intelligence Standard](docs/COMPILED_INTELLIGENCE_STANDARD.md)
+- [Browser embedding qualification](docs/BROWSER_EMBEDDING_QUALIFICATION.md)
+- [Publication checklist](docs/PUBLICATION_CHECKLIST.md)
+- [Qualification 03R](docs/QUALIFICATION_03R.md)
+
+## Licence and attribution
+
+No software licence has been selected for this repository; do not assume one.
+Third-party dependency licences and Government of Ireland document attribution
+are recorded in [docs/ATTRIBUTION.md](docs/ATTRIBUTION.md) and displayed in the
+application. Government of Ireland material is re-used under the PSI licence
+(CC BY 4.0).
+
+This is an independent demonstrator, not an official service of the Institute of
+Public Administration.
