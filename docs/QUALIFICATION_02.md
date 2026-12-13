@@ -52,3 +52,16 @@ Baseline: `f95ef35`. Date: 2026-12-13.
 - The demonstration video and the AI Bus deployment were not produced.
 - The ONNX runtime WASM asset (26.9 MB) is large; it is lazy-loaded only when
   semantic search is enabled.
+
+## Errata (IPA-COMPILED-03)
+
+- **Gate 13, IPA Demo CI: PASS.** Verified workflows: IPA Library `49153782881` at `fb5a309`; IPA Demo `49154597048` at `e0045ef`.
+- **Distribution size reconciled.** The earlier 16 MB figure was the compiled knowledge bundle alone. The current complete `dist/` is **60.2 MB**:
+  - application JavaScript/CSS: ~204 kB;
+  - embedding worker JavaScript (transformers.js): 563 kB;
+  - ONNX/WASM inference runtime asset: 26.9 MB;
+  - knowledge JSON (documents, passages, collections, authors, subjects): ~7.2 MB;
+  - compiled passage embeddings (5,790 x 384 float32): 8.9 MB;
+  - remaining static assets and the bundle manifest.
+- **The 26.9 MB asset is the inference runtime (WASM), not model weights.** Embedding model weights (~33 MB q8 ONNX) are downloaded by the browser on explicit request and cached; they are not part of `dist`. No optional generative model weights are shipped.
+- **Browser AI evidence clarified.** In Chromium the Prompt API was exposed and availability was `downloadable`; a session was created and a prompt returned output. The output itself stated that no on-device model was available and that the input was being echoed. API presence and a non-empty response do not establish inference, and the recorded output is retained as a stub-runtime regression fixture.

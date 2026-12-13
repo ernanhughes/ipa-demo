@@ -25,7 +25,8 @@ import {
   type PassageHit,
   type SearchIndex,
 } from "./lib/search";
-import { BrowserEmbedder, type EmbedderStatus } from "./lib/embeddings";
+import { BrowserEmbedder, EMBEDDING_MODEL_ID, type EmbedderStatus } from "./lib/embeddings";
+import { trace } from "./lib/observability";
 import { briefToJson, briefToMarkdown, buildExtractiveBrief } from "./lib/research";
 import {
   addEntry,
@@ -379,6 +380,16 @@ function SearchPage({ library }: { library: LibraryState }) {
         ? semanticHits
         : reciprocalRankFusion([keywordHits, semanticHits]);
   const documents = aggregateDocuments(hits);
+
+  useEffect(() => {
+    if (!query) return;
+    trace.record("retrieval", {
+      mode,
+      passages: hits.length,
+      documents: documents.length,
+      semanticLatencyMs: semanticLatency,
+    });
+  }, [query, mode, hits.length, documents.length, semanticLatency]);
   return (
     <>
       <h1>Search</h1>
@@ -610,6 +621,9 @@ function CapabilitiesPage({ library }: { library: LibraryState }) {
           explicit action, and questions are never sent to a cloud inference service.
         </p>
         <button className="ghost" onClick={check}>Check capability</button>
+        <button className="ghost" style={{ marginLeft: "0.5rem" }} onClick={() => trace.download("ipa-browser-trace.json", { bundle: library.manifest.bundle_version })}>
+          Download execution trace
+        </button>
         {capability && (
           <>
             <p style={{ marginTop: "0.6rem" }}>
@@ -717,6 +731,66 @@ function HelpPage() {
   );
 }
 
+function QualificationPage() {
+  const [status, setStatus] = useState("idle");
+  const [output, setOutput] = useState("");
+  const run = async () => {
+    setStatus("loading qualification queries");
+    const response = await fetch("./qualification/queries.json");
+    if (!response.ok) {
+      setStatus("no qualification query file is present in this deployment");
+      return;
+    }
+    const queries: { query: string; canonical_vector: number[]; expected_document_ids: number[] }[] =
+      await response.json();
+    const embedder = new BrowserEmbedder();
+    embedder.onStatus = (next: EmbedderStatus) => setStatus(`${next.state}: ${next.detail}`);
+    try {
+      await embedder.load();
+      const { vectors, latencyMs } = await embedder.embed(queries.map((item) => item.query));
+      setOutput(
+        JSON.stringify(
+          {
+            model: EMBEDDING_MODEL_ID,
+            pooling: "cls",
+            normalisation: "l2",
+            batchLatencyMs: Math.round(latencyMs * 10) / 10,
+            queries: queries.map((item, index) => ({
+              query: item.query,
+              expected_document_ids: item.expected_document_ids,
+              canonical_vector: item.canonical_vector,
+              browser_vector: vectors[index],
+            })),
+          },
+          null,
+          0,
+        ),
+      );
+      setStatus("complete");
+    } catch (error) {
+      setStatus(`failed: ${String(error)}`);
+    } finally {
+      embedder.terminate();
+    }
+  };
+  return (
+    <>
+      <h1>Retrieval qualification</h1>
+      <div className="card">
+        <p className="muted">
+          Embeds the public evaluation queries with the browser runtime and records both the
+          browser and canonical vectors. Metrics are computed from the exported JSON.
+        </p>
+        <button className="btn" onClick={run}>Run browser embedding qualification</button>
+        <p className="muted">{status}</p>
+        {output && (
+          <pre id="qualification-output" className="export">{output}</pre>
+        )}
+      </div>
+    </>
+  );
+}
+
 export function App() {
   const { library, error, loading } = useLibrary();
   if (loading) {
@@ -739,6 +813,7 @@ export function App() {
         <Route path="/research" element={<ResearchPage library={library} />} />
         <Route path="/workspace" element={<WorkspacePage />} />
         <Route path="/capabilities" element={<CapabilitiesPage library={library} />} />
+        <Route path="/qualification" element={<QualificationPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/help" element={<HelpPage />} />
         <Route path="*" element={<p>Page not found.</p>} />

@@ -5,6 +5,8 @@
  * CLS-pooled and L2-normalised to match the canonical IPA embedding pipeline.
  */
 
+import { trace } from "./observability";
+
 export type EmbedderState =
   | "idle"
   | "loading"
@@ -59,6 +61,7 @@ export class BrowserEmbedder {
 
   load(): Promise<void> {
     if (this.readyPromise) return this.readyPromise;
+    trace.record("capability_check", { worker: typeof Worker !== "undefined" });
     if (typeof Worker === "undefined") {
       this.state = "unsupported";
       this.detail = "Web Workers are unavailable in this browser.";
@@ -83,6 +86,7 @@ export class BrowserEmbedder {
       this.readyReject?.(new Error(this.detail));
     };
     this.worker.postMessage({ type: "load", payload: { dtype: "q8" } });
+    trace.record("model_acquisition", { model: EMBEDDING_MODEL_ID });
     return this.readyPromise;
   }
 
@@ -107,6 +111,7 @@ export class BrowserEmbedder {
       this.state = "ready";
       this.detail = "Embedding model ready.";
       this.notify();
+      trace.record("model_ready", { model: EMBEDDING_MODEL_ID });
       this.readyResolve?.();
       return;
     }
@@ -114,6 +119,10 @@ export class BrowserEmbedder {
       const pending = this.pending.get(message.id);
       this.pending.delete(message.id);
       this.state = "ready";
+      trace.record("query_embedding", {
+        latencyMs: Number(message.payload?.latencyMs ?? 0),
+        vectors: ((message.payload?.vectors as number[][]) ?? []).length,
+      });
       pending?.resolve({
         vectors: (message.payload?.vectors as number[][]) ?? [],
         latencyMs: Number(message.payload?.latencyMs ?? 0),

@@ -12,3 +12,9 @@ coverage/
 test-results/
 playwright-report/
 
+
+# Release archives and staged publication payloads (rebuildable)
+release/*.zip
+release/ipa-demo-v0.1.0/
+publication/static/
+
