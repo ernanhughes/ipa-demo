@@ -1,0 +1,169 @@
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+
+import { describe, expect, it } from "vitest";
+
+import {
+  buildManifest,
+  collectPayload,
+  isExcluded,
+  validateReleaseDir,
+  writeManifest,
+} from "../scripts/release-manifest.mjs";
+
+function tempDir() {
+  return fs.mkdtempSync(path.join(os.tmpdir(), "ipa-release-"));
+}
+
+function write(file, content) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, content);
+}
+
+function payloadFixture() {
+  const dir = tempDir();
+  write(
+    path.join(dir, "bundle", "manifest.json"),
+    JSON.stringify({
+      documents: [{ id: 1, private: false }],
+      passage_manifest: { count: 2 },
+      embeddings: { count: 2, dimension: 3 },
+      corpus_fingerprint: "fingerprint",
+    }),
+  );
+  write(path.join(dir, "bundle", "library", "passages.json"), "[]");
+  write(path.join(dir, "index.html"), '<script src="./assets/app.js"></script>');
+  write(path.join(dir, "assets", "app.js"), "console.log('app')");
+  write(path.join(dir, "QUALIFICATION.md"), "cosine 0.9963 min 0.9944 overlap 0.894 ndcg 0.9505");
+  write(path.join(dir, "ATTRIBUTION.md"), "attribution");
+  write(path.join(dir, "README-DEPLOY.md"), "deploy");
+  return dir;
+}
+
+describe("release payload exclusions", () => {
+  it("excludes rollback and staging directories", () => {
+    expect(isExcluded("bundle/manifest.json")).toBe(false);
+    expect(isExcluded("bundle.previous/manifest.json")).toBe(true);
+    expect(isExcluded("bundle.staging/manifest.json")).toBe(true);
+    expect(isExcluded("cache.previous/x.json")).toBe(true);
+    expect(isExcluded("test-results/.last-run.json")).toBe(true);
+  });
+
+  it("a withdrawn document in a rollback bundle cannot enter the payload", () => {
+    const dir = payloadFixture();
+    write(
+      path.join(dir, "bundle.previous", "library", "documents.json"),
+      JSON.stringify([{ id: 999, title: "Withdrawn document", private: false }]),
+    );
+    const collected = collectPayload(dir);
+    expect(collected.some((item) => item.path.includes("bundle.previous"))).toBe(false);
+    const contents = collected
+      .filter((item) => item.path.endsWith(".json"))
+      .map((item) => fs.readFileSync(path.join(dir, item.path), "utf8"))
+      .join("");
+    expect(contents.includes("Withdrawn document")).toBe(false);
+    expect(contents.includes("999")).toBe(false);
+  });
+});
+
+describe("release manifest and archive validation", () => {
+  it("builds a manifest covering every final payload file", () => {
+    const dir = payloadFixture();
+    const manifest = buildManifest({
+      payloadDir: dir,
+      version: "0.1.1",
+      sourceRevision: "src-sha",
+      demoRevision: "demo-sha",
+      demoDirty: false,
+    });
+    writeManifest(dir, manifest);
+    const written = JSON.parse(
+      fs.readFileSync(path.join(dir, "RELEASE_MANIFEST.json"), "utf8"),
+    );
+    expect(written.version).toBe("0.1.1");
+    expect(written.sourceApplicationRevision).toBe("src-sha");
+    expect(written.files.some((item) => item.path === "RELEASE_MANIFEST.json")).toBe(false);
+    expect(written.files.some((item) => item.path === "SHA256SUMS.txt")).toBe(false);
+    expect(written.files.some((item) => item.path === "assets/app.js")).toBe(true);
+    const sums = fs.readFileSync(path.join(dir, "SHA256SUMS.txt"), "utf8");
+    expect(sums).toContain("RELEASE_MANIFEST.json");
+    expect(sums).not.toContain("SHA256SUMS.txt");
+    const validation = validateReleaseDir(dir, {
+      version: "0.1.1",
+      documents: 1,
+      qualificationFigures: ["0.9963", "0.9944", "0.894", "0.9505"],
+    });
+    expect(validation.ok).toBe(true);
+    expect(validation.checked).toBe(manifest.files.length);
+  });
+
+  it("detects a manifest describing an earlier build", () => {
+    const dir = payloadFixture();
+    const manifest = buildManifest({
+      payloadDir: dir,
+      version: "0.1.1",
+      sourceRevision: "src",
+      demoRevision: "demo",
+      demoDirty: false,
+    });
+    writeManifest(dir, manifest);
+    // A later build changes the asset but the manifest is not regenerated.
+    write(path.join(dir, "assets", "app.js"), "console.log('app rebuilt')");
+    const validation = validateReleaseDir(dir, { version: "0.1.1", documents: 1 });
+    expect(validation.ok).toBe(false);
+    expect(validation.errors.some((error) => error.includes("checksum mismatch"))).toBe(true);
+  });
+
+  it("detects an unlisted extra file", () => {
+    const dir = payloadFixture();
+    const manifest = buildManifest({
+      payloadDir: dir,
+      version: "0.1.1",
+      sourceRevision: "src",
+      demoRevision: "demo",
+      demoDirty: false,
+    });
+    writeManifest(dir, manifest);
+    write(path.join(dir, "assets", "extra.js"), "// sneaked in");
+    const validation = validateReleaseDir(dir, { version: "0.1.1", documents: 1 });
+    expect(validation.ok).toBe(false);
+    expect(validation.errors.some((error) => error.includes("unlisted payload file"))).toBe(true);
+  });
+
+  it("detects a residual rollback directory even if unlisted", () => {
+    const dir = payloadFixture();
+    const manifest = buildManifest({
+      payloadDir: dir,
+      version: "0.1.1",
+      sourceRevision: "src",
+      demoRevision: "demo",
+      demoDirty: false,
+    });
+    writeManifest(dir, manifest);
+    write(path.join(dir, "bundle.previous", "manifest.json"), "{}");
+    const validation = validateReleaseDir(dir, { version: "0.1.1", documents: 1 });
+    expect(validation.ok).toBe(false);
+    expect(validation.errors.some((error) => error.includes("forbidden directory"))).toBe(true);
+  });
+
+  it("detects stale qualification documentation", () => {
+    const dir = payloadFixture();
+    write(path.join(dir, "QUALIFICATION.md"), "Embedding compatibility: NOT RUN.");
+    const manifest = buildManifest({
+      payloadDir: dir,
+      version: "0.1.1",
+      sourceRevision: "src",
+      demoRevision: "demo",
+      demoDirty: false,
+    });
+    writeManifest(dir, manifest);
+    const validation = validateReleaseDir(dir, {
+      version: "0.1.1",
+      documents: 1,
+      qualificationFigures: ["0.9963"],
+    });
+    expect(validation.ok).toBe(false);
+    expect(validation.errors.some((error) => error.includes("qualification missing figure"))).toBe(true);
+  });
+});

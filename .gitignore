@@ -18,3 +18,14 @@ release/*.zip
 release/ipa-demo-v0.1.0/
 publication/static/
 
+
+# Rollback bundles are retained locally outside the published payload
+bundle.previous/
+public/bundle.previous/
+
+
+release/rollback/
+release/.validate/
+
+
+release/ipa-demo-v*/\n

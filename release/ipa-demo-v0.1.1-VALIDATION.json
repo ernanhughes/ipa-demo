@@ -1,0 +1,18 @@
+{
+  "recordedAt": "2026-12-13T21:58:12.662Z",
+  "version": "0.1.1",
+  "zipPath": "C:\\Projects\\ipa-demo\\release\\ipa-demo-v0.1.1.zip",
+  "zipBytes": 17252637,
+  "extractedBytes": 43903323,
+  "manifestFiles": 15,
+  "sourceRevision": "cf6e743",
+  "demoRevision": "bd686c706473dceec0c56c7e79c936a84fc99b73",
+  "demoDirty": true,
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "checked": 15,
+    "manifestVersion": "0.1.1"
+  },
+  "passed": true
+}
