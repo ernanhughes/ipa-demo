@@ -157,3 +157,76 @@ export function highlight(text: string, terms: string[]): { text: string; match:
   }
   return parts;
 }
+
+export interface SemanticOptions extends SearchOptions {
+  minScore?: number;
+}
+
+/**
+ * Exact cosine ranking over compiled passage vectors.
+ * The query vector must come from the same embedding space; compatibility is
+ * validated by the caller.
+ */
+export function semanticSearch(
+  queryVector: Float32Array,
+  passages: BundlePassage[],
+  documents: BundleDocument[],
+  embeddings: Float32Array,
+  dimension: number,
+  options: SemanticOptions = {},
+): PassageHit[] {
+  const documentsById = new Map(documents.map((doc) => [doc.id, doc]));
+  let queryNorm = 0;
+  for (let i = 0; i < queryVector.length; i += 1) queryNorm += queryVector[i] * queryVector[i];
+  queryNorm = Math.sqrt(queryNorm) || 1;
+  const hits: PassageHit[] = [];
+  for (const passage of passages) {
+    if (options.documentId != null && passage.document_id !== options.documentId) continue;
+    const document = documentsById.get(passage.document_id);
+    if (options.collectionId != null && document?.collection_id !== options.collectionId) {
+      continue;
+    }
+    const start = passage.embedding_index * dimension;
+    if (start + dimension > embeddings.length) continue;
+    let dot = 0;
+    let norm = 0;
+    for (let i = 0; i < dimension; i += 1) {
+      const value = embeddings[start + i];
+      dot += queryVector[i] * value;
+      norm += value * value;
+    }
+    const score = dot / (queryNorm * (Math.sqrt(norm) || 1));
+    if (score < (options.minScore ?? 0.2)) continue;
+    hits.push({ passage, document, score, matchedTerms: [] });
+  }
+  hits.sort((a, b) => b.score - a.score || a.passage.id - b.passage.id);
+  return hits.slice(0, options.limit ?? 50);
+}
+
+/**
+ * Reciprocal rank fusion. Deterministic and scale-free: it uses ranks, not
+ * incomparable BM25 and cosine magnitudes.
+ */
+export function reciprocalRankFusion(lists: PassageHit[][], k = 60): PassageHit[] {
+  const merged = new Map<number, { hit: PassageHit; score: number; sources: string[] }>();
+  for (const list of lists) {
+    list.forEach((hit, index) => {
+      const existing = merged.get(hit.passage.id);
+      const contribution = 1 / (k + index + 1);
+      if (!existing) {
+        merged.set(hit.passage.id, {
+          hit,
+          score: contribution,
+          sources: [hit.matchedTerms.length ? "keyword" : "semantic"],
+        });
+      } else {
+        existing.score += contribution;
+        existing.sources.push(hit.matchedTerms.length ? "keyword" : "semantic");
+        if (hit.score > existing.hit.score) existing.hit = hit;
+      }
+    });
+  }
+  return [...merged.values()]
+    .sort((a, b) => b.score - a.score || a.hit.passage.id - b.hit.passage.id)
+    .map((entry) => ({ ...entry.hit, score: entry.score }));
+}

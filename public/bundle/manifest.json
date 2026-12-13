@@ -4,10 +4,10 @@
     "id": "ipa-library",
     "name": "IPA Library"
   },
-  "application_revision": "d6d046a45b492a79d34fd519656185890809c622",
+  "application_revision": "8a091e040e326adba2a0cf14bc78d66d6c496e36",
   "compiler_version": "ipa-compiler/1",
   "bundle_version": "1.0.0",
-  "compiled_at": "2026-12-13T17:40:07.537067+00:00",
+  "compiled_at": "2026-12-13T19:29:09.064669+00:00",
   "profile": "public-demo",
   "corpus_fingerprint": "55f1fdcc31639bac72433638f86d9b20078f51a8b85060a48b2ff2e952a283a4",
   "export_policy": {

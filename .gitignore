@@ -8,3 +8,7 @@ coverage/
 # Generated bundle outside public/ (the deployable copy lives in public/bundle)
 /bundle/
 
+
+test-results/
+playwright-report/
+

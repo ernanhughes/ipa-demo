@@ -19,9 +19,13 @@ import {
   aggregateDocuments,
   buildIndex,
   highlight,
+  reciprocalRankFusion,
   searchPassages,
+  semanticSearch,
+  type PassageHit,
   type SearchIndex,
 } from "./lib/search";
+import { BrowserEmbedder, type EmbedderStatus } from "./lib/embeddings";
 import { briefToJson, briefToMarkdown, buildExtractiveBrief } from "./lib/research";
 import {
   addEntry,
@@ -94,6 +98,10 @@ function useLibrary(): { library: LibraryState | null; error: string | null; loa
     };
   }, []);
   return { library, error, loading };
+}
+
+function round1(value: number): number {
+  return Math.round(value * 10) / 10;
 }
 
 function download(filename: string, content: string, type = "text/plain"): void {
@@ -302,10 +310,74 @@ function SearchPage({ library }: { library: LibraryState }) {
   const [params, setParams] = useSearchParams();
   const query = params.get("q") ?? "";
   const [input, setInput] = useState(query);
-  const hits = useMemo(
+  const [mode, setMode] = useState<"keyword" | "semantic" | "hybrid">("keyword");
+  const [embedder] = useState(() => new BrowserEmbedder());
+  const [embedderStatus, setEmbedderStatus] = useState<EmbedderStatus>({
+    state: "idle",
+    detail: "not loaded",
+    model: "",
+    progress: null,
+  });
+  const [embeddings, setEmbeddings] = useState<Float32Array | null>(null);
+  const [semanticHits, setSemanticHits] = useState<PassageHit[]>([]);
+  const [semanticLatency, setSemanticLatency] = useState<number | null>(null);
+  const [semanticError, setSemanticError] = useState<string | null>(null);
+
+  useEffect(() => () => embedder.terminate(), [embedder]);
+
+  const enableSemantic = async () => {
+    embedder.onStatus = setEmbedderStatus;
+    setSemanticError(null);
+    try {
+      await embedder.load();
+      setEmbeddings(await library.reader.embeddings());
+    } catch (error) {
+      setSemanticError(String(error));
+    }
+  };
+
+  const keywordHits = useMemo(
     () => searchPassages(query, library.passages, library.documents, library.index, { limit: 60 }),
     [query, library],
   );
+
+  useEffect(() => {
+    let cancelled = false;
+    if (mode === "keyword" || !query || embedderStatus.state !== "ready" || !embeddings) {
+      setSemanticHits([]);
+      return;
+    }
+    (async () => {
+      try {
+        const started = performance.now();
+        const { vectors } = await embedder.embed([query]);
+        if (cancelled) return;
+        const hits = semanticSearch(
+          new Float32Array(vectors[0]),
+          library.passages,
+          library.documents,
+          embeddings,
+          library.manifest.embeddings.dimension,
+          { limit: 60 },
+        );
+        setSemanticHits(hits);
+        setSemanticLatency(round1(performance.now() - started));
+        setSemanticError(null);
+      } catch (error) {
+        if (!cancelled) setSemanticError(String(error));
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [mode, query, embedderStatus.state, embeddings, library, embedder]);
+
+  const hits =
+    mode === "keyword"
+      ? keywordHits
+      : mode === "semantic"
+        ? semanticHits
+        : reciprocalRankFusion([keywordHits, semanticHits]);
   const documents = aggregateDocuments(hits);
   return (
     <>
@@ -325,15 +397,52 @@ function SearchPage({ library }: { library: LibraryState }) {
         />
         <button className="btn" type="submit">Search</button>
       </form>
-      <p className="notice amber">
-        Keyword ranking only in this release. Semantic search requires a browser
-        query-embedding model, which is not shipped; the capability is reported as
-        unavailable rather than simulated.
-      </p>
+      <div className="card">
+        <div className="row">
+          <span className="muted">Retrieval mode</span>
+          {(["keyword", "semantic", "hybrid"] as const).map((value) => (
+            <button
+              key={value}
+              className={mode === value ? "btn" : "ghost"}
+              disabled={value !== "keyword" && embedderStatus.state !== "ready"}
+              onClick={() => setMode(value)}
+            >
+              {value}
+            </button>
+          ))}
+          {embedderStatus.state !== "ready" ? (
+            <button className="ghost" onClick={enableSemantic} disabled={embedderStatus.state === "loading"}>
+              {embedderStatus.state === "loading" ? "Acquiring embedding model…" : "Enable semantic search"}
+            </button>
+          ) : (
+            <span className="badge green">embedding model ready</span>
+          )}
+        </div>
+        {embedderStatus.state === "loading" && (
+          <p className="muted">
+            {embedderStatus.detail}
+            {embedderStatus.progress?.file
+              ? ` · ${embedderStatus.progress.file} ${Math.round((embedderStatus.progress.progress ?? 0) * 100)}%`
+              : ""}
+          </p>
+        )}
+        {embedderStatus.state === "ready" && (
+          <p className="muted">
+            Model {embedderStatus.model} · exact cosine search over {library.manifest.embeddings.count} compiled passage vectors
+            {semanticLatency !== null ? ` · last query ${semanticLatency} ms` : ""}
+          </p>
+        )}
+        {embedderStatus.state === "failed" && <p className="notice red">{embedderStatus.detail}</p>}
+        {semanticError && <p className="notice red">{semanticError}</p>}
+        <p className="muted" style={{ marginTop: "0.4rem" }}>
+          Semantic search downloads a small embedding model once (cached by the browser). Keyword
+          search always works without it. No question leaves this browser.
+        </p>
+      </div>
       {query && (
         <>
           <p className="muted">
-            {hits.length} passages in {documents.length} documents for “{query}”.
+            {hits.length} passages in {documents.length} documents for “{query}” ({mode} mode).
           </p>
           {documents.map((hit) => (
             <div key={hit.document.id} className="card">

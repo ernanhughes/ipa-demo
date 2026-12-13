@@ -1,0 +1,87 @@
+{
+  "schema": "ipa.demo-release.v1",
+  "compiled_at": "2026-12-13T19:29:23Z",
+  "bundle_version": "1.0.0",
+  "corpus_fingerprint": "55f1fdcc31639bac72433638f86d9b20078f51a8b85060a48b2ff2e952a283a4",
+  "documents": 42,
+  "passages": 5790,
+  "embeddings": 5790,
+  "embedding_dimension": 384,
+  "dist_bytes": 60162013,
+  "dist_files": 19,
+  "checksums": {
+    "assets/embedding.worker-DyUkR8SL.js": "b335e74240937245fe578db5fec01622d9b71c87799e00b68eebcafff796b143",
+    "assets/index-2C2xUwAb.js": "f3cf6aa61088682030135030febbefc27ad1bcbdad1ad0cd020ace07be09943f",
+    "assets/index-Mo1ZR0EK.css": "866d59ed5e34a68953a8e7ded13678944d661ed9b98fb3a8946b9df644eeee72",
+    "assets/ort-wasm-simd-threaded.asyncify-CxOG5pUO.wasm": "49871f5a4409519797e127440868a6d1923339d9185907f301a5b2a1d90af082",
+    "bundle/library/authors.json": "2def741a81a9806e1292f85ef94cd93a917f6ba8793900061b6428a09f87b6f7",
+    "bundle/library/collections.json": "436b3a15d666b3c66ae1b27bbc0b23d78fe795caa673cfb14feb91f86e805baa",
+    "bundle/library/documents.json": "6ec34e4b3ac94cfb58d2bb808ea8c1275c39d759cc2ef9d8b7695b0c22b478b3",
+    "bundle/library/embeddings.f32": "3ca636dcd324c16cfaafca3878901a15ff23a04a20266ad63edfb0cf43636412",
+    "bundle/library/passages.json": "054f404b03b8c89d1b731a347a92f3267be1fe5b72fa2924ef17c3f8013be261",
+    "bundle/library/subjects.json": "f235071d687f00872b646cee046e205f1e1b1ef2edb87918dc887b323bee45e5",
+    "bundle/manifest.json": "9328f23c705265375010fb0bd1c4588dc85be8d0b7fe95939f8eade1f5526e47",
+    "bundle.previous/library/authors.json": "2def741a81a9806e1292f85ef94cd93a917f6ba8793900061b6428a09f87b6f7",
+    "bundle.previous/library/collections.json": "436b3a15d666b3c66ae1b27bbc0b23d78fe795caa673cfb14feb91f86e805baa",
+    "bundle.previous/library/documents.json": "6ec34e4b3ac94cfb58d2bb808ea8c1275c39d759cc2ef9d8b7695b0c22b478b3",
+    "bundle.previous/library/embeddings.f32": "3ca636dcd324c16cfaafca3878901a15ff23a04a20266ad63edfb0cf43636412",
+    "bundle.previous/library/passages.json": "054f404b03b8c89d1b731a347a92f3267be1fe5b72fa2924ef17c3f8013be261",
+    "bundle.previous/library/subjects.json": "f235071d687f00872b646cee046e205f1e1b1ef2edb87918dc887b323bee45e5",
+    "bundle.previous/manifest.json": "4e274b9027f88a44427a25cca600178c9fbb2f16318b7b81ffc32557c1583536",
+    "index.html": "330f6eddd82fc6c891ffe08124137b1dd825ea0621b7e233379fbb8e65cfb265"
+  },
+  "measurements": {
+    "initial_js_gzip_bytes": null,
+    "lazy_wasm_bytes": 26861777,
+    "embeddings_bytes": 8893440,
+    "semantic_query_latency_ms": 99.8,
+    "browser_ai": "Prompt API exposed; no on-device model in Chromium (echo only)"
+  },
+  "limitations": [
+    "Original PDFs are not included by default.",
+    "Semantic ranking quality has not been compared with the canonical benchmark.",
+    "Browser-managed AI did not execute live inference in the qualification browser.",
+    "No AI Bus publication is performed by this pipeline."
+  ],
+  "steps": {
+    "export": {
+      "documents": 42,
+      "passages": 5790,
+      "embeddings": 5790,
+      "dimension": 384,
+      "corpus_fingerprint": "55f1fdcc31639bac72433638f86d9b20078f51a8b85060a48b2ff2e952a283a4",
+      "validation": {
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      }
+    },
+    "bundle_validation": {
+      "ok": true,
+      "errors": [],
+      "warnings": []
+    },
+    "build": {
+      "command": "npm run build",
+      "exit_code": 0,
+      "duration_s": 7.0,
+      "stdout_tail": "ilding for production...\u001b[36m\u001b[39m\ntransforming...\n\u001b[32m\u2713\u001b[39m 40 modules transformed.\nrendering chunks...\ncomputing gzip size...\n\u001b[2mdist/\u001b[22m\u001b[32mindex.html                                            \u001b[39m\u001b[1m\u001b[2m     0.58 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m \u2502 gzip:  0.35 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[32massets/embedding.worker-DyUkR8SL.js                   \u001b[39m\u001b[1m\u001b[2m   563.01 kB\u001b[22m\u001b[1m\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[32massets/ort-wasm-simd-threaded.asyncify-CxOG5pUO.wasm  \u001b[39m\u001b[1m\u001b[2m26,861.78 kB\u001b[22m\u001b[1m\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[35massets/index-Mo1ZR0EK.css                             \u001b[39m\u001b[1m\u001b[2m     3.11 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m \u2502 gzip:  1.18 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[36massets/index-2C2xUwAb.js                              \u001b[39m\u001b[1m\u001b[2m   197.67 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m \u2502 gzip: 63.70 kB\u001b[22m\n\u001b[32m\u2713 built in 3.23s\u001b[39m\n",
+      "stderr_tail": ""
+    },
+    "unit_tests": {
+      "command": "npm test",
+      "exit_code": 0,
+      "duration_s": 2.5,
+      "stdout_tail": "\n> ipa-demo@0.1.0 test\n> vitest run\n\n\n RUN  v4.1.12 C:/Projects/ipa-demo\n\n\n Test Files  3 passed (3)\n      Tests  13 passed (13)\n   Start at  19:29:17\n   Duration  1.25s (transform 153ms, setup 0ms, import 210ms, tests 19ms, environment 2.97s)\n\n",
+      "stderr_tail": "\u001b[2m7:29:17 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33mwarning: `esbuild` option was specified by \"vite:react-babel\" plugin. This option is deprecated, please use `oxc` instead.\u001b[39m\n\u001b[2m7:29:17 PM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33mwarning: `optimizeDeps.esbuildOptions` option was specified by \"vite:react-babel\" plugin. This option is deprecated, please use `optimizeDeps.rolldownOptions` instead.\u001b[39m\n\u001b[33mBoth esbuild and oxc options were set. oxc options will be used and esbuild options will be ignored.\u001b[39m The following esbuild options were set: `{ jsx: 'automatic', jsxImportSource: undefined }`\n"
+    },
+    "browser_tests": {
+      "command": "npx playwright test",
+      "exit_code": 0,
+      "duration_s": 4.4,
+      "stdout_tail": "\nRunning 1 test using 1 worker\n\n  ok 1 [chromium] \u203a e2e\\demo.spec.ts:3:1 \u203a compiled application works under a nested static path (1.1s)\n\n  1 passed (2.4s)\n",
+      "stderr_tail": ""
+    }
+  },
+  "dist_sha256_manifest": "330f6eddd82fc6c891ffe08124137b1dd825ea0621b7e233379fbb8e65cfb265"
+}
