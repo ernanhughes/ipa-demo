@@ -7,7 +7,7 @@ database or inference server.
 
 ```powershell
 cd C:\Projects\ipa-demo
-npm install
+npm ci
 npm run build
 ```
 
@@ -62,8 +62,11 @@ context.
 
 The embedding model (~33 MB, `Xenova/bge-small-en-v1.5`) is **not** in `dist/`.
 It is downloaded from the Hugging Face CDN only after the visitor clicks
-**Enable semantic search**, then cached by the browser. After the first download
-the application works offline; keyword search works with no download at all.
+**Enable semantic search**, then cached by the browser. Keyword search works with
+no download at all. Caching means later use should not need the network, but a
+complete offline run of the published site has not been qualified in this
+release: the offline qualification covered the application bundle and local
+inference, not the model CDN cache.
 
 ## 7. AI Bus / Hugo publication example
 
@@ -88,7 +91,12 @@ npm run build
 
 # 2. Copy the static application (never the rollback or staging directories)
 $target = "<path-to-aibussin.com>\static\demos\ipa-library"
-if (Test-Path $target) { Move-Item $target "$target.previous" }
+# Rollback lives OUTSIDE Hugo's static tree so it can never be published.
+$rollbackRoot = "<path-to-aibussin.com>\release-backups\demos"
+New-Item -ItemType Directory -Force -Path $rollbackRoot | Out-Null
+if (Test-Path $target) {
+  Move-Item $target (Join-Path $rollbackRoot ("ipa-library-" + (Get-Date -Format "yyyyMMdd-HHmmss")))
+}
 New-Item -ItemType Directory -Force -Path $target | Out-Null
 Copy-Item dist\* $target -Recurse
 
@@ -120,11 +128,16 @@ Then open the URL in a browser and run the smoke workflow.
 
 ## 10. Rollback
 
-Keep the previous release directory (`ipa-library.previous`). To roll back:
+Keep the previous release **outside** Hugo's `static/` directory, for example
+`aibussin.com\release-backups\demos\ipa-library-<timestamp>`. Anything inside
+`static/` is published, including a directory named `.previous`.
+
+To roll back:
 
 ```powershell
-Remove-Item <target>
-Rename-Item <target.previous> <target>
+$target = "<path-to-aibussin.com>\static\demos\ipa-library"
+Remove-Item $target -Recurse
+Copy-Item "<path-to-aibussin.com>\release-backups\demos\ipa-library-<timestamp>" $target -Recurse
 ```
 
 No database state is involved.

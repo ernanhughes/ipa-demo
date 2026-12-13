@@ -14,7 +14,7 @@ The shortest reliable route from checkout to a working local application.
 ```powershell
 git clone https://github.com/ernanhughes/ipa-demo.git
 cd ipa-demo
-npm install
+npm ci
 ```
 
 Expected: dependencies installed from `package-lock.json`.

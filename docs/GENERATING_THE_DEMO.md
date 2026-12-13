@@ -1,8 +1,9 @@
 # Generating the Demo from IPA Library
 
 The authoritative end-to-end guide: from the canonical IPA Library database to a
-working IPA Demo distribution. All commands were executed during the
-IPA-COMPILED-DOCS-01 verification unless marked otherwise.
+working IPA Demo distribution. Commands were verified across separate executions
+in this project; they were not all re-executed in one continuous run, so each
+step lists what it produced when it was last verified.
 
 Working example paths:
 
@@ -107,7 +108,7 @@ Get-Content C:\Projects\ipa-demo\public\bundle\manifest.json -Raw | ConvertFrom-
 
 ```powershell
 cd C:\Projects\ipa-demo
-npm install
+npm ci
 npm test
 npm run build
 npm run e2e
@@ -120,7 +121,7 @@ Expected: 27 unit tests pass; the Playwright smoke test passes against
 
 ```powershell
 cd C:\Projects\ipa-demo
-node scripts/package-release.mjs --version 0.1.1 --source-revision cf6e743
+node scripts/package-release.mjs --version 0.1.1 --source-revision <ipa-library-sha>
 ```
 
 Expected: `"passed": true`, a `release/ipa-demo-v0.1.1.zip` (~17 MB compressed,

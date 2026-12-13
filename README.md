@@ -86,7 +86,7 @@ Prerequisites: Node.js 20+, npm, and a compiled bundle in `public/bundle/`.
 ```powershell
 git clone https://github.com/ernanhughes/ipa-demo.git
 cd ipa-demo
-npm install
+npm ci
 npm run dev        # Vite development server
 npm test           # unit tests
 npm run build      # production build into dist/
@@ -195,7 +195,7 @@ These are development measurements on ten queries, not independently validated o
 ## Development and testing
 
 ```powershell
-npm install
+npm ci
 npx tsc --noEmit
 npm test                      # Vitest unit tests
 npm run build
