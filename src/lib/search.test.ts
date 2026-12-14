@@ -4,8 +4,10 @@ import {
   aggregateDocuments,
   buildIndex,
   highlight,
+  reciprocalRankFusion,
   scorePassage,
   searchPassages,
+  semanticSearch,
   tokenize,
 } from "./search";
 
@@ -84,5 +86,41 @@ describe("highlight", () => {
   });
   it("returns one unmatched part when there are no terms", () => {
     expect(highlight("text", [])).toEqual([{ text: "text", match: false }]);
+  });
+});
+
+describe("filtered semantic retrieval", () => {
+  const vectors = new Float32Array([
+    1, 0, 0,      // passage 11 (document 1)
+    0.9, 0.1, 0,  // passage 12 (document 1)
+    0.95, 0.05, 0, // passage 21 (document 2)
+  ]);
+  const query = new Float32Array([1, 0, 0]);
+
+  it("ranks the whole population when unrestricted", () => {
+    const hits = semanticSearch(query, passages, documents, vectors, 3, {
+      limit: 10,
+      minScore: 0,
+    });
+    expect(new Set(hits.map((hit) => hit.document?.id))).toEqual(new Set([1, 2]));
+  });
+
+  it("restricts the candidate set to the eligible documents before ranking", () => {
+    const hits = semanticSearch(query, passages, documents, vectors, 3, {
+      limit: 10,
+      minScore: 0,
+      documentIds: new Set([2]),
+    });
+    expect(hits.every((hit) => hit.document?.id === 2)).toBe(true);
+    expect(hits[0].passage.id).toBe(21);
+  });
+
+  it("fusion is deterministic and rank-based", () => {
+    const keyword = searchPassages("open data", passages, documents, buildIndex(passages), { limit: 10 });
+    const semantic = semanticSearch(query, passages, documents, vectors, 3, { limit: 10, minScore: 0 });
+    const first = reciprocalRankFusion([keyword, semantic]);
+    const second = reciprocalRankFusion([keyword, semantic]);
+    expect(first.map((hit) => hit.passage.id)).toEqual(second.map((hit) => hit.passage.id));
+    expect(first[0].score).toBeGreaterThanOrEqual(first[first.length - 1].score);
   });
 });

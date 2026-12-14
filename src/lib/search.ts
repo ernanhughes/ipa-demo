@@ -160,6 +160,7 @@ export function highlight(text: string, terms: string[]): { text: string; match:
 
 export interface SemanticOptions extends SearchOptions {
   minScore?: number;
+  documentIds?: Set<number>;
 }
 
 /**
@@ -182,6 +183,7 @@ export function semanticSearch(
   const hits: PassageHit[] = [];
   for (const passage of passages) {
     if (options.documentId != null && passage.document_id !== options.documentId) continue;
+    if (options.documentIds && !options.documentIds.has(passage.document_id)) continue;
     const document = documentsById.get(passage.document_id);
     if (options.collectionId != null && document?.collection_id !== options.collectionId) {
       continue;

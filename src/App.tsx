@@ -27,6 +27,7 @@ import {
 } from "./lib/search";
 import { BrowserEmbedder, EMBEDDING_MODEL_ID, type EmbedderStatus } from "./lib/embeddings";
 import { AcademicDetails, CitationPanel, DiscoveryPanel } from "./components/PublicationIntelligence";
+import { filterDocuments, parseFilters } from "./lib/discovery";
 import { trace } from "./lib/observability";
 import { briefToJson, briefToMarkdown, buildExtractiveBrief } from "./lib/research";
 import {
@@ -381,9 +382,19 @@ function SearchPage({ library }: { library: LibraryState }) {
     }
   };
 
+  // Eligible institutional population: filters are applied to the candidate
+  // set before ranking, never after an unbounded top-k.
+  const eligibleDocumentIds = useMemo(() => {
+    const filters = parseFilters(params);
+    return new Set(filterDocuments(library.documents, filters).map((document) => document.id));
+  }, [params, library.documents]);
+
   const keywordHits = useMemo(
-    () => searchPassages(query, library.passages, library.documents, library.index, { limit: 60 }),
-    [query, library],
+    () =>
+      searchPassages(query, library.passages, library.documents, library.index, {
+        limit: 120,
+      }).filter((hit) => eligibleDocumentIds.has(hit.passage.document_id)).slice(0, 60),
+    [query, library, eligibleDocumentIds],
   );
 
   useEffect(() => {
@@ -403,7 +414,7 @@ function SearchPage({ library }: { library: LibraryState }) {
           library.documents,
           embeddings,
           library.manifest.embeddings.dimension,
-          { limit: 60 },
+          { limit: 60, documentIds: eligibleDocumentIds },
         );
         setSemanticHits(hits);
         setSemanticLatency(round1(performance.now() - started));
@@ -415,7 +426,7 @@ function SearchPage({ library }: { library: LibraryState }) {
     return () => {
       cancelled = true;
     };
-  }, [mode, query, embedderStatus.state, embeddings, library, embedder]);
+  }, [mode, query, embedderStatus.state, embeddings, library, embedder, eligibleDocumentIds]);
 
   const hits =
     mode === "keyword"
