@@ -54,6 +54,25 @@ export interface BundleManifest {
   checksums: Record<string, string>;
 }
 
+export interface AcademicMetadata {
+  abstract?: string;
+  publication_type?: string;
+  publication_date?: string;
+  authors?: { name: string; orcid?: string | null; affiliation?: string | null; order?: number }[];
+  affiliations?: string[];
+  faculty?: string;
+  department?: string;
+  keywords?: string[];
+  subjects?: string[];
+  language?: string;
+  doi?: string;
+  orcid?: string;
+  funding?: { funder: string; award_id?: string | null; programme?: string | null }[];
+  publication_version?: string;
+  licence?: string;
+  source_url?: string;
+}
+
 export interface BundleDocument {
   id: number;
   title: string;
@@ -72,6 +91,7 @@ export interface BundleDocument {
   file_size: number;
   passage_count: number;
   original: { file: string; content_type: string; file_size: number } | null;
+  academic?: AcademicMetadata | null;
 }
 
 export interface BundlePassage {

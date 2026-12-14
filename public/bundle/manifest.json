@@ -4,10 +4,10 @@
     "id": "ipa-library",
     "name": "IPA Library"
   },
-  "application_revision": "8a091e040e326adba2a0cf14bc78d66d6c496e36",
+  "application_revision": "22c6c7716ad62f12fbe69dc328f34b625f93ed2a",
   "compiler_version": "ipa-compiler/1",
   "bundle_version": "1.0.0",
-  "compiled_at": "2026-12-13T19:29:09.064669+00:00",
+  "compiled_at": "2026-12-14T22:26:39.216548+00:00",
   "profile": "public-demo",
   "corpus_fingerprint": "55f1fdcc31639bac72433638f86d9b20078f51a8b85060a48b2ff2e952a283a4",
   "export_policy": {
@@ -702,6 +702,30 @@
     "https_recommended": true,
     "javascript": true
   },
+  "customer_profile": {
+    "id": "ipa-institutional",
+    "product": "ipa-library",
+    "requested_capabilities": [
+      "academic-citations",
+      "academic-metadata",
+      "ai-assisted-metadata",
+      "doi-management",
+      "embargo",
+      "keyword-retrieval",
+      "microsoft-entra",
+      "oai-pmh",
+      "orcid",
+      "preservation",
+      "research-history",
+      "semantic-retrieval",
+      "static-compilation"
+    ],
+    "compiled_capabilities": [
+      "keyword-retrieval",
+      "semantic-retrieval",
+      "static-compilation"
+    ]
+  },
   "attribution": {
     "publisher": "Government of Ireland documents are attributed per document.",
     "licenses": [
@@ -720,7 +744,7 @@
   "checksums": {
     "library/authors.json": "2def741a81a9806e1292f85ef94cd93a917f6ba8793900061b6428a09f87b6f7",
     "library/collections.json": "436b3a15d666b3c66ae1b27bbc0b23d78fe795caa673cfb14feb91f86e805baa",
-    "library/documents.json": "6ec34e4b3ac94cfb58d2bb808ea8c1275c39d759cc2ef9d8b7695b0c22b478b3",
+    "library/documents.json": "2465bd832e56d11c57acf5fa4ecae3a17ee757d5f106104d3a2b95808981f1f5",
     "library/embeddings.f32": "3ca636dcd324c16cfaafca3878901a15ff23a04a20266ad63edfb0cf43636412",
     "library/passages.json": "054f404b03b8c89d1b731a347a92f3267be1fe5b72fa2924ef17c3f8013be261",
     "library/subjects.json": "f235071d687f00872b646cee046e205f1e1b1ef2edb87918dc887b323bee45e5"

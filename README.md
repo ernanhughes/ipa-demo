@@ -24,7 +24,9 @@ Planned URL: **https://aibussin.com/demos/ipa-library/** - **not yet published**
 
 | Capability | Status |
 |---|---|
-| Document browsing, collections, authors, subjects | Implemented and browser-tested |
+| Document browsing, collections, authors, subjects, institutions | Implemented and browser-tested |
+| Academic metadata display and citation export (APA, Harvard, BibTeX, RIS) | Implemented |
+| Advanced discovery filters, disjunctive facets and sorting | Implemented |
 | Keyword search (BM25 over passages) | Implemented and browser-tested |
 | Semantic search (browser query embeddings + exact cosine over 5,790 compiled vectors) | Implemented and browser-executed in Chromium |
 | Hybrid retrieval (reciprocal rank fusion) | Implemented and browser-executed |

@@ -26,6 +26,7 @@ import {
   type SearchIndex,
 } from "./lib/search";
 import { BrowserEmbedder, EMBEDDING_MODEL_ID, type EmbedderStatus } from "./lib/embeddings";
+import { AcademicDetails, CitationPanel, DiscoveryPanel } from "./components/PublicationIntelligence";
 import { trace } from "./lib/observability";
 import { briefToJson, briefToMarkdown, buildExtractiveBrief } from "./lib/research";
 import {
@@ -84,10 +85,21 @@ function useLibrary(): { library: LibraryState | null; error: string | null; loa
           reader.subjects(),
         ]);
         if (cancelled) return;
+        const authorNames = new Map(authors.map((author) => [author.id, author.name]));
+        const subjectNames = new Map(subjects.map((subject) => [subject.id, subject.name]));
+        const enriched = documents.map((document) => ({
+          ...document,
+          authorNames: document.author_ids
+            .map((id) => authorNames.get(id))
+            .filter(Boolean) as string[],
+          subjectNames: document.subject_ids
+            .map((id) => subjectNames.get(id))
+            .filter(Boolean) as string[],
+        }));
         setLibrary({
           reader,
           manifest,
-          documents,
+          documents: enriched,
           passages,
           collections,
           authors,
@@ -135,6 +147,7 @@ function Layout({ children }: { children: React.ReactNode }) {
     ["/research", "Research"],
     ["/workspace", "Workspace"],
     ["/history", "History"],
+    ["/institutions", "Institutions"],
     ["/capabilities", "Capabilities"],
     ["/about", "About"],
     ["/help", "Help"],
@@ -278,7 +291,7 @@ function DocumentPage({ library }: { library: LibraryState }) {
   const passages = library.passages.filter((passage) => passage.document_id === documentId);
   const authorNames = document.author_ids
     .map((authorId) => library.authors.find((author) => author.id === authorId)?.name)
-    .filter(Boolean);
+    .filter(Boolean) as string[];
   const subjectNames = document.subject_ids
     .map((subjectId) => library.subjects.find((subject) => subject.id === subjectId)?.name)
     .filter(Boolean);
@@ -304,6 +317,9 @@ function DocumentPage({ library }: { library: LibraryState }) {
         </dl>
         {document.description && <p className="muted">{document.description}</p>}
       </div>
+      <AcademicDetails document={document} />
+      <CitationPanel document={document} authorNames={authorNames} />
+
       <div className="card">
         <h2>Indexed passages</h2>
         {passages.slice(0, limit).map((passage) => (
@@ -502,6 +518,8 @@ function SearchPage({ library }: { library: LibraryState }) {
           {!hits.length && <p>No passage matched. Try broader keywords.</p>}
         </>
       )}
+
+      <DiscoveryPanel documents={library.documents} />
     </>
   );
 }
@@ -894,6 +912,38 @@ function HistoryPage() {
   );
 }
 
+
+function InstitutionsPage({ library }: { library: LibraryState }) {
+  const faculties = new Map<string, number>();
+  const departments = new Map<string, number>();
+  for (const document of library.documents) {
+    const academic = document.academic ?? {};
+    if (academic.faculty) faculties.set(academic.faculty, (faculties.get(academic.faculty) ?? 0) + 1);
+    if (academic.department) departments.set(academic.department, (departments.get(academic.department) ?? 0) + 1);
+  }
+  const render = (label: string, key: string, entries: Map<string, number>) => (
+    <section className="card">
+      <h2>{label}</h2>
+      {entries.size === 0 && <p className="muted">No institutional units recorded in this compiled edition.</p>}
+      <div className="list">
+        {[...entries.entries()].sort().map(([name, count]) => (
+          <Link key={name} to={`/search?${key}=${encodeURIComponent(name)}`} className="item">
+            <strong>{name}</strong>
+            <span className="muted"> · {count} publication(s)</span>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+  return (
+    <>
+      <h1>Institutions</h1>
+      <p className="muted">Institutional structure is synthetic demonstration data, not the real IPA organisation.</p>
+      {render("Faculties", "faculty", faculties)}
+      {render("Departments", "department", departments)}
+    </>
+  );
+}
 export function App() {
   const { library, error, loading } = useLibrary();
   if (loading) {
@@ -916,6 +966,7 @@ export function App() {
         <Route path="/research" element={<ResearchPage library={library} />} />
         <Route path="/workspace" element={<WorkspacePage />} />
         <Route path="/history" element={<HistoryPage />} />
+        <Route path="/institutions" element={<InstitutionsPage library={library} />} />
         <Route path="/capabilities" element={<CapabilitiesPage library={library} />} />
         <Route path="/qualification" element={<QualificationPage />} />
         <Route path="/about" element={<AboutPage />} />

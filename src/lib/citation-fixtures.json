@@ -1,0 +1,91 @@
+{
+  "schema": "ipa.citation-fixtures.v1",
+  "generated_by": "backend/scripts/generate_citation_fixtures.py",
+  "note": "Canonical expected output from the Python citation implementation; the TypeScript runtime must match.",
+  "cases": [
+    {
+      "source": {
+        "document_id": 32,
+        "title": "National Digital Strategy",
+        "authors": [
+          "Government of Ireland"
+        ],
+        "year": 2022,
+        "publisher": "Digital Government",
+        "url": "https://assets.gov.ie/static/documents/national-digital-strategy.pdf",
+        "doi": null,
+        "document_type": "report",
+        "accessed": null
+      },
+      "expected": {
+        "apa": "Ireland, G. o. (2022). *National Digital Strategy*. Digital Government. https://assets.gov.ie/static/documents/national-digital-strategy.pdf",
+        "harvard": "Ireland, Government of (2022) *National Digital Strategy*. Digital Government. Available at: https://assets.gov.ie/static/documents/national-digital-strategy.pdf.",
+        "bibtex": "@techreport{ireland2022ipa32,\n  author = {Government of Ireland},\n  title = {{National Digital Strategy}},\n  year = {2022},\n  institution = {Digital Government},\n  type = {report},\n  url = {https://assets.gov.ie/static/documents/national-digital-strategy.pdf}\n}",
+        "ris": "TY  - RPRT\nTI  - National Digital Strategy\nAU  - Government of Ireland\nPY  - 2022\nPB  - Digital Government\nUR  - https://assets.gov.ie/static/documents/national-digital-strategy.pdf\nER  - \n"
+      }
+    },
+    {
+      "source": {
+        "document_id": 45,
+        "title": "Open Data Strategy",
+        "authors": [
+          "Paschal Donohoe"
+        ],
+        "year": 2023,
+        "publisher": "Government of Ireland",
+        "url": "https://example.org/open-data",
+        "doi": "10.1234/abcd.5678",
+        "document_type": "report",
+        "accessed": "2026-12-14"
+      },
+      "expected": {
+        "apa": "Donohoe, P. (2023). *Open Data Strategy*. Government of Ireland. https://doi.org/10.1234/abcd.5678",
+        "harvard": "Donohoe, Paschal (2023) *Open Data Strategy*. Government of Ireland. Available at: https://example.org/open-data (Accessed: 2026-12-14).",
+        "bibtex": "@techreport{donohoe2023ipa45,\n  author = {Paschal Donohoe},\n  title = {{Open Data Strategy}},\n  year = {2023},\n  institution = {Government of Ireland},\n  type = {report},\n  url = {https://example.org/open-data},\n  doi = {10.1234/abcd.5678}\n}",
+        "ris": "TY  - RPRT\nTI  - Open Data Strategy\nAU  - Paschal Donohoe\nPY  - 2023\nPB  - Government of Ireland\nUR  - https://example.org/open-data\nDO  - 10.1234/abcd.5678\nER  - \n"
+      }
+    },
+    {
+      "source": {
+        "document_id": 7,
+        "title": "A Study of Retrieval",
+        "authors": [
+          "Ada Lovelace",
+          "Grace Hopper",
+          "Alan Turing"
+        ],
+        "year": 2024,
+        "publisher": "IPA Library",
+        "url": null,
+        "doi": null,
+        "document_type": "article",
+        "accessed": null
+      },
+      "expected": {
+        "apa": "Lovelace, A., Hopper, G., & Turing, A. (2024). *A Study of Retrieval*. IPA Library.",
+        "harvard": "Lovelace, Ada, Hopper, Grace and Turing, Alan (2024) *A Study of Retrieval*. IPA Library..",
+        "bibtex": "@article{lovelace2024ipa7,\n  author = {Ada Lovelace and Grace Hopper and Alan Turing},\n  title = {{A Study of Retrieval}},\n  year = {2024},\n  institution = {IPA Library},\n  type = {article}\n}",
+        "ris": "TY  - JOUR\nTI  - A Study of Retrieval\nAU  - Ada Lovelace\nAU  - Grace Hopper\nAU  - Alan Turing\nPY  - 2024\nPB  - IPA Library\nER  - \n"
+      }
+    },
+    {
+      "source": {
+        "document_id": 99,
+        "title": "Untitled Deposit",
+        "authors": [],
+        "year": null,
+        "publisher": null,
+        "url": null,
+        "doi": null,
+        "document_type": "dataset",
+        "accessed": null
+      },
+      "expected": {
+        "apa": "Unknown author (n.d.). *Untitled Deposit*.",
+        "harvard": "Unknown author (no date) *Untitled Deposit*..",
+        "bibtex": "@article{ipandipa99,\n  author = {Unknown},\n  title = {{Untitled Deposit}},\n  year = {n.d.},\n  institution = {IPA Library},\n  type = {dataset}\n}",
+        "ris": "TY  - JOUR\nTI  - Untitled Deposit\nER  - \n"
+      }
+    }
+  ]
+}
