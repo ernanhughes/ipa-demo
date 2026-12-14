@@ -7,7 +7,8 @@ test("compiled application works under a nested static path", async ({ page }) =
   });
   await page.goto("./");
   await expect(page.getByRole("heading", { name: "IPA Library", exact: true })).toBeVisible();
-  await expect(page.getByText("42 public documents")).toBeVisible();
+  const manifest = await (await page.request.get("./bundle/manifest.json")).json();
+  await expect(page.getByText(`${manifest.documents.length} public documents`)).toBeVisible();
 
   await page.getByRole("link", { name: "Browse the library →" }).click();
   await expect(page.getByRole("heading", { name: "Library" })).toBeVisible();

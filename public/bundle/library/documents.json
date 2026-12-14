@@ -1141,5 +1141,831 @@
     "passage_count": 5,
     "academic": null,
     "original": null
+  },
+  {
+    "id": 397,
+    "title": "Open Data Publication Workflows",
+    "description": "Synthetic institutional demonstration publication.",
+    "collection_id": 92,
+    "author_ids": [
+      25,
+      26
+    ],
+    "subject_ids": [],
+    "publication_date": null,
+    "license": "CC BY 4.0 (demonstration)",
+    "attribution": "Institutional Demonstration Corpus (Synthetic)",
+    "provenance": null,
+    "source_url": null,
+    "checksum": "18022564b670a7625973dc9ff9c165e6b4e13ded8e3a0e0a2981e5e05c84eee0",
+    "version": 1,
+    "state": "published",
+    "private": false,
+    "content_type": "text/plain",
+    "file_size": 1114,
+    "passage_count": 1,
+    "academic": {
+      "authors": [
+        {
+          "name": "Ada Example",
+          "orcid": null,
+          "order": 1,
+          "affiliation": "Faculty of Digital Governance (synthetic)",
+          "corresponding": false
+        },
+        {
+          "name": "Ben Fixture",
+          "orcid": null,
+          "order": 2,
+          "affiliation": "Data Policy (synthetic)",
+          "corresponding": false
+        }
+      ],
+      "faculty": "Faculty of Digital Governance (synthetic)",
+      "licence": "CC BY 4.0 (demonstration)",
+      "abstract": "A study of publication workflows for open government data, including metadata quality, release approval and reuse barriers in a fictional institution.",
+      "keywords": [
+        "open data",
+        "publication"
+      ],
+      "language": "en-IE",
+      "department": "Data Policy (synthetic)",
+      "source_url": "https://example.org/synthetic/institutional-demonstration-synthetic/1",
+      "affiliations": [
+        "Faculty of Digital Governance (synthetic)",
+        "Data Policy (synthetic)"
+      ],
+      "publication_date": "2023-02-14",
+      "publication_type": "research",
+      "publication_version": "1.0"
+    },
+    "original": null
+  },
+  {
+    "id": 398,
+    "title": "Metadata Quality in Public Portals",
+    "description": "Synthetic institutional demonstration publication.",
+    "collection_id": 92,
+    "author_ids": [
+      26,
+      27
+    ],
+    "subject_ids": [],
+    "publication_date": null,
+    "license": "CC BY 4.0 (demonstration)",
+    "attribution": "Institutional Demonstration Corpus (Synthetic)",
+    "provenance": null,
+    "source_url": null,
+    "checksum": "5afcb3e8e78e78969968c86f11274470bfdeb653ba7813a02b63cc770c92381c",
+    "version": 1,
+    "state": "published",
+    "private": false,
+    "content_type": "text/plain",
+    "file_size": 1037,
+    "passage_count": 1,
+    "academic": {
+      "authors": [
+        {
+          "name": "Ben Fixture",
+          "orcid": null,
+          "order": 1,
+          "affiliation": "Faculty of Digital Governance (synthetic)",
+          "corresponding": false
+        },
+        {
+          "name": "Cara Sample",
+          "orcid": null,
+          "order": 2,
+          "affiliation": "Data Policy (synthetic)",
+          "corresponding": false
+        }
+      ],
+      "faculty": "Faculty of Digital Governance (synthetic)",
+      "licence": "CC BY 4.0 (demonstration)",
+      "abstract": "An assessment of metadata completeness and accuracy across a synthetic public data portal.",
+      "keywords": [
+        "metadata",
+        "quality"
+      ],
+      "language": "en-IE",
+      "department": "Data Policy (synthetic)",
+      "source_url": "https://example.org/synthetic/institutional-demonstration-synthetic/2",
+      "affiliations": [
+        "Faculty of Digital Governance (synthetic)",
+        "Data Policy (synthetic)"
+      ],
+      "publication_date": "2022-09-01",
+      "publication_type": "report",
+      "publication_version": "1.0"
+    },
+    "original": null
+  },
+  {
+    "id": 399,
+    "title": "Digital Service Onboarding",
+    "description": "Synthetic institutional demonstration publication.",
+    "collection_id": 92,
+    "author_ids": [
+      27,
+      28
+    ],
+    "subject_ids": [],
+    "publication_date": null,
+    "license": "CC BY 4.0 (demonstration)",
+    "attribution": "Institutional Demonstration Corpus (Synthetic)",
+    "provenance": null,
+    "source_url": null,
+    "checksum": "fa253c0f2ce70a758ead84852816b4b6f4c36da9b3fc5a5abd865749e870d401",
+    "version": 1,
+    "state": "published",
+    "private": false,
+    "content_type": "text/plain",
+    "file_size": 1063,
+    "passage_count": 1,
+    "academic": {
+      "authors": [
+        {
+          "name": "Cara Sample",
+          "orcid": null,
+          "order": 1,
+          "affiliation": "Faculty of Digital Governance (synthetic)",
+          "corresponding": false
+        },
+        {
+          "name": "Dev Placeholder",
+          "orcid": null,
+          "order": 2,
+          "affiliation": "Digital Services (synthetic)",
+          "corresponding": false
+        }
+      ],
+      "faculty": "Faculty of Digital Governance (synthetic)",
+      "licence": "CC BY 4.0 (demonstration)",
+      "abstract": "Practical guidance for onboarding citizens to fictional digital public services.",
+      "keywords": [
+        "digital services",
+        "onboarding"
+      ],
+      "language": "en-IE",
+      "department": "Digital Services (synthetic)",
+      "source_url": "https://example.org/synthetic/institutional-demonstration-synthetic/3",
+      "affiliations": [
+        "Faculty of Digital Governance (synthetic)",
+        "Digital Services (synthetic)"
+      ],
+      "publication_date": "2024-01-20",
+      "publication_type": "guidance",
+      "publication_version": "1.0"
+    },
+    "original": null
+  },
+  {
+    "id": 400,
+    "title": "Accessibility of Online Forms",
+    "description": "Synthetic institutional demonstration publication.",
+    "collection_id": 92,
+    "author_ids": [
+      28
+    ],
+    "subject_ids": [],
+    "publication_date": null,
+    "license": "CC BY 4.0 (demonstration)",
+    "attribution": "Institutional Demonstration Corpus (Synthetic)",
+    "provenance": null,
+    "source_url": null,
+    "checksum": "333b04568fc7d633efab19a5b1b0e4e849c597fcc60ca3b126d8500cc31d11b2",
+    "version": 1,
+    "state": "published",
+    "private": false,
+    "content_type": "text/plain",
+    "file_size": 1023,
+    "passage_count": 1,
+    "academic": {
+      "authors": [
+        {
+          "name": "Dev Placeholder",
+          "orcid": null,
+          "order": 1,
+          "affiliation": "Faculty of Digital Governance (synthetic)",
+          "corresponding": false
+        },
+        {
+          "name": "Ada Example",
+          "orcid": null,
+          "order": 2,
+          "affiliation": "Digital Services (synthetic)",
+          "corresponding": false
+        }
+      ],
+      "faculty": "Faculty of Digital Governance (synthetic)",
+      "licence": "CC BY 4.0 (demonstration)",
+      "abstract": "An accessibility audit of fictional online forms and recommendations.",
+      "keywords": [
+        "accessibility",
+        "forms"
+      ],
+      "language": "en-IE",
+      "department": "Digital Services (synthetic)",
+      "source_url": "https://example.org/synthetic/institutional-demonstration-synthetic/4",
+      "affiliations": [
+        "Faculty of Digital Governance (synthetic)",
+        "Digital Services (synthetic)"
+      ],
+      "publication_date": "2023-11-05",
+      "publication_type": "research",
+      "publication_version": "1.0"
+    },
+    "original": null
+  },
+  {
+    "id": 401,
+    "title": "Local Authority Records Retention",
+    "description": "Synthetic institutional demonstration publication.",
+    "collection_id": 92,
+    "author_ids": [
+      25,
+      26
+    ],
+    "subject_ids": [],
+    "publication_date": null,
+    "license": "CC BY 4.0 (demonstration)",
+    "attribution": "Institutional Demonstration Corpus (Synthetic)",
+    "provenance": null,
+    "source_url": null,
+    "checksum": "3582ce1579445b35be03515c86e10170fe69bc2a4b01b256e1b3567d25046347",
+    "version": 1,
+    "state": "published",
+    "private": false,
+    "content_type": "text/plain",
+    "file_size": 1027,
+    "passage_count": 1,
+    "academic": {
+      "authors": [
+        {
+          "name": "Ada Example",
+          "orcid": null,
+          "order": 1,
+          "affiliation": "Faculty of Public Policy (synthetic)",
+          "corresponding": false
+        },
+        {
+          "name": "Ben Fixture",
+          "orcid": null,
+          "order": 2,
+          "affiliation": "Local Government (synthetic)",
+          "corresponding": false
+        }
+      ],
+      "faculty": "Faculty of Public Policy (synthetic)",
+      "licence": "CC BY 4.0 (demonstration)",
+      "abstract": "A synthetic policy review of records retention practice in local authorities.",
+      "keywords": [
+        "records",
+        "retention"
+      ],
+      "language": "en-IE",
+      "department": "Local Government (synthetic)",
+      "source_url": "https://example.org/synthetic/institutional-demonstration-synthetic/5",
+      "affiliations": [
+        "Faculty of Public Policy (synthetic)",
+        "Local Government (synthetic)"
+      ],
+      "publication_date": "2021-06-30",
+      "publication_type": "policy",
+      "publication_version": "1.0"
+    },
+    "original": null
+  },
+  {
+    "id": 402,
+    "title": "Community Engagement Methods",
+    "description": "Synthetic institutional demonstration publication.",
+    "collection_id": 92,
+    "author_ids": [
+      26,
+      27
+    ],
+    "subject_ids": [],
+    "publication_date": null,
+    "license": "CC BY 4.0 (demonstration)",
+    "attribution": "Institutional Demonstration Corpus (Synthetic)",
+    "provenance": null,
+    "source_url": null,
+    "checksum": "2d8ebc71e20314fd9bebd67f7def66dc939c70ce7e87462422a1439341ebf185",
+    "version": 1,
+    "state": "published",
+    "private": false,
+    "content_type": "text/plain",
+    "file_size": 1020,
+    "passage_count": 1,
+    "academic": {
+      "authors": [
+        {
+          "name": "Ben Fixture",
+          "orcid": null,
+          "order": 1,
+          "affiliation": "Faculty of Public Policy (synthetic)",
+          "corresponding": false
+        },
+        {
+          "name": "Cara Sample",
+          "orcid": null,
+          "order": 2,
+          "affiliation": "Local Government (synthetic)",
+          "corresponding": false
+        }
+      ],
+      "faculty": "Faculty of Public Policy (synthetic)",
+      "licence": "CC BY 4.0 (demonstration)",
+      "abstract": "A comparative review of fictional community engagement methods.",
+      "keywords": [
+        "engagement",
+        "community"
+      ],
+      "language": "en-IE",
+      "department": "Local Government (synthetic)",
+      "source_url": "https://example.org/synthetic/institutional-demonstration-synthetic/6",
+      "affiliations": [
+        "Faculty of Public Policy (synthetic)",
+        "Local Government (synthetic)"
+      ],
+      "publication_date": "2023-04-12",
+      "publication_type": "article",
+      "publication_version": "1.0"
+    },
+    "original": null
+  },
+  {
+    "id": 403,
+    "title": "Workforce Planning Indicators",
+    "description": "Synthetic institutional demonstration publication.",
+    "collection_id": 92,
+    "author_ids": [
+      27,
+      28
+    ],
+    "subject_ids": [],
+    "publication_date": null,
+    "license": "CC BY 4.0 (demonstration)",
+    "attribution": "Institutional Demonstration Corpus (Synthetic)",
+    "provenance": null,
+    "source_url": null,
+    "checksum": "0159b87b290f8163107c416aa85af1111924651d90330c9708f5ebad7f009163",
+    "version": 1,
+    "state": "published",
+    "private": false,
+    "content_type": "text/plain",
+    "file_size": 1021,
+    "passage_count": 1,
+    "academic": {
+      "authors": [
+        {
+          "name": "Cara Sample",
+          "orcid": null,
+          "order": 1,
+          "affiliation": "Faculty of Public Policy (synthetic)",
+          "corresponding": false
+        },
+        {
+          "name": "Dev Placeholder",
+          "orcid": null,
+          "order": 2,
+          "affiliation": "Workforce Planning (synthetic)",
+          "corresponding": false
+        }
+      ],
+      "faculty": "Faculty of Public Policy (synthetic)",
+      "licence": "CC BY 4.0 (demonstration)",
+      "abstract": "A synthetic indicator set for public-sector workforce planning.",
+      "keywords": [
+        "workforce",
+        "indicators"
+      ],
+      "language": "en-IE",
+      "department": "Workforce Planning (synthetic)",
+      "source_url": "https://example.org/synthetic/institutional-demonstration-synthetic/7",
+      "affiliations": [
+        "Faculty of Public Policy (synthetic)",
+        "Workforce Planning (synthetic)"
+      ],
+      "publication_date": "2022-03-08",
+      "publication_type": "report",
+      "publication_version": "1.0"
+    },
+    "original": null
+  },
+  {
+    "id": 404,
+    "title": "Skills Development Programmes",
+    "description": "Synthetic institutional demonstration publication.",
+    "collection_id": 92,
+    "author_ids": [
+      28
+    ],
+    "subject_ids": [],
+    "publication_date": null,
+    "license": "CC BY 4.0 (demonstration)",
+    "attribution": "Institutional Demonstration Corpus (Synthetic)",
+    "provenance": null,
+    "source_url": null,
+    "checksum": "bfad28595e0f80283243be3d0b055ea7eaaab07f806752bf27540d5ac972faf6",
+    "version": 1,
+    "state": "published",
+    "private": false,
+    "content_type": "text/plain",
+    "file_size": 992,
+    "passage_count": 1,
+    "academic": {
+      "authors": [
+        {
+          "name": "Dev Placeholder",
+          "orcid": null,
+          "order": 1,
+          "affiliation": "Faculty of Public Policy (synthetic)",
+          "corresponding": false
+        },
+        {
+          "name": "Ada Example",
+          "orcid": null,
+          "order": 2,
+          "affiliation": "Workforce Planning (synthetic)",
+          "corresponding": false
+        }
+      ],
+      "faculty": "Faculty of Public Policy (synthetic)",
+      "licence": "CC BY 4.0 (demonstration)",
+      "abstract": "Evaluation of fictional skills development programmes.",
+      "keywords": [
+        "skills",
+        "training"
+      ],
+      "language": "en-IE",
+      "department": "Workforce Planning (synthetic)",
+      "source_url": "https://example.org/synthetic/institutional-demonstration-synthetic/8",
+      "affiliations": [
+        "Faculty of Public Policy (synthetic)",
+        "Workforce Planning (synthetic)"
+      ],
+      "publication_date": "2024-02-02",
+      "publication_type": "research",
+      "publication_version": "1.0"
+    },
+    "original": null
+  },
+  {
+    "id": 405,
+    "title": "Passage Retrieval Strategies",
+    "description": "Synthetic institutional demonstration publication.",
+    "collection_id": 92,
+    "author_ids": [
+      25,
+      26
+    ],
+    "subject_ids": [],
+    "publication_date": null,
+    "license": "CC BY 4.0 (demonstration)",
+    "attribution": "Institutional Demonstration Corpus (Synthetic)",
+    "provenance": null,
+    "source_url": null,
+    "checksum": "5d68bfce0c130897395111f125bfaf847d63736db840a3df8d47ff7b247be57c",
+    "version": 1,
+    "state": "published",
+    "private": false,
+    "content_type": "text/plain",
+    "file_size": 1026,
+    "passage_count": 1,
+    "academic": {
+      "authors": [
+        {
+          "name": "Ada Example",
+          "orcid": null,
+          "order": 1,
+          "affiliation": "Faculty of Data Science (synthetic)",
+          "corresponding": false
+        },
+        {
+          "name": "Ben Fixture",
+          "orcid": null,
+          "order": 2,
+          "affiliation": "Retrieval (synthetic)",
+          "corresponding": false
+        }
+      ],
+      "faculty": "Faculty of Data Science (synthetic)",
+      "licence": "CC BY 4.0 (demonstration)",
+      "abstract": "A comparison of passage retrieval strategies over a synthetic corpus.",
+      "keywords": [
+        "retrieval",
+        "passages",
+        "embeddings"
+      ],
+      "language": "en-IE",
+      "department": "Retrieval (synthetic)",
+      "source_url": "https://example.org/synthetic/institutional-demonstration-synthetic/9",
+      "affiliations": [
+        "Faculty of Data Science (synthetic)",
+        "Retrieval (synthetic)"
+      ],
+      "publication_date": "2023-08-18",
+      "publication_type": "research",
+      "publication_version": "1.0"
+    },
+    "original": null
+  },
+  {
+    "id": 406,
+    "title": "Embedding Spaces for Search",
+    "description": "Synthetic institutional demonstration publication.",
+    "collection_id": 92,
+    "author_ids": [
+      26,
+      27
+    ],
+    "subject_ids": [],
+    "publication_date": null,
+    "license": "CC BY 4.0 (demonstration)",
+    "attribution": "Institutional Demonstration Corpus (Synthetic)",
+    "provenance": null,
+    "source_url": null,
+    "checksum": "1a595a1d5e19c045ebb453290477584be79974d18a92cf939f3e4bcada0203a4",
+    "version": 1,
+    "state": "published",
+    "private": false,
+    "content_type": "text/plain",
+    "file_size": 1018,
+    "passage_count": 1,
+    "academic": {
+      "authors": [
+        {
+          "name": "Ben Fixture",
+          "orcid": null,
+          "order": 1,
+          "affiliation": "Faculty of Data Science (synthetic)",
+          "corresponding": false
+        },
+        {
+          "name": "Cara Sample",
+          "orcid": null,
+          "order": 2,
+          "affiliation": "Retrieval (synthetic)",
+          "corresponding": false
+        }
+      ],
+      "faculty": "Faculty of Data Science (synthetic)",
+      "licence": "CC BY 4.0 (demonstration)",
+      "abstract": "An explanation of synthetic embedding geometry for search.",
+      "keywords": [
+        "embeddings",
+        "search",
+        "similarity"
+      ],
+      "language": "en-IE",
+      "department": "Retrieval (synthetic)",
+      "source_url": "https://example.org/synthetic/institutional-demonstration-synthetic/10",
+      "affiliations": [
+        "Faculty of Data Science (synthetic)",
+        "Retrieval (synthetic)"
+      ],
+      "publication_date": "2022-12-11",
+      "publication_type": "article",
+      "publication_version": "1.0"
+    },
+    "original": null
+  },
+  {
+    "id": 407,
+    "title": "Evaluating Retrieval Quality",
+    "description": "Synthetic institutional demonstration publication.",
+    "collection_id": 92,
+    "author_ids": [
+      27,
+      28
+    ],
+    "subject_ids": [],
+    "publication_date": null,
+    "license": "CC BY 4.0 (demonstration)",
+    "attribution": "Institutional Demonstration Corpus (Synthetic)",
+    "provenance": null,
+    "source_url": null,
+    "checksum": "8459b38468d96f56ecfd26e1e75cbbeb9c03d20b0e0fe2b02b1727c99859ce2c",
+    "version": 1,
+    "state": "published",
+    "private": false,
+    "content_type": "text/plain",
+    "file_size": 994,
+    "passage_count": 1,
+    "academic": {
+      "authors": [
+        {
+          "name": "Cara Sample",
+          "orcid": null,
+          "order": 1,
+          "affiliation": "Faculty of Data Science (synthetic)",
+          "corresponding": false
+        },
+        {
+          "name": "Dev Placeholder",
+          "orcid": null,
+          "order": 2,
+          "affiliation": "Evaluation (synthetic)",
+          "corresponding": false
+        }
+      ],
+      "faculty": "Faculty of Data Science (synthetic)",
+      "licence": "CC BY 4.0 (demonstration)",
+      "abstract": "A synthetic evaluation methodology using recall and nDCG.",
+      "keywords": [
+        "evaluation",
+        "recall",
+        "ndcg"
+      ],
+      "language": "en-IE",
+      "department": "Evaluation (synthetic)",
+      "source_url": "https://example.org/synthetic/institutional-demonstration-synthetic/11",
+      "affiliations": [
+        "Faculty of Data Science (synthetic)",
+        "Evaluation (synthetic)"
+      ],
+      "publication_date": "2024-03-15",
+      "publication_type": "research",
+      "publication_version": "1.0"
+    },
+    "original": null
+  },
+  {
+    "id": 408,
+    "title": "Faceted Navigation Design",
+    "description": "Synthetic institutional demonstration publication.",
+    "collection_id": 92,
+    "author_ids": [
+      28
+    ],
+    "subject_ids": [],
+    "publication_date": null,
+    "license": "CC BY 4.0 (demonstration)",
+    "attribution": "Institutional Demonstration Corpus (Synthetic)",
+    "provenance": null,
+    "source_url": null,
+    "checksum": "94c17bb4c1da46d35027d9a4a203fb0b6c56b551f77c110ff3e95d1c6ce6fff8",
+    "version": 1,
+    "state": "published",
+    "private": false,
+    "content_type": "text/plain",
+    "file_size": 990,
+    "passage_count": 1,
+    "academic": {
+      "authors": [
+        {
+          "name": "Dev Placeholder",
+          "orcid": null,
+          "order": 1,
+          "affiliation": "Faculty of Data Science (synthetic)",
+          "corresponding": false
+        },
+        {
+          "name": "Ada Example",
+          "orcid": null,
+          "order": 2,
+          "affiliation": "Evaluation (synthetic)",
+          "corresponding": false
+        }
+      ],
+      "faculty": "Faculty of Data Science (synthetic)",
+      "licence": "CC BY 4.0 (demonstration)",
+      "abstract": "Design notes for disjunctive faceted navigation.",
+      "keywords": [
+        "facets",
+        "navigation"
+      ],
+      "language": "en-IE",
+      "department": "Evaluation (synthetic)",
+      "source_url": "https://example.org/synthetic/institutional-demonstration-synthetic/12",
+      "affiliations": [
+        "Faculty of Data Science (synthetic)",
+        "Evaluation (synthetic)"
+      ],
+      "publication_date": "2023-05-22",
+      "publication_type": "report",
+      "publication_version": "1.0"
+    },
+    "original": null
+  },
+  {
+    "id": 409,
+    "title": "Hallucination Detection Notes",
+    "description": "Synthetic institutional demonstration publication.",
+    "collection_id": 92,
+    "author_ids": [
+      25,
+      26
+    ],
+    "subject_ids": [],
+    "publication_date": null,
+    "license": "CC BY 4.0 (demonstration)",
+    "attribution": "Institutional Demonstration Corpus (Synthetic)",
+    "provenance": null,
+    "source_url": null,
+    "checksum": "5751db6cba2278b9631e88eb082906e76c9829742d0209532f68a28cc2fe39f1",
+    "version": 1,
+    "state": "published",
+    "private": false,
+    "content_type": "text/plain",
+    "file_size": 1034,
+    "passage_count": 1,
+    "academic": {
+      "authors": [
+        {
+          "name": "Ada Example",
+          "orcid": null,
+          "order": 1,
+          "affiliation": "Faculty of Data Science (synthetic)",
+          "corresponding": false
+        },
+        {
+          "name": "Ben Fixture",
+          "orcid": null,
+          "order": 2,
+          "affiliation": "Evaluation (synthetic)",
+          "corresponding": false
+        }
+      ],
+      "faculty": "Faculty of Data Science (synthetic)",
+      "licence": "CC BY 4.0 (demonstration)",
+      "abstract": "Synthetic notes on detecting unsupported generation.",
+      "keywords": [
+        "hallucination",
+        "verification"
+      ],
+      "language": "en-IE",
+      "department": "Evaluation (synthetic)",
+      "source_url": "https://example.org/synthetic/institutional-demonstration-synthetic/13",
+      "affiliations": [
+        "Faculty of Data Science (synthetic)",
+        "Evaluation (synthetic)"
+      ],
+      "publication_date": "2024-06-01",
+      "publication_type": "article",
+      "publication_version": "1.0"
+    },
+    "original": null
+  },
+  {
+    "id": 410,
+    "title": "Context Construction Principles",
+    "description": "Synthetic institutional demonstration publication.",
+    "collection_id": 92,
+    "author_ids": [
+      26,
+      27
+    ],
+    "subject_ids": [],
+    "publication_date": null,
+    "license": "CC BY 4.0 (demonstration)",
+    "attribution": "Institutional Demonstration Corpus (Synthetic)",
+    "provenance": null,
+    "source_url": null,
+    "checksum": "66a399b7de33f7e8856035bd7829dc2b57f43df35f8929a9537f1f19df8e9ee8",
+    "version": 1,
+    "state": "published",
+    "private": false,
+    "content_type": "text/plain",
+    "file_size": 1015,
+    "passage_count": 1,
+    "academic": {
+      "authors": [
+        {
+          "name": "Ben Fixture",
+          "orcid": null,
+          "order": 1,
+          "affiliation": "Faculty of Data Science (synthetic)",
+          "corresponding": false
+        },
+        {
+          "name": "Cara Sample",
+          "orcid": null,
+          "order": 2,
+          "affiliation": "Retrieval (synthetic)",
+          "corresponding": false
+        }
+      ],
+      "faculty": "Faculty of Data Science (synthetic)",
+      "licence": "CC BY 4.0 (demonstration)",
+      "abstract": "Guidance on bounded context construction for synthetic experiments.",
+      "keywords": [
+        "context",
+        "prompting"
+      ],
+      "language": "en-IE",
+      "department": "Retrieval (synthetic)",
+      "source_url": "https://example.org/synthetic/institutional-demonstration-synthetic/14",
+      "affiliations": [
+        "Faculty of Data Science (synthetic)",
+        "Retrieval (synthetic)"
+      ],
+      "publication_date": "2023-01-09",
+      "publication_type": "guidance",
+      "publication_version": "1.0"
+    },
+    "original": null
   }
 ]

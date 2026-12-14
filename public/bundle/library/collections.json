@@ -64,5 +64,11 @@
     "name": "Open Government",
     "slug": "open-government",
     "private": false
+  },
+  {
+    "id": 92,
+    "name": "Institutional Demonstration Corpus (Synthetic)",
+    "slug": "institutional-demonstration-synthetic",
+    "private": false
   }
 ]

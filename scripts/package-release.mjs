@@ -62,7 +62,13 @@ const copyTree = (source, target) => {
 copyTree(path.join(root, "dist"), payload);
 
 // Final documentation is copied before the manifest is generated.
-fs.copyFileSync(path.join(root, "docs", "QUALIFICATION_03.md"), path.join(payload, "QUALIFICATION.md"));
+// Always package the latest qualification record, never a hardcoded older one.
+const qualification = fs
+  .readdirSync(path.join(root, "docs"))
+  .filter((name) => /^QUALIFICATION_\d+\.md$/.test(name))
+  .sort((a, b) => Number(b.match(/(\d+)/)[1]) - Number(a.match(/(\d+)/)[1]))[0];
+if (!qualification) throw new Error("no qualification record found");
+fs.copyFileSync(path.join(root, "docs", qualification), path.join(payload, "QUALIFICATION.md"));
 fs.copyFileSync(path.join(root, "docs", "ATTRIBUTION.md"), path.join(payload, "ATTRIBUTION.md"));
 fs.copyFileSync(path.join(root, "docs", "README-DEPLOY.md"), path.join(payload, "README-DEPLOY.md"));
 
@@ -101,7 +107,6 @@ if (process.platform === "win32") {
 }
 const validation = validateReleaseDir(extract, {
   version,
-  documents: 42,
   qualificationFigures: ["0.9963", "0.9944", "0.894", "0.9505"],
 });
 const report = {

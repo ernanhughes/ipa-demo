@@ -4,12 +4,12 @@
     "id": "ipa-library",
     "name": "IPA Library"
   },
-  "application_revision": "22c6c7716ad62f12fbe69dc328f34b625f93ed2a",
+  "application_revision": "d240172806f4963f453651426327db8e055dd949",
   "compiler_version": "ipa-compiler/1",
   "bundle_version": "1.0.0",
-  "compiled_at": "2026-12-14T22:26:39.216548+00:00",
+  "compiled_at": "2026-12-14T23:23:23.516197+00:00",
   "profile": "public-demo",
-  "corpus_fingerprint": "55f1fdcc31639bac72433638f86d9b20078f51a8b85060a48b2ff2e952a283a4",
+  "corpus_fingerprint": "cca3fd4da5517a32e2082155ebdff7c8234022860d17c6740ab6a0749c6fc990",
   "export_policy": {
     "fail_closed": true,
     "rule": "published AND non-private AND explicit redistributable licence AND checksum",
@@ -307,9 +307,107 @@
         "license": "CC-BY-4.0 (demonstration)",
         "allowed": true,
         "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 397,
+        "title": "Open Data Publication Workflows",
+        "license": "CC BY 4.0 (demonstration)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 398,
+        "title": "Metadata Quality in Public Portals",
+        "license": "CC BY 4.0 (demonstration)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 399,
+        "title": "Digital Service Onboarding",
+        "license": "CC BY 4.0 (demonstration)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 400,
+        "title": "Accessibility of Online Forms",
+        "license": "CC BY 4.0 (demonstration)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 401,
+        "title": "Local Authority Records Retention",
+        "license": "CC BY 4.0 (demonstration)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 402,
+        "title": "Community Engagement Methods",
+        "license": "CC BY 4.0 (demonstration)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 403,
+        "title": "Workforce Planning Indicators",
+        "license": "CC BY 4.0 (demonstration)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 404,
+        "title": "Skills Development Programmes",
+        "license": "CC BY 4.0 (demonstration)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 405,
+        "title": "Passage Retrieval Strategies",
+        "license": "CC BY 4.0 (demonstration)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 406,
+        "title": "Embedding Spaces for Search",
+        "license": "CC BY 4.0 (demonstration)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 407,
+        "title": "Evaluating Retrieval Quality",
+        "license": "CC BY 4.0 (demonstration)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 408,
+        "title": "Faceted Navigation Design",
+        "license": "CC BY 4.0 (demonstration)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 409,
+        "title": "Hallucination Detection Notes",
+        "license": "CC BY 4.0 (demonstration)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
+      },
+      {
+        "document_id": 410,
+        "title": "Context Construction Principles",
+        "license": "CC BY 4.0 (demonstration)",
+        "allowed": true,
+        "reason": "published_public_redistributable"
       }
     ],
-    "exported_documents": 42,
+    "exported_documents": 56,
     "excluded_documents": []
   },
   "documents": [
@@ -648,12 +746,124 @@
       "private": false,
       "license": "CC-BY-4.0 (demonstration)",
       "checksum": "8a028ee26b610383457e9f2870ed29c5be21973eafb0be360948f03e7d0f3567"
+    },
+    {
+      "id": 397,
+      "title": "Open Data Publication Workflows",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (demonstration)",
+      "checksum": "18022564b670a7625973dc9ff9c165e6b4e13ded8e3a0e0a2981e5e05c84eee0"
+    },
+    {
+      "id": 398,
+      "title": "Metadata Quality in Public Portals",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (demonstration)",
+      "checksum": "5afcb3e8e78e78969968c86f11274470bfdeb653ba7813a02b63cc770c92381c"
+    },
+    {
+      "id": 399,
+      "title": "Digital Service Onboarding",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (demonstration)",
+      "checksum": "fa253c0f2ce70a758ead84852816b4b6f4c36da9b3fc5a5abd865749e870d401"
+    },
+    {
+      "id": 400,
+      "title": "Accessibility of Online Forms",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (demonstration)",
+      "checksum": "333b04568fc7d633efab19a5b1b0e4e849c597fcc60ca3b126d8500cc31d11b2"
+    },
+    {
+      "id": 401,
+      "title": "Local Authority Records Retention",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (demonstration)",
+      "checksum": "3582ce1579445b35be03515c86e10170fe69bc2a4b01b256e1b3567d25046347"
+    },
+    {
+      "id": 402,
+      "title": "Community Engagement Methods",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (demonstration)",
+      "checksum": "2d8ebc71e20314fd9bebd67f7def66dc939c70ce7e87462422a1439341ebf185"
+    },
+    {
+      "id": 403,
+      "title": "Workforce Planning Indicators",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (demonstration)",
+      "checksum": "0159b87b290f8163107c416aa85af1111924651d90330c9708f5ebad7f009163"
+    },
+    {
+      "id": 404,
+      "title": "Skills Development Programmes",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (demonstration)",
+      "checksum": "bfad28595e0f80283243be3d0b055ea7eaaab07f806752bf27540d5ac972faf6"
+    },
+    {
+      "id": 405,
+      "title": "Passage Retrieval Strategies",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (demonstration)",
+      "checksum": "5d68bfce0c130897395111f125bfaf847d63736db840a3df8d47ff7b247be57c"
+    },
+    {
+      "id": 406,
+      "title": "Embedding Spaces for Search",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (demonstration)",
+      "checksum": "1a595a1d5e19c045ebb453290477584be79974d18a92cf939f3e4bcada0203a4"
+    },
+    {
+      "id": 407,
+      "title": "Evaluating Retrieval Quality",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (demonstration)",
+      "checksum": "8459b38468d96f56ecfd26e1e75cbbeb9c03d20b0e0fe2b02b1727c99859ce2c"
+    },
+    {
+      "id": 408,
+      "title": "Faceted Navigation Design",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (demonstration)",
+      "checksum": "94c17bb4c1da46d35027d9a4a203fb0b6c56b551f77c110ff3e95d1c6ce6fff8"
+    },
+    {
+      "id": 409,
+      "title": "Hallucination Detection Notes",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (demonstration)",
+      "checksum": "5751db6cba2278b9631e88eb082906e76c9829742d0209532f68a28cc2fe39f1"
+    },
+    {
+      "id": 410,
+      "title": "Context Construction Principles",
+      "state": "published",
+      "private": false,
+      "license": "CC BY 4.0 (demonstration)",
+      "checksum": "66a399b7de33f7e8856035bd7829dc2b57f43df35f8929a9537f1f19df8e9ee8"
     }
   ],
   "passage_manifest": {
     "file": "library/passages.json",
-    "count": 5790,
-    "documents": 42
+    "count": 5804,
+    "documents": 56
   },
   "embeddings": {
     "file": "library/embeddings.f32",
@@ -663,7 +873,7 @@
     "dtype": "float32",
     "byte_order": "little-endian",
     "normalisation": "L2",
-    "count": 5790,
+    "count": 5804,
     "stride_bytes": 1536,
     "description": "Row-major passage embeddings in embedding_index order."
   },
@@ -730,6 +940,7 @@
     "publisher": "Government of Ireland documents are attributed per document.",
     "licenses": [
       "CC BY 4.0 (Irish PSI licence)",
+      "CC BY 4.0 (demonstration)",
       "CC-BY-4.0 (demonstration)"
     ],
     "primary_source": "IPA Library public corpus"
@@ -742,11 +953,11 @@
     ]
   },
   "checksums": {
-    "library/authors.json": "2def741a81a9806e1292f85ef94cd93a917f6ba8793900061b6428a09f87b6f7",
-    "library/collections.json": "436b3a15d666b3c66ae1b27bbc0b23d78fe795caa673cfb14feb91f86e805baa",
-    "library/documents.json": "2465bd832e56d11c57acf5fa4ecae3a17ee757d5f106104d3a2b95808981f1f5",
-    "library/embeddings.f32": "3ca636dcd324c16cfaafca3878901a15ff23a04a20266ad63edfb0cf43636412",
-    "library/passages.json": "054f404b03b8c89d1b731a347a92f3267be1fe5b72fa2924ef17c3f8013be261",
+    "library/authors.json": "c48b163e4c138e161521d78530da0d5db23cc795894d929e51c3b4b356515228",
+    "library/collections.json": "3aa4d3b6fa607d2c9e5b7d57f968c5ff86513ff5f7ba00c4ece64905f9ff42bf",
+    "library/documents.json": "0738e411776a0cbe56ea3c81e47df743bfd54196b7b9a829e1988cf9ec86b3e7",
+    "library/embeddings.f32": "2eb2014c570fd55c990e3d5d857e37a5cc34dc61d0fd36c46dafd3a239d84303",
+    "library/passages.json": "429ad05b1b7ba6cfee98e861958e1e3c3e00184e46f856aa38104b0220e2d57c",
     "library/subjects.json": "f235071d687f00872b646cee046e205f1e1b1ef2edb87918dc887b323bee45e5"
   }
 }

@@ -57898,5 +57898,145 @@
   "text": "## Measurement\nService performance should be measured against published benchmarks and reported publicly.",
   "embedding_index": 5789,
   "quote_sha256": "d1f0d8ad7e7117b369da9ec5b274aa14110cbda0de841ef325c9e731bb0f6163"
+ },
+ {
+  "id": 11825,
+  "document_id": 397,
+  "chunk_index": 0,
+  "section": null,
+  "page_number": 1,
+  "text": "Open Data Publication Workflows\n\nA study of publication workflows for open government data, including metadata quality, release approval and reuse barriers in a fictional institution.\n\nThis is a synthetic demonstration publication created to exercise institutional repository features. It does not describe real research, real people or the real organisation of the Institute of Public Administration.\n\nSection 1. The synthetic study considers open data and publication within a fictional institutional setting, reporting illustrative observations that are not empirical findings. Section 2. The synthetic study considers open data and publication within a fictional institutional setting, reporting illustrative observations that are not empirical findings. Section 3. The synthetic study considers open data and publication within a fictional institutional setting, reporting illustrative observations that are not empirical findings. Section 4. The synthetic study considers open data and publication within a fictional institutional setting, reporting illustrative observations that are not empirical findings.",
+  "embedding_index": 5790,
+  "quote_sha256": "18022564b670a7625973dc9ff9c165e6b4e13ded8e3a0e0a2981e5e05c84eee0"
+ },
+ {
+  "id": 11826,
+  "document_id": 398,
+  "chunk_index": 0,
+  "section": null,
+  "page_number": 1,
+  "text": "Metadata Quality in Public Portals\n\nAn assessment of metadata completeness and accuracy across a synthetic public data portal.\n\nThis is a synthetic demonstration publication created to exercise institutional repository features. It does not describe real research, real people or the real organisation of the Institute of Public Administration.\n\nSection 1. The synthetic study considers metadata and quality within a fictional institutional setting, reporting illustrative observations that are not empirical findings. Section 2. The synthetic study considers metadata and quality within a fictional institutional setting, reporting illustrative observations that are not empirical findings. Section 3. The synthetic study considers metadata and quality within a fictional institutional setting, reporting illustrative observations that are not empirical findings. Section 4. The synthetic study considers metadata and quality within a fictional institutional setting, reporting illustrative observations that are not empirical findings.",
+  "embedding_index": 5791,
+  "quote_sha256": "5afcb3e8e78e78969968c86f11274470bfdeb653ba7813a02b63cc770c92381c"
+ },
+ {
+  "id": 11827,
+  "document_id": 399,
+  "chunk_index": 0,
+  "section": null,
+  "page_number": 1,
+  "text": "Digital Service Onboarding\n\nPractical guidance for onboarding citizens to fictional digital public services.\n\nThis is a synthetic demonstration publication created to exercise institutional repository features. It does not describe real research, real people or the real organisation of the Institute of Public Administration.\n\nSection 1. The synthetic study considers digital services and onboarding within a fictional institutional setting, reporting illustrative observations that are not empirical findings. Section 2. The synthetic study considers digital services and onboarding within a fictional institutional setting, reporting illustrative observations that are not empirical findings. Section 3. The synthetic study considers digital services and onboarding within a fictional institutional setting, reporting illustrative observations that are not empirical findings. Section 4. The synthetic study considers digital services and onboarding within a fictional institutional setting, reporting illustrative observations that are not empirical findings.",
+  "embedding_index": 5792,
+  "quote_sha256": "fa253c0f2ce70a758ead84852816b4b6f4c36da9b3fc5a5abd865749e870d401"
+ },
+ {
+  "id": 11828,
+  "document_id": 400,
+  "chunk_index": 0,
+  "section": null,
+  "page_number": 1,
+  "text": "Accessibility of Online Forms\n\nAn accessibility audit of fictional online forms and recommendations.\n\nThis is a synthetic demonstration publication created to exercise institutional repository features. It does not describe real research, real people or the real organisation of the Institute of Public Administration.\n\nSection 1. The synthetic study considers accessibility and forms within a fictional institutional setting, reporting illustrative observations that are not empirical findings. Section 2. The synthetic study considers accessibility and forms within a fictional institutional setting, reporting illustrative observations that are not empirical findings. Section 3. The synthetic study considers accessibility and forms within a fictional institutional setting, reporting illustrative observations that are not empirical findings. Section 4. The synthetic study considers accessibility and forms within a fictional institutional setting, reporting illustrative observations that are not empirical findings.",
+  "embedding_index": 5793,
+  "quote_sha256": "333b04568fc7d633efab19a5b1b0e4e849c597fcc60ca3b126d8500cc31d11b2"
+ },
+ {
+  "id": 11829,
+  "document_id": 401,
+  "chunk_index": 0,
+  "section": null,
+  "page_number": 1,
+  "text": "Local Authority Records Retention\n\nA synthetic policy review of records retention practice in local authorities.\n\nThis is a synthetic demonstration publication created to exercise institutional repository features. It does not describe real research, real people or the real organisation of the Institute of Public Administration.\n\nSection 1. The synthetic study considers records and retention within a fictional institutional setting, reporting illustrative observations that are not empirical findings. Section 2. The synthetic study considers records and retention within a fictional institutional setting, reporting illustrative observations that are not empirical findings. Section 3. The synthetic study considers records and retention within a fictional institutional setting, reporting illustrative observations that are not empirical findings. Section 4. The synthetic study considers records and retention within a fictional institutional setting, reporting illustrative observations that are not empirical findings.",
+  "embedding_index": 5794,
+  "quote_sha256": "3582ce1579445b35be03515c86e10170fe69bc2a4b01b256e1b3567d25046347"
+ },
+ {
+  "id": 11830,
+  "document_id": 402,
+  "chunk_index": 0,
+  "section": null,
+  "page_number": 1,
+  "text": "Community Engagement Methods\n\nA comparative review of fictional community engagement methods.\n\nThis is a synthetic demonstration publication created to exercise institutional repository features. It does not describe real research, real people or the real organisation of the Institute of Public Administration.\n\nSection 1. The synthetic study considers engagement and community within a fictional institutional setting, reporting illustrative observations that are not empirical findings. Section 2. The synthetic study considers engagement and community within a fictional institutional setting, reporting illustrative observations that are not empirical findings. Section 3. The synthetic study considers engagement and community within a fictional institutional setting, reporting illustrative observations that are not empirical findings. Section 4. The synthetic study considers engagement and community within a fictional institutional setting, reporting illustrative observations that are not empirical findings.",
+  "embedding_index": 5795,
+  "quote_sha256": "2d8ebc71e20314fd9bebd67f7def66dc939c70ce7e87462422a1439341ebf185"
+ },
+ {
+  "id": 11831,
+  "document_id": 403,
+  "chunk_index": 0,
+  "section": null,
+  "page_number": 1,
+  "text": "Workforce Planning Indicators\n\nA synthetic indicator set for public-sector workforce planning.\n\nThis is a synthetic demonstration publication created to exercise institutional repository features. It does not describe real research, real people or the real organisation of the Institute of Public Administration.\n\nSection 1. The synthetic study considers workforce and indicators within a fictional institutional setting, reporting illustrative observations that are not empirical findings. Section 2. The synthetic study considers workforce and indicators within a fictional institutional setting, reporting illustrative observations that are not empirical findings. Section 3. The synthetic study considers workforce and indicators within a fictional institutional setting, reporting illustrative observations that are not empirical findings. Section 4. The synthetic study considers workforce and indicators within a fictional institutional setting, reporting illustrative observations that are not empirical findings.",
+  "embedding_index": 5796,
+  "quote_sha256": "0159b87b290f8163107c416aa85af1111924651d90330c9708f5ebad7f009163"
+ },
+ {
+  "id": 11832,
+  "document_id": 404,
+  "chunk_index": 0,
+  "section": null,
+  "page_number": 1,
+  "text": "Skills Development Programmes\n\nEvaluation of fictional skills development programmes.\n\nThis is a synthetic demonstration publication created to exercise institutional repository features. It does not describe real research, real people or the real organisation of the Institute of Public Administration.\n\nSection 1. The synthetic study considers skills and training within a fictional institutional setting, reporting illustrative observations that are not empirical findings. Section 2. The synthetic study considers skills and training within a fictional institutional setting, reporting illustrative observations that are not empirical findings. Section 3. The synthetic study considers skills and training within a fictional institutional setting, reporting illustrative observations that are not empirical findings. Section 4. The synthetic study considers skills and training within a fictional institutional setting, reporting illustrative observations that are not empirical findings.",
+  "embedding_index": 5797,
+  "quote_sha256": "bfad28595e0f80283243be3d0b055ea7eaaab07f806752bf27540d5ac972faf6"
+ },
+ {
+  "id": 11833,
+  "document_id": 405,
+  "chunk_index": 0,
+  "section": null,
+  "page_number": 1,
+  "text": "Passage Retrieval Strategies\n\nA comparison of passage retrieval strategies over a synthetic corpus.\n\nThis is a synthetic demonstration publication created to exercise institutional repository features. It does not describe real research, real people or the real organisation of the Institute of Public Administration.\n\nSection 1. The synthetic study considers retrieval and embeddings within a fictional institutional setting, reporting illustrative observations that are not empirical findings. Section 2. The synthetic study considers retrieval and embeddings within a fictional institutional setting, reporting illustrative observations that are not empirical findings. Section 3. The synthetic study considers retrieval and embeddings within a fictional institutional setting, reporting illustrative observations that are not empirical findings. Section 4. The synthetic study considers retrieval and embeddings within a fictional institutional setting, reporting illustrative observations that are not empirical findings.",
+  "embedding_index": 5798,
+  "quote_sha256": "5d68bfce0c130897395111f125bfaf847d63736db840a3df8d47ff7b247be57c"
+ },
+ {
+  "id": 11834,
+  "document_id": 406,
+  "chunk_index": 0,
+  "section": null,
+  "page_number": 1,
+  "text": "Embedding Spaces for Search\n\nAn explanation of synthetic embedding geometry for search.\n\nThis is a synthetic demonstration publication created to exercise institutional repository features. It does not describe real research, real people or the real organisation of the Institute of Public Administration.\n\nSection 1. The synthetic study considers embeddings and similarity within a fictional institutional setting, reporting illustrative observations that are not empirical findings. Section 2. The synthetic study considers embeddings and similarity within a fictional institutional setting, reporting illustrative observations that are not empirical findings. Section 3. The synthetic study considers embeddings and similarity within a fictional institutional setting, reporting illustrative observations that are not empirical findings. Section 4. The synthetic study considers embeddings and similarity within a fictional institutional setting, reporting illustrative observations that are not empirical findings.",
+  "embedding_index": 5799,
+  "quote_sha256": "1a595a1d5e19c045ebb453290477584be79974d18a92cf939f3e4bcada0203a4"
+ },
+ {
+  "id": 11835,
+  "document_id": 407,
+  "chunk_index": 0,
+  "section": null,
+  "page_number": 1,
+  "text": "Evaluating Retrieval Quality\n\nA synthetic evaluation methodology using recall and nDCG.\n\nThis is a synthetic demonstration publication created to exercise institutional repository features. It does not describe real research, real people or the real organisation of the Institute of Public Administration.\n\nSection 1. The synthetic study considers evaluation and ndcg within a fictional institutional setting, reporting illustrative observations that are not empirical findings. Section 2. The synthetic study considers evaluation and ndcg within a fictional institutional setting, reporting illustrative observations that are not empirical findings. Section 3. The synthetic study considers evaluation and ndcg within a fictional institutional setting, reporting illustrative observations that are not empirical findings. Section 4. The synthetic study considers evaluation and ndcg within a fictional institutional setting, reporting illustrative observations that are not empirical findings.",
+  "embedding_index": 5800,
+  "quote_sha256": "8459b38468d96f56ecfd26e1e75cbbeb9c03d20b0e0fe2b02b1727c99859ce2c"
+ },
+ {
+  "id": 11836,
+  "document_id": 408,
+  "chunk_index": 0,
+  "section": null,
+  "page_number": 1,
+  "text": "Faceted Navigation Design\n\nDesign notes for disjunctive faceted navigation.\n\nThis is a synthetic demonstration publication created to exercise institutional repository features. It does not describe real research, real people or the real organisation of the Institute of Public Administration.\n\nSection 1. The synthetic study considers facets and navigation within a fictional institutional setting, reporting illustrative observations that are not empirical findings. Section 2. The synthetic study considers facets and navigation within a fictional institutional setting, reporting illustrative observations that are not empirical findings. Section 3. The synthetic study considers facets and navigation within a fictional institutional setting, reporting illustrative observations that are not empirical findings. Section 4. The synthetic study considers facets and navigation within a fictional institutional setting, reporting illustrative observations that are not empirical findings.",
+  "embedding_index": 5801,
+  "quote_sha256": "94c17bb4c1da46d35027d9a4a203fb0b6c56b551f77c110ff3e95d1c6ce6fff8"
+ },
+ {
+  "id": 11837,
+  "document_id": 409,
+  "chunk_index": 0,
+  "section": null,
+  "page_number": 1,
+  "text": "Hallucination Detection Notes\n\nSynthetic notes on detecting unsupported generation.\n\nThis is a synthetic demonstration publication created to exercise institutional repository features. It does not describe real research, real people or the real organisation of the Institute of Public Administration.\n\nSection 1. The synthetic study considers hallucination and verification within a fictional institutional setting, reporting illustrative observations that are not empirical findings. Section 2. The synthetic study considers hallucination and verification within a fictional institutional setting, reporting illustrative observations that are not empirical findings. Section 3. The synthetic study considers hallucination and verification within a fictional institutional setting, reporting illustrative observations that are not empirical findings. Section 4. The synthetic study considers hallucination and verification within a fictional institutional setting, reporting illustrative observations that are not empirical findings.",
+  "embedding_index": 5802,
+  "quote_sha256": "5751db6cba2278b9631e88eb082906e76c9829742d0209532f68a28cc2fe39f1"
+ },
+ {
+  "id": 11838,
+  "document_id": 410,
+  "chunk_index": 0,
+  "section": null,
+  "page_number": 1,
+  "text": "Context Construction Principles\n\nGuidance on bounded context construction for synthetic experiments.\n\nThis is a synthetic demonstration publication created to exercise institutional repository features. It does not describe real research, real people or the real organisation of the Institute of Public Administration.\n\nSection 1. The synthetic study considers context and prompting within a fictional institutional setting, reporting illustrative observations that are not empirical findings. Section 2. The synthetic study considers context and prompting within a fictional institutional setting, reporting illustrative observations that are not empirical findings. Section 3. The synthetic study considers context and prompting within a fictional institutional setting, reporting illustrative observations that are not empirical findings. Section 4. The synthetic study considers context and prompting within a fictional institutional setting, reporting illustrative observations that are not empirical findings.",
+  "embedding_index": 5803,
+  "quote_sha256": "66a399b7de33f7e8856035bd7829dc2b57f43df35f8929a9537f1f19df8e9ee8"
  }
 ]
