@@ -35,6 +35,18 @@ import {
   type WorkspaceEntry,
 } from "./lib/workspace";
 import {
+  clearAll,
+  exportMemory,
+  loadMemory,
+  recordDocumentVisit,
+  recordPassageView,
+  recordSearch,
+  relativeAge,
+  removeEntry as removeMemoryEntry,
+  setEnabled as setMemoryEnabled,
+  type MemoryState,
+} from "./lib/researchMemory";
+import {
   createBrowserAISession,
   detectBrowserAI,
   runBrowserPrompt,
@@ -122,6 +134,7 @@ function Layout({ children }: { children: React.ReactNode }) {
     ["/search", "Search"],
     ["/research", "Research"],
     ["/workspace", "Workspace"],
+    ["/history", "History"],
     ["/capabilities", "Capabilities"],
     ["/about", "About"],
     ["/help", "Help"],
@@ -255,6 +268,12 @@ function DocumentPage({ library }: { library: LibraryState }) {
   const documentId = Number(id);
   const document = library.documents.find((doc) => doc.id === documentId);
   const [limit, setLimit] = useState(40);
+  useEffect(() => {
+    if (!document) return;
+    recordDocumentVisit(loadMemory(), { id: document.id, title: document.title });
+    // Recorded once per opened document; bounded and local.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [document?.id]);
   if (!document) return <p>Document not found in this compiled edition.</p>;
   const passages = library.passages.filter((passage) => passage.document_id === documentId);
   const authorNames = document.author_ids
@@ -288,7 +307,13 @@ function DocumentPage({ library }: { library: LibraryState }) {
       <div className="card">
         <h2>Indexed passages</h2>
         {passages.slice(0, limit).map((passage) => (
-          <div key={passage.id} className="item" style={{ marginBottom: "0.5rem" }}>
+          <div
+            key={passage.id}
+            className="item"
+            style={{ marginBottom: "0.5rem", cursor: "pointer" }}
+            onClick={() => recordPassageView(loadMemory(), passage, document.title)}
+            title="Click to remember this passage"
+          >
             <div className="muted">
               chunk {passage.chunk_index}
               {passage.section ? ` · ${passage.section}` : ""}
@@ -311,6 +336,9 @@ function SearchPage({ library }: { library: LibraryState }) {
   const [params, setParams] = useSearchParams();
   const query = params.get("q") ?? "";
   const [input, setInput] = useState(query);
+  useEffect(() => {
+    if (query.trim()) recordSearch(loadMemory(), query);
+  }, [query]);
   const [mode, setMode] = useState<"keyword" | "semantic" | "hybrid">("keyword");
   const [embedder] = useState(() => new BrowserEmbedder());
   const [embedderStatus, setEmbedderStatus] = useState<EmbedderStatus>({
@@ -791,6 +819,81 @@ function QualificationPage() {
   );
 }
 
+function HistoryPage() {
+  const [memory, setMemory] = useState<MemoryState>(() => loadMemory());
+  const entries = memory.entries;
+  return (
+    <>
+      <h1>Research history</h1>
+      <div className="card row">
+        <label className="row" style={{ gap: "0.4rem" }}>
+          <input
+            type="checkbox"
+            checked={memory.enabled}
+            onChange={(event) => setMemory(setMemoryEnabled(memory, event.target.checked))}
+          />
+          Collect history on this device
+        </label>
+        <button
+          className="ghost"
+          disabled={!entries.length}
+          onClick={() => download("research-memory.json", exportMemory(memory), "application/json")}
+        >
+          Export history
+        </button>
+        <button
+          className="ghost"
+          disabled={!entries.length}
+          onClick={() => setMemory(clearAll(memory))}
+        >
+          Clear all
+        </button>
+      </div>
+      {!memory.enabled && (
+        <p className="notice amber">
+          History collection is disabled. Existing entries are retained until cleared.
+        </p>
+      )}
+      <div className="card">
+        {entries.length === 0 && <p>No research history yet.</p>}
+        {entries.map((entry) => (
+          <div key={entry.id} className="item" style={{ marginBottom: "0.4rem" }}>
+            <span className="badge gray">{entry.kind}</span>{" "}
+            {entry.kind === "document" && (
+              <Link to={`/documents/${entry.documentId}`}>{entry.documentTitle}</Link>
+            )}
+            {entry.kind === "passage" && (
+              <>
+                <Link to={`/documents/${entry.documentId}`}>{entry.documentTitle}</Link>
+                {" · chunk "}{entry.chunkIndex}
+                {entry.section ? ` · ${entry.section}` : ""}
+                {entry.pageNumber ? ` · page ${entry.pageNumber}` : ""}
+              </>
+            )}
+            {entry.kind === "search" && (
+              <Link to={`/search?q=${encodeURIComponent(entry.query ?? "")}`}>
+                “{entry.query}”
+              </Link>
+            )}
+            <span className="muted"> · {relativeAge(entry.at)}</span>
+            <button
+              className="ghost"
+              style={{ float: "right" }}
+              onClick={() => setMemory(removeMemoryEntry(memory, entry.id))}
+            >
+              Remove
+            </button>
+          </div>
+        ))}
+      </div>
+      <p className="muted">
+        History stays in this browser only. Search queries may be sensitive; nothing is
+        sent to a server or telemetry. Bounded to the most recent entries.
+      </p>
+    </>
+  );
+}
+
 export function App() {
   const { library, error, loading } = useLibrary();
   if (loading) {
@@ -812,6 +915,7 @@ export function App() {
         <Route path="/search" element={<SearchPage library={library} />} />
         <Route path="/research" element={<ResearchPage library={library} />} />
         <Route path="/workspace" element={<WorkspacePage />} />
+        <Route path="/history" element={<HistoryPage />} />
         <Route path="/capabilities" element={<CapabilitiesPage library={library} />} />
         <Route path="/qualification" element={<QualificationPage />} />
         <Route path="/about" element={<AboutPage />} />
