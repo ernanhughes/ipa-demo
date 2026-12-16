@@ -21,13 +21,29 @@ quote hashes is identical to v0.2.0. The 14 synthetic fixtures received new reco
 
 | Item | Value |
 |---|---|
-| Archive | `release/ipa-demo-v0.3.0.zip` (17,300,166 bytes, not committed) |
-| SHA-256 | `c5a4545f400855f390fd6572a067540986bf8d3c6585147c50ca10300f6c9299` |
-| Demo revision | `839beb59b7cda4173565cf71c1a8a30b6ebb80a2` (clean) |
+| Archive | `release/ipa-demo-v0.3.0.zip` (not committed). Its SHA-256 and the IPA Demo revision it was built from are recorded outside the archive, in `release/ipa-demo-v0.3.0-VALIDATION.json` and IPA Library `docs/QUALIFICATION_IPA_COMPLETION_03.md` |
 | Release validator (extracted archive) | passed (`release/ipa-demo-v0.3.0-VALIDATION.json`) |
 | Library bundle validator (extracted bundle) | passed; checksums verify on LF checkout |
-| Forbidden markers | none (`ipas_`, `10.5072/`, `localhost`, `127.0.0.1`, `C:\Projects`) |
+| Forbidden markers | none (platform token prefix, simulated-DOI test prefix, loopback hosts, local Windows paths) |
 | Scholarly records | 56; 0 with a registered DOI, so no DataCite XML exports |
+
+## Retrieval qualification
+
+Measured on v0.2.0 (`docs/QUALIFICATION_05.md`, `BROWSER_RETRIEVAL_RESULTS.json` in IPA Library)
+and **not re-measured** for v0.3.0. They apply unchanged because every document named by the ten
+labelled queries (ids 40-46, 64, 71, 72, 78, 80, 90-94) is a real document with the same id,
+checksum, passages and byte-identical embedding vectors in v0.3.0. The only vectors that differ
+are the 14 synthetic fixtures' (re-embedded; cosine to v0.2.0 ≥ 0.99999997), which no query
+references.
+
+| Metric (ten developer-labelled development queries) | Result |
+|---|---|
+| Browser/canonical mean query cosine agreement | 0.9963 |
+| Minimum query cosine agreement | 0.9944 |
+| Top-10 document overlap | 0.894 |
+| Browser semantic nDCG@10 | 0.9505 |
+
+These are development results, not independently validated or held-out performance.
 
 ## Tests
 
