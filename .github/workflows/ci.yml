@@ -7,12 +7,17 @@ on:
 
 permissions:
   contents: read
+  # gitleaks-action lists pull-request commits; without this the scan fails on PRs.
+  pull-requests: read
 
 jobs:
   demo:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Gitleaks scans the pull request's commit range, which a shallow clone lacks.
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: "20"

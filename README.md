@@ -177,7 +177,8 @@ These are development measurements on ten queries, not independently validated o
 
 - All computation happens in the visitor's browser.
 - No external inference API is contacted; no question leaves the device.
-- The export policy is fail-closed: only published, non-private documents with an explicit redistributable licence and a checksum are compiled.
+- The export policy is fail-closed: only published, **unembargoed**, non-private, **open-access** documents with an explicit redistributable licence and a checksum are compiled. Embargoed deposits, unpublished and reviewer-only documents, access-restricted records, private collections, private-link tokens and the metadata of excluded documents never enter the bundle; the release validator rejects any that do.
+- Private sharing links, reviewer access and access requests exist only in the full IPA Library application. They are deliberately not implemented in the static edition.
 - Embedding provenance (model, revision, dimension, normalisation) is recorded in the bundle manifest.
 - Workspace content is stored in the browser's `localStorage`.
 - The embedding model is downloaded only after an explicit user action.
@@ -193,6 +194,8 @@ These are development measurements on ten queries, not independently validated o
 - Original PDFs are not included by default; the full 160 MB public corpus exceeds unverified hosting limits.
 - The compiled edition does not include server-side administration, ingestion or evaluation tooling.
 - The public URL is not yet live.
+- **A distributed static bundle cannot be recalled.** An embargo, restriction or withdrawal applied in IPA Library after compilation affects only bundles compiled afterwards; copies already downloaded remain in circulation.
+- The committed v0.2.0 bundle predates the IPA Library licence allowlist and controlled-publication rules: 14 synthetic documents use the label `CC BY 4.0 (demonstration)`, which the allowlist does not accept, and its recorded checksums were computed over Windows CRLF files. It must be recompiled (v0.3.0) from the owner's corpus database before the next publication.
 
 ## Development and testing
 

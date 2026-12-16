@@ -7,6 +7,8 @@ environment, so no website change was made.
 
 - [ ] IPA Demo release manifest generated and inspected (`release/RELEASE_MANIFEST.json`).
 - [ ] Publication integrity: no forbidden markers, no private documents (passes).
+- [ ] Controlled-publication boundary: no embargoed, unpublished or access-restricted documents, no `ipas_` private-link tokens, and no titles/licences of excluded documents in `export_policy` (enforced by `validateReleaseDir`).
+- [ ] Bundle compiled from IPA Library at or after the IPA-COMPLETION-02 merge (LF output; checksums verify on Linux and Windows).
 - [ ] Bundle contains only authorised public documents (42; validated).
 - [ ] Browser smoke test passes under a nested path.
 - [ ] Attribution and licences displayed in the application.
