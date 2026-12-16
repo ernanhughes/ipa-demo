@@ -178,6 +178,22 @@ export function validateReleaseDir(payloadDir, expected = {}) {
     if (bundleManifest.documents.some((doc) => doc.private)) {
       errors.push("bundle contains a private document");
     }
+    // Controlled publication boundary (IPA-COMPLETION-02): only openly public,
+    // unembargoed documents may be redistributed in the static edition.
+    for (const doc of bundleManifest.documents) {
+      if (doc.embargoed) errors.push(`bundle contains embargoed document ${doc.id}`);
+      if ((doc.access_level ?? "open") !== "open") {
+        errors.push(`bundle contains access-restricted document ${doc.id}`);
+      }
+      if ((doc.state ?? "published") !== "published") {
+        errors.push(`bundle contains unpublished document ${doc.id}`);
+      }
+    }
+    for (const decision of bundleManifest.export_policy?.decisions ?? []) {
+      if (!decision.allowed && ("title" in decision || "license" in decision || "description" in decision)) {
+        errors.push(`export policy exposes metadata of excluded document ${decision.document_id}`);
+      }
+    }
   }
   if (expected.version && manifest.version !== expected.version) {
     errors.push(`release version ${manifest.version} != ${expected.version}`);
@@ -211,7 +227,8 @@ export function validateReleaseDir(payloadDir, expected = {}) {
   for (const item of collectPayload(payloadDir)) {
     if (![".js", ".html", ".json", ".css", ".md", ".txt"].includes(path.extname(item.path))) continue;
     const text = fs.readFileSync(path.join(payloadDir, item.path), "utf8");
-    for (const marker of ["localhost:8000", "127.0.0.1:8000", "C:\\Projects", "C:/Projects"]) {
+    // "ipas_" is the IPA Library private-link token prefix: links are never part of the static edition.
+    for (const marker of ["localhost:8000", "127.0.0.1:8000", "C:\\Projects", "C:/Projects", "ipas_"]) {
       if (text.includes(marker)) errors.push(`forbidden marker ${marker} in ${item.path}`);
     }
     if (/(api[_-]?key|secret[_-]?key|access[_-]?token|password)\s*[:=]\s*["'][A-Za-z0-9_\-]{12,}["']/i.test(text)) {

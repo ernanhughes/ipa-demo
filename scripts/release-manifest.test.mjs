@@ -166,4 +166,44 @@ describe("release manifest and archive validation", () => {
     expect(validation.ok).toBe(false);
     expect(validation.errors.some((error) => error.includes("qualification missing figure"))).toBe(true);
   });
+
+  it("accepts the controlled-publication fields of an openly public document", () => {
+    const dir = payloadFixture();
+    const bundle = path.join(dir, "bundle", "manifest.json");
+    const data = JSON.parse(fs.readFileSync(bundle, "utf8"));
+    data.documents = [{ id: 1, private: false, state: "published", access_level: "open", embargoed: false }];
+    data.export_policy = { decisions: [{ document_id: 1, title: "Public", allowed: true }, { document_id: 2, allowed: false, reason: "embargoed" }] };
+    write(bundle, JSON.stringify(data));
+    writeManifest(dir, buildManifest({ payloadDir: dir, version: "0.1.1", sourceRevision: "src", demoRevision: "demo", demoDirty: false }));
+    expect(validateReleaseDir(dir, { version: "0.1.1", documents: 1 }).errors).toEqual([]);
+  });
+
+  it.each([
+    [{ id: 1, private: false, embargoed: true }, "embargoed document"],
+    [{ id: 1, private: false, access_level: "restricted" }, "access-restricted document"],
+    [{ id: 1, private: false, state: "approved" }, "unpublished document"],
+  ])("rejects a bundle document outside the public redistribution boundary (%#)", (document, message) => {
+    const dir = payloadFixture();
+    const bundle = path.join(dir, "bundle", "manifest.json");
+    const data = JSON.parse(fs.readFileSync(bundle, "utf8"));
+    data.documents = [document];
+    write(bundle, JSON.stringify(data));
+    writeManifest(dir, buildManifest({ payloadDir: dir, version: "0.1.1", sourceRevision: "src", demoRevision: "demo", demoDirty: false }));
+    const validation = validateReleaseDir(dir, { version: "0.1.1", documents: 1 });
+    expect(validation.ok).toBe(false);
+    expect(validation.errors.some((error) => error.includes(message))).toBe(true);
+  });
+
+  it("rejects excluded-document metadata and private-link tokens", () => {
+    const dir = payloadFixture();
+    const bundle = path.join(dir, "bundle", "manifest.json");
+    const data = JSON.parse(fs.readFileSync(bundle, "utf8"));
+    data.export_policy = { decisions: [{ document_id: 7, title: "Confidential draft", allowed: false, reason: "embargoed" }] };
+    write(bundle, JSON.stringify(data));
+    write(path.join(dir, "assets", "leak.json"), JSON.stringify({ link: "/shared#t=ipas_abcdefghijklmnop" }));
+    writeManifest(dir, buildManifest({ payloadDir: dir, version: "0.1.1", sourceRevision: "src", demoRevision: "demo", demoDirty: false }));
+    const errors = validateReleaseDir(dir, { version: "0.1.1", documents: 1 }).errors;
+    expect(errors.some((error) => error.includes("exposes metadata of excluded document 7"))).toBe(true);
+    expect(errors.some((error) => error.includes("forbidden marker ipas_"))).toBe(true);
+  });
 });
