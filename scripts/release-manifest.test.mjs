@@ -224,5 +224,15 @@ describe("release manifest and archive validation", () => {
     expect(errors.some((e) => e.includes("internal identifier records"))).toBe(true);
     expect(errors.some((e) => e.includes("forbidden marker 10.5072/"))).toBe(true);
   });
-});
 
+  it("rejects identity and access-control data (COMPLETION-04)", () => {
+    const dir = payloadFixture();
+    write(path.join(dir, "bundle", "library", "leak.json"), JSON.stringify({
+      session: "ipat_abc", grantee_group_id: 3, secret_env: "X", auth_method: "oidc:x" }));
+    writeManifest(dir, buildManifest({ payloadDir: dir, version: "0.1.1", sourceRevision: "src", demoRevision: "demo", demoDirty: false }));
+    const errors = validateReleaseDir(dir, { version: "0.1.1", documents: 1 }).errors;
+    for (const marker of ["ipat_", "grantee_", "secret_env", '"auth_method"']) {
+      expect(errors.some((e) => e.includes(`forbidden marker ${marker}`)), marker).toBe(true);
+    }
+  });
+});

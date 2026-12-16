@@ -16,6 +16,10 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 
+/** Identity and access-control material that must never appear in a public release. */
+export const IDENTITY_MARKERS = ["ipat_", "ipai_", "ipar_", "token_digest", "grantee_", "secret_env", "client_secret",
+  "otpauth://", "recovery_code", '"auth_method"', '"mfa_', "group_members", "identity_provider"];
+
 export const PAYLOAD_EXCLUSIONS = [
   "bundle.previous",
   "bundle.staging",
@@ -241,7 +245,10 @@ export function validateReleaseDir(payloadDir, expected = {}) {
     const text = fs.readFileSync(path.join(payloadDir, item.path), "utf8");
     // "ipas_" is the IPA Library private-link token prefix: links are never part of the static edition.
     // "10.5072/" is the non-resolving test prefix of simulated DOIs: never part of a public edition.
-    for (const marker of ["localhost:8000", "127.0.0.1:8000", "C:\\Projects", "C:/Projects", "ipas_", "10.5072/"]) {
+    // IPA-COMPLETION-04: the public edition never carries accounts, sessions, account tokens,
+    // group memberships, grants, identity-provider settings or MFA material.
+    for (const marker of ["localhost:8000", "127.0.0.1:8000", "C:\\Projects", "C:/Projects", "ipas_", "10.5072/",
+                          ...IDENTITY_MARKERS]) {
       if (text.includes(marker)) errors.push(`forbidden marker ${marker} in ${item.path}`);
     }
     if (/(api[_-]?key|secret[_-]?key|access[_-]?token|password)\s*[:=]\s*["'][A-Za-z0-9_\-]{12,}["']/i.test(text)) {
