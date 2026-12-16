@@ -110,6 +110,32 @@ export interface NamedEntity {
   name: string;
 }
 
+/** Public scholarly record compiled by IPA Library (COMPLETION-03), with precomputed exports. */
+export interface ScholarlyRecordEntry {
+  record: {
+    document_id: number;
+    landing_url: string;
+    title: string;
+    creators: { name: string; orcid?: string; affiliation?: string }[];
+    contributors: { name: string; role: string }[];
+    publisher: string;
+    publication_date: string | null;
+    publication_type: string | null;
+    resource_type_general: string;
+    language: string | null;
+    keywords: string[];
+    rights: { name: string | null; url: string | null; licence_id: string | null };
+    access: string;
+    doi: string | null;
+    related_identifiers: { identifier: string; identifier_type: string; relation_type: string; title?: string | null; resource_type?: string | null }[];
+    related_documents: { document_id: number; title: string | null; relation_type: string }[];
+    version: { number: number; label: string; note: string | null; is_current: boolean; current_document_id: number | null };
+    versions: { document_id: number; version: number; label: string; is_current: boolean }[];
+    incomplete: string[];
+  };
+  exports: Record<string, { extension: string; content: string }>;
+}
+
 export class BundleError extends Error {}
 
 function join(base: string, relative: string): string {
@@ -125,6 +151,7 @@ export class BundleReader {
   private collectionsPromise?: Promise<NamedEntity[]>;
   private authorsPromise?: Promise<NamedEntity[]>;
   private subjectsPromise?: Promise<NamedEntity[]>;
+  private recordsPromise?: Promise<Record<string, ScholarlyRecordEntry>>;
 
   constructor(private readonly baseUrl = "./bundle/") {}
 
@@ -166,6 +193,16 @@ export class BundleReader {
   authors(): Promise<NamedEntity[]> {
     this.authorsPromise ??= this.fetchJson<NamedEntity[]>("library/authors.json");
     return this.authorsPromise;
+  }
+
+  /** Scholarly records; bundles compiled before v0.3.0 have none (returns an empty map). */
+  records(): Promise<Record<string, ScholarlyRecordEntry>> {
+    this.recordsPromise ??= this.manifest().then((manifest) =>
+      (manifest as BundleManifest & { scholarly_records?: { file: string } }).scholarly_records
+        ? this.fetchJson<Record<string, ScholarlyRecordEntry>>("library/records.json")
+        : {},
+    );
+    return this.recordsPromise;
   }
 
   subjects(): Promise<NamedEntity[]> {

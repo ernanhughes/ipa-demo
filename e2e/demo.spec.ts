@@ -32,3 +32,21 @@ test("compiled application works under a nested static path", async ({ page }) =
 
   expect(consoleErrors).toEqual([]);
 });
+
+test("static edition shows the compiled scholarly record and downloads a citation", async ({ page }) => {
+  const manifest = await (await page.request.get("./bundle/manifest.json")).json();
+  const records = await (await page.request.get("./bundle/library/records.json")).json();
+  const id = manifest.documents[0].id;
+  expect(Object.keys(records)).toContain(String(id));
+  await page.goto(`./#/documents/${id}`);
+  const section = page.getByTestId("scholarly-record");
+  await expect(section).toBeVisible();
+  await expect(section).toContainText("Publisher");
+  const download = page.waitForEvent("download");
+  await section.getByRole("button", { name: "BibTeX" }).click();
+  const file = await download;
+  expect(file.suggestedFilename()).toBe(`ipa-${id}.bib`);
+  const body = Buffer.concat(await (await file.createReadStream())!.toArray()).toString();
+  expect(body).toMatch(/^@\w+\{/);
+  expect(body).toContain(manifest.documents[0].title.split(" ")[0]);
+});

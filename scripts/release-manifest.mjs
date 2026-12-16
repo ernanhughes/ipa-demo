@@ -189,6 +189,18 @@ export function validateReleaseDir(payloadDir, expected = {}) {
         errors.push(`bundle contains unpublished document ${doc.id}`);
       }
     }
+    const recordsFile = path.join(payloadDir, "bundle", "library", "records.json");
+    if (fs.existsSync(recordsFile)) {
+      const exported = new Set(bundleManifest.documents.map((doc) => Number(doc.id)));
+      const records = JSON.parse(fs.readFileSync(recordsFile, "utf8"));
+      for (const [key, entry] of Object.entries(records)) {
+        const record = entry.record ?? {};
+        if (!exported.has(Number(key))) errors.push(`scholarly record ${key} describes an unexported document`);
+        const linked = [...(record.versions ?? []), ...(record.related_documents ?? [])].map((item) => Number(item.document_id));
+        if (linked.some((id) => !exported.has(id))) errors.push(`scholarly record ${key} links to unexported documents`);
+        if ("identifiers" in record) errors.push(`scholarly record ${key} carries internal identifier records`);
+      }
+    }
     for (const decision of bundleManifest.export_policy?.decisions ?? []) {
       if (!decision.allowed && ("title" in decision || "license" in decision || "description" in decision)) {
         errors.push(`export policy exposes metadata of excluded document ${decision.document_id}`);
@@ -228,7 +240,8 @@ export function validateReleaseDir(payloadDir, expected = {}) {
     if (![".js", ".html", ".json", ".css", ".md", ".txt"].includes(path.extname(item.path))) continue;
     const text = fs.readFileSync(path.join(payloadDir, item.path), "utf8");
     // "ipas_" is the IPA Library private-link token prefix: links are never part of the static edition.
-    for (const marker of ["localhost:8000", "127.0.0.1:8000", "C:\\Projects", "C:/Projects", "ipas_"]) {
+    // "10.5072/" is the non-resolving test prefix of simulated DOIs: never part of a public edition.
+    for (const marker of ["localhost:8000", "127.0.0.1:8000", "C:\\Projects", "C:/Projects", "ipas_", "10.5072/"]) {
       if (text.includes(marker)) errors.push(`forbidden marker ${marker} in ${item.path}`);
     }
     if (/(api[_-]?key|secret[_-]?key|access[_-]?token|password)\s*[:=]\s*["'][A-Za-z0-9_\-]{12,}["']/i.test(text)) {

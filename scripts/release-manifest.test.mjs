@@ -206,4 +206,23 @@ describe("release manifest and archive validation", () => {
     expect(errors.some((error) => error.includes("exposes metadata of excluded document 7"))).toBe(true);
     expect(errors.some((error) => error.includes("forbidden marker ipas_"))).toBe(true);
   });
+
+  it("rejects scholarly records that link outside the bundle or contain simulated DOIs", () => {
+    const dir = payloadFixture();
+    const bundle = path.join(dir, "bundle", "manifest.json");
+    const data = JSON.parse(fs.readFileSync(bundle, "utf8"));
+    data.documents = [{ id: 1, private: false, state: "published" }];
+    write(bundle, JSON.stringify(data));
+    write(path.join(dir, "bundle", "library", "records.json"), JSON.stringify({
+      1: { record: { versions: [{ document_id: 1 }, { document_id: 9 }], related_documents: [], doi: "10.5072/ipa.1" }, exports: {} },
+      5: { record: { versions: [], related_documents: [], identifiers: [] }, exports: {} },
+    }));
+    writeManifest(dir, buildManifest({ payloadDir: dir, version: "0.1.1", sourceRevision: "src", demoRevision: "demo", demoDirty: false }));
+    const errors = validateReleaseDir(dir, { version: "0.1.1", documents: 1 }).errors;
+    expect(errors.some((e) => e.includes("scholarly record 1 links to unexported documents"))).toBe(true);
+    expect(errors.some((e) => e.includes("scholarly record 5 describes an unexported document"))).toBe(true);
+    expect(errors.some((e) => e.includes("internal identifier records"))).toBe(true);
+    expect(errors.some((e) => e.includes("forbidden marker 10.5072/"))).toBe(true);
+  });
 });
+
