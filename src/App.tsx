@@ -313,7 +313,9 @@ function DocumentPage({ library }: { library: LibraryState }) {
           <dd>
             {document.original
               ? <a href={`./bundle/${document.original.file}`} target="_blank" rel="noreferrer">Open original ({Math.round(document.original.file_size / 1024)} KB)</a>
-              : "Not distributed in this compiled edition; available in the full application."}
+              : document.source_url
+                ? <a href={document.source_url} target="_blank" rel="noreferrer">{document.source_url}</a>
+                : "Not distributed in this compiled edition; available in the full application."}
           </dd>
         </dl>
         {document.description && <p className="muted">{document.description}</p>}
