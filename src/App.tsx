@@ -27,6 +27,7 @@ import {
 } from "./lib/search";
 import { BrowserEmbedder, EMBEDDING_MODEL_ID, type EmbedderStatus } from "./lib/embeddings";
 import { AcademicDetails, CitationPanel, DiscoveryPanel } from "./components/PublicationIntelligence";
+import { ScholarlyRecord } from "./components/ScholarlyRecord";
 import { filterDocuments, parseFilters } from "./lib/discovery";
 import { trace } from "./lib/observability";
 import { briefToJson, briefToMarkdown, buildExtractiveBrief } from "./lib/research";
@@ -321,6 +322,7 @@ function DocumentPage({ library }: { library: LibraryState }) {
         {document.description && <p className="muted">{document.description}</p>}
       </div>
       <AcademicDetails document={document} />
+      <ScholarlyRecord reader={library.reader} documentId={document.id} />
       <CitationPanel document={document} authorNames={authorNames} />
 
       <div className="card">

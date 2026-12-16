@@ -1,0 +1,18 @@
+{
+  "recordedAt": "2026-12-16T16:07:45.150Z",
+  "version": "0.3.0",
+  "zipPath": "/home/claude/ipa-demo/release/ipa-demo-v0.3.0.zip",
+  "zipBytes": 17300791,
+  "extractedBytes": 44276204,
+  "manifestFiles": 16,
+  "sourceRevision": "6071b22879a00481d043773824b423964e33add0",
+  "demoRevision": "cc541040453ceb4330722d359a63e312ce6dc12c",
+  "demoDirty": false,
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "checked": 16,
+    "manifestVersion": "0.3.0"
+  },
+  "passed": true
+}
