@@ -34,6 +34,16 @@ export const PAYLOAD_EXCLUSIONS = [
   ".cache",
 ];
 
+// Institutional analytics (COMPLETION-05) are operational data. Event rows,
+// keyed pseudonyms and dedupe keys must never appear in a public payload.
+export const ANALYTICS_MARKERS = [
+  "analytics_events",
+  "actor_hash",
+  "session_hash",
+  "dedupe_key",
+  "event_date",
+];
+
 const MANIFEST_NAME = "RELEASE_MANIFEST.json";
 const SUMS_NAME = "SHA256SUMS.txt";
 
@@ -250,6 +260,11 @@ export function validateReleaseDir(payloadDir, expected = {}) {
     for (const marker of ["localhost:8000", "127.0.0.1:8000", "C:\\Projects", "C:/Projects", "ipas_", "10.5072/",
                           ...IDENTITY_MARKERS]) {
       if (text.includes(marker)) errors.push(`forbidden marker ${marker} in ${item.path}`);
+    }
+    if (path.extname(item.path) === ".json") {
+      for (const marker of ANALYTICS_MARKERS) {
+        if (text.includes(marker)) errors.push(`analytics marker ${marker} in ${item.path}`);
+      }
     }
     if (/(api[_-]?key|secret[_-]?key|access[_-]?token|password)\s*[:=]\s*["'][A-Za-z0-9_\-]{12,}["']/i.test(text)) {
       errors.push(`credential-looking assignment in ${item.path}`);

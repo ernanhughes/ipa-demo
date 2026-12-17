@@ -235,4 +235,23 @@ describe("release manifest and archive validation", () => {
       expect(errors.some((e) => e.includes(`forbidden marker ${marker}`)), marker).toBe(true);
     }
   });
+
+  it("detects institutional analytics data in the public payload", () => {
+    const dir = payloadFixture();
+    write(
+      path.join(dir, "bundle", "library", "analytics.json"),
+      JSON.stringify([{ event_type: "document.view", actor_hash: "a".repeat(64) }]),
+    );
+    const manifest = buildManifest({
+      payloadDir: dir,
+      version: "0.1.1",
+      sourceRevision: "src",
+      demoRevision: "demo",
+      demoDirty: false,
+    });
+    writeManifest(dir, manifest);
+    const validation = validateReleaseDir(dir, { version: "0.1.1", documents: 1 });
+    expect(validation.ok).toBe(false);
+    expect(validation.errors.some((error) => error.includes("analytics marker"))).toBe(true);
+  });
 });
