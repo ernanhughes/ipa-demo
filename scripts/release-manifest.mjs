@@ -261,6 +261,10 @@ export function validateReleaseDir(payloadDir, expected = {}) {
                           ...IDENTITY_MARKERS]) {
       if (text.includes(marker)) errors.push(`forbidden marker ${marker} in ${item.path}`);
     }
+    for (const marker of ["review_events", "review_comment", "review_thread", "notification_outbox",
+                          "notification_preferences", "submission_history", "rights_confirmed", "changes_requested"]) {
+      if (text.toLowerCase().includes(marker)) errors.push(`private workflow marker ${marker} in ${item.path}`);
+    }
     if (path.extname(item.path) === ".json") {
       for (const marker of ANALYTICS_MARKERS) {
         if (text.includes(marker)) errors.push(`analytics marker ${marker} in ${item.path}`);

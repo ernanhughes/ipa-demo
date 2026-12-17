@@ -236,6 +236,25 @@ describe("release manifest and archive validation", () => {
     }
   });
 
+  it("detects institutional workflow data in the public payload", () => {
+    const dir = payloadFixture();
+    write(
+      path.join(dir, "bundle", "library", "workflow.json"),
+      JSON.stringify([{ notification_outbox: "document.view", review_comment: "a".repeat(64) }]),
+    );
+    const manifest = buildManifest({
+      payloadDir: dir,
+      version: "0.1.1",
+      sourceRevision: "src",
+      demoRevision: "demo",
+      demoDirty: false,
+    });
+    writeManifest(dir, manifest);
+    const validation = validateReleaseDir(dir, { version: "0.1.1", documents: 1 });
+    expect(validation.ok).toBe(false);
+    expect(validation.errors.some((error) => error.includes("workflow marker"))).toBe(true);
+  });
+
   it("detects institutional analytics data in the public payload", () => {
     const dir = payloadFixture();
     write(
