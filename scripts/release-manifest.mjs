@@ -44,6 +44,17 @@ export const ANALYTICS_MARKERS = [
   "event_date",
 ];
 
+// Deposit review and notification data (COMPLETION-06) is private workflow data.
+export const REVIEW_MARKERS = [
+  "deposit_submissions",
+  "review_comments",
+  "submission_events",
+  "notification_preferences",
+  "notification_deliveries",
+  "assigned_reviewer_id",
+  "rights_declaration",
+];
+
 const MANIFEST_NAME = "RELEASE_MANIFEST.json";
 const SUMS_NAME = "SHA256SUMS.txt";
 
@@ -264,6 +275,9 @@ export function validateReleaseDir(payloadDir, expected = {}) {
     if (path.extname(item.path) === ".json") {
       for (const marker of ANALYTICS_MARKERS) {
         if (text.includes(marker)) errors.push(`analytics marker ${marker} in ${item.path}`);
+      }
+      for (const marker of REVIEW_MARKERS) {
+        if (text.includes(marker)) errors.push(`review workflow marker ${marker} in ${item.path}`);
       }
     }
     if (/(api[_-]?key|secret[_-]?key|access[_-]?token|password)\s*[:=]\s*["'][A-Za-z0-9_\-]{12,}["']/i.test(text)) {
