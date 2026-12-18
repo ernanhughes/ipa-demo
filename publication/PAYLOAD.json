@@ -1,0 +1,76 @@
+{
+  "schema": "ipa.aibus-publication.v1",
+  "product": "IPA Library - Compiled Browser Edition",
+  "description": "A static, browser-only edition of the IPA Library intelligent research repository: browsing, keyword/semantic/hybrid retrieval, institutional discovery, scholarly records and citation export, deterministic extractive research, a local research workspace and bounded research history.",
+  "version": "0.4.0",
+  "target_url": "https://aibussin.com/demos/ipa-library/",
+  "status": "prepared-not-published",
+  "prepared_at": "2026-12-18",
+  "revisions": {
+    "ipa-library": "d1d15b831926bf7e6071159f1a04eea4cdefb8ff",
+    "ipa-demo": "4b06dc12d17d9728050bc300113166792865ef75"
+  },
+  "release": {
+    "manifest": "static/demos/ipa-library/RELEASE_MANIFEST.json",
+    "checksums": "static/demos/ipa-library/SHA256SUMS.txt",
+    "archive": "ipa-demo-v0.4.0.zip (retained outside the payload)"
+  },
+  "technology": {
+    "runtime": "static files served under /demos/ipa-library/",
+    "framework": "React 18 + TypeScript compiled with Vite",
+    "backend_required": false,
+    "database_required": false,
+    "ai": "precomputed embeddings; deterministic retrieval; optional browser-managed AI"
+  },
+  "corpus": {
+    "documents": 56,
+    "passages": 5804,
+    "embedding_dimension": 384,
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "corpus_fingerprint": "f23f3627551e9250a33b9deaf2af6ecefe2289323312af12408b97dfd8343912",
+    "compiled_at": "2026-12-16T15:16:31",
+    "licences": {
+      "CC BY 4.0 (Irish PSI licence)": 39,
+      "CC-BY-4.0 (demonstration)": 17
+    },
+    "manifest": "CORPUS.md"
+  },
+  "capabilities": [
+    "browse public documents and collections",
+    "keyword search over every passage",
+    "semantic search with the browser embedding runtime (model downloaded on first use)",
+    "hybrid retrieval (reciprocal rank fusion)",
+    "institutional discovery and faceted filters",
+    "document metadata and academic details",
+    "scholarly record and citation export (BibTeX, RIS, CSL JSON, JSON-LD, Dublin Core, DataCite XML when complete)",
+    "deterministic extractive research briefs with verbatim citations",
+    "local research workspace with Markdown/JSON export",
+    "bounded local research history",
+    "responsive layout under a nested deployment path"
+  ],
+  "limitations": [
+    "No original PDFs are distributed in this edition by default.",
+    "Browser-managed AI depends on the visitor's device and browser.",
+    "Semantic search requires downloading the embedding model once.",
+    "No accounts, deposit review, administration, preservation or institutional analytics in the static edition.",
+    "Independent demonstrator; not an official IPA service and not evidence of procurement compliance."
+  ],
+  "demonstration_instructions": [
+    "Open https://aibussin.com/demos/ipa-library/ (or the local nested preview).",
+    "Browse the library, filter by collection, open a document and inspect its scholarly record.",
+    "Search for 'open data' with keyword mode; optionally enable semantic search and compare modes.",
+    "Ask a research question on the Research page and save the brief to the workspace.",
+    "Use Institutions to browse the synthetic institutional structure.",
+    "Read Capabilities for what is compiled, experimental and unavailable in this edition."
+  ],
+  "screenshots": [
+    "screenshots/overview.png",
+    "screenshots/library.png",
+    "screenshots/research.png"
+  ],
+  "publication": {
+    "instructions": "Copy content/products/ipa-library into the aibussin.com Hugo content tree and static/demos/ipa-library into the static tree, then publish with the site's normal release process.",
+    "approval_required": true,
+    "approved_by": null
+  }
+}

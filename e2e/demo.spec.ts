@@ -33,6 +33,50 @@ test("compiled application works under a nested static path", async ({ page }) =
   expect(consoleErrors).toEqual([]);
 });
 
+test("compiled edition: collections, metadata inspection, missing source, refresh and responsive layout", async ({ page }) => {
+  const consoleErrors: string[] = [];
+  page.on("console", (message) => {
+    if (message.type() === "error") consoleErrors.push(message.text());
+  });
+  const collections = await (await page.request.get("./bundle/library/collections.json")).json();
+  const documents = await (await page.request.get("./bundle/library/documents.json")).json();
+
+  // Collection browsing filters the library to that collection.
+  await page.goto("./#/library");
+  await expect(page.getByRole("heading", { name: "Library" })).toBeVisible();
+  const withDocuments = collections.find((collection: any) =>
+    documents.some((document: any) => document.collection_id === collection.id),
+  );
+  if (withDocuments) {
+    await page.locator("select").selectOption(String(withDocuments.id));
+    const expected = documents.filter((document: any) => document.collection_id === withDocuments.id).length;
+    await expect(page.getByText(`${expected} documents`)).toBeVisible();
+  }
+
+  // Document discovery and metadata inspection, including a refresh of the
+  // deep link while served under the deployment subpath.
+  const document = documents[0];
+  await page.goto(`./#/documents/${document.id}`);
+  await expect(page.getByRole("heading", { name: document.title })).toBeVisible();
+  await expect(page.getByText("Document id")).toBeVisible();
+  await expect(page.getByText("Indexed passages")).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("heading", { name: document.title })).toBeVisible();
+
+  // A missing source is reported honestly, not rendered as an empty page.
+  await page.goto("./#/documents/999999");
+  await expect(page.getByText("Document not found in this compiled edition.")).toBeVisible();
+
+  // Responsive layout: a phone-sized viewport still navigates.
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("./");
+  await expect(page.getByRole("heading", { name: "IPA Library", exact: true })).toBeVisible();
+  await page.getByRole("link", { name: "Browse the library →" }).click();
+  await expect(page.getByRole("heading", { name: "Library" })).toBeVisible();
+
+  expect(consoleErrors).toEqual([]);
+});
+
 test("static edition shows the compiled scholarly record and downloads a citation", async ({ page }) => {
   const manifest = await (await page.request.get("./bundle/manifest.json")).json();
   const records = await (await page.request.get("./bundle/library/records.json")).json();
