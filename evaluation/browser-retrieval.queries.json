@@ -1,0 +1,57 @@
+{
+  "description": "Document-level relevance judgments for the browser semantic-search qualification. Judgments were made by inspecting the compiled corpus titles (and passages where the title is ambiguous). They are a small, honestly limited evaluation set, not a substitute for professional information-science assessment. Queries are deliberately mixed: exact terminology, paraphrases, conceptual questions, synonyms and one question with no relevant answer.",
+  "corpus": "ipa-demo public bundle (56 public documents)",
+  "judged": "2026-12-18",
+  "queries": [
+    {
+      "query": "open data strategy",
+      "category": "exact",
+      "expected_document_ids": [45, 46, 78, 111, 314]
+    },
+    {
+      "query": "public procurement guidelines",
+      "category": "exact",
+      "expected_document_ids": [93, 94]
+    },
+    {
+      "query": "how should public bodies buy goods and services",
+      "category": "paraphrase",
+      "expected_document_ids": [93, 94]
+    },
+    {
+      "query": "responsible artificial intelligence in government",
+      "category": "conceptual",
+      "expected_document_ids": [40, 41, 42, 43, 44]
+    },
+    {
+      "query": "protecting personal data while delivering public services",
+      "category": "conceptual",
+      "expected_document_ids": [50, 64, 71, 72]
+    },
+    {
+      "query": "improving the quality of search results",
+      "category": "synonym",
+      "expected_document_ids": [322, 323, 324, 327]
+    },
+    {
+      "query": "local government reform and democracy",
+      "category": "topic",
+      "expected_document_ids": [90, 91, 92]
+    },
+    {
+      "query": "records management and retention in local authorities",
+      "category": "topic",
+      "expected_document_ids": [97, 112, 318]
+    },
+    {
+      "query": "workforce planning and skills development",
+      "category": "topic",
+      "expected_document_ids": [84, 85, 86, 320, 321]
+    },
+    {
+      "query": "lunar mining licences",
+      "category": "unanswerable",
+      "expected_document_ids": []
+    }
+  ]
+}

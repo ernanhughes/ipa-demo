@@ -7,7 +7,9 @@ export default defineConfig({
   use: { baseURL: "http://127.0.0.1:5299/demos/ipa-library/" },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
-    command: "node scripts/serve-nested.mjs dist",
+    // DEMO_SERVE_DIR lets the qualification target an extracted release
+    // archive instead of the development build.
+    command: `node scripts/serve-nested.mjs ${process.env.DEMO_SERVE_DIR || "dist"}`,
     url: "http://127.0.0.1:5299/demos/ipa-library/",
     reuseExistingServer: true,
     timeout: 60_000,
