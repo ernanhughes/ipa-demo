@@ -2,18 +2,18 @@
   "schema": "ipa.aibus-publication.v1",
   "product": "IPA Library - Compiled Browser Edition",
   "description": "A static, browser-only edition of the IPA Library intelligent research repository: browsing, keyword/semantic/hybrid retrieval, institutional discovery, scholarly records and citation export, deterministic extractive research, a local research workspace and bounded research history.",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "target_url": "https://aibussin.com/demos/ipa-library/",
-  "status": "prepared-not-published",
+  "status": "published",
   "prepared_at": "2026-12-18",
   "revisions": {
-    "ipa-library": "d1d15b831926bf7e6071159f1a04eea4cdefb8ff",
-    "ipa-demo": "4b06dc12d17d9728050bc300113166792865ef75"
+    "ipa-library": "aa143b75dc518ffa71761f2cd872c07ff3592b3e",
+    "ipa-demo": "d3cf898"
   },
   "release": {
     "manifest": "static/demos/ipa-library/RELEASE_MANIFEST.json",
     "checksums": "static/demos/ipa-library/SHA256SUMS.txt",
-    "archive": "ipa-demo-v0.4.0.zip (retained outside the payload)"
+    "archive": "ipa-demo-v0.4.1.zip (retained outside the payload)"
   },
   "technology": {
     "runtime": "static files served under /demos/ipa-library/",
@@ -71,7 +71,10 @@
   "publication": {
     "instructions": "Copy content/products/ipa-library into the aibussin.com Hugo content tree and static/demos/ipa-library into the static tree, then publish with the site's normal release process.",
     "approval_required": true,
-    "approved_by": null
+    "approved_by": "owner instruction (IPA-LAUNCH-01 and the search/source-navigation correction)",
+    "published_at": "2026-12-18",
+    "published_url": "https://aibussin.com/demos/ipa-library/",
+    "site_revision": "37ab8af (v0.4.1 publication commit)"
   },
   "ai_qualification": {
     "semantic_search": "Executed in the extracted distribution with the production browser embedding worker; see ipa-demo docs/BROWSER_AI_QUALIFICATION.md.",
