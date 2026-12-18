@@ -29,3 +29,7 @@ release/.validate/
 
 
 release/ipa-demo-v*/
+
+# Rebuildable delivery artefacts (archives, extracted QA copies, validation records)
+/release/*-VALIDATION.json
+/release/.delivery-extract/
