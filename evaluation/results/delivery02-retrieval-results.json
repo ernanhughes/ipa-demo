@@ -1,0 +1,592 @@
+{
+  "evaluated_at": "2026-12-18T12:32:51.865Z",
+  "summary": {
+    "keyword": {
+      "recall10": 0.75,
+      "mrr": 0.8412698412698413,
+      "ndcg10": 0.7091359455771932
+    },
+    "semantic": {
+      "recall10": 0.7203703703703703,
+      "mrr": 0.8950617283950617,
+      "ndcg10": 0.728706608940995
+    },
+    "hybrid": {
+      "recall10": 0.7351851851851853,
+      "mrr": 0.8950617283950617,
+      "ndcg10": 0.7323152066610101
+    }
+  },
+  "per_query": [
+    {
+      "query": "open data strategy",
+      "category": "exact",
+      "expected": [
+        45,
+        46,
+        78,
+        111,
+        314
+      ],
+      "keyword": {
+        "ranked_top10": [
+          46,
+          45,
+          78,
+          64,
+          98,
+          50,
+          44
+        ],
+        "recall10": 0.6,
+        "mrr": 1,
+        "ndcg10": 0.7227265726449519
+      },
+      "semantic": {
+        "ranked_top10": [
+          78,
+          46,
+          45,
+          64,
+          50,
+          71,
+          98,
+          111,
+          44,
+          38
+        ],
+        "recall10": 0.8,
+        "mrr": 1,
+        "ndcg10": 0.8297197050122157
+      },
+      "hybrid": {
+        "ranked_top10": [
+          46,
+          78,
+          45,
+          64,
+          50,
+          98,
+          111,
+          71,
+          44,
+          38
+        ],
+        "recall10": 0.8,
+        "mrr": 1,
+        "ndcg10": 0.8357799744028239
+      }
+    },
+    {
+      "query": "public procurement guidelines",
+      "category": "exact",
+      "expected": [
+        93,
+        94
+      ],
+      "keyword": {
+        "ranked_top10": [
+          93,
+          94,
+          95,
+          82,
+          44
+        ],
+        "recall10": 1,
+        "mrr": 1,
+        "ndcg10": 1
+      },
+      "semantic": {
+        "ranked_top10": [
+          93,
+          94,
+          82,
+          90,
+          87,
+          44
+        ],
+        "recall10": 1,
+        "mrr": 1,
+        "ndcg10": 1
+      },
+      "hybrid": {
+        "ranked_top10": [
+          93,
+          94,
+          82,
+          44,
+          95,
+          90,
+          87
+        ],
+        "recall10": 1,
+        "mrr": 1,
+        "ndcg10": 1
+      }
+    },
+    {
+      "query": "how should public bodies buy goods and services",
+      "category": "paraphrase",
+      "expected": [
+        93,
+        94
+      ],
+      "keyword": {
+        "ranked_top10": [
+          93,
+          38,
+          97,
+          64,
+          90,
+          81,
+          50,
+          41,
+          91,
+          94
+        ],
+        "recall10": 1,
+        "mrr": 1,
+        "ndcg10": 0.7903864795495061
+      },
+      "semantic": {
+        "ranked_top10": [
+          93,
+          41,
+          94,
+          96,
+          81,
+          50,
+          44,
+          90,
+          34,
+          78
+        ],
+        "recall10": 1,
+        "mrr": 1,
+        "ndcg10": 0.9197207891481876
+      },
+      "hybrid": {
+        "ranked_top10": [
+          93,
+          41,
+          94,
+          81,
+          38,
+          96,
+          50,
+          90,
+          44,
+          97
+        ],
+        "recall10": 1,
+        "mrr": 1,
+        "ndcg10": 0.9197207891481876
+      }
+    },
+    {
+      "query": "responsible artificial intelligence in government",
+      "category": "conceptual",
+      "expected": [
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "keyword": {
+        "ranked_top10": [
+          44,
+          41,
+          64,
+          82,
+          42,
+          35,
+          40,
+          36,
+          83
+        ],
+        "recall10": 0.8,
+        "mrr": 1,
+        "ndcg10": 0.7974049492783576
+      },
+      "semantic": {
+        "ranked_top10": [
+          41,
+          44,
+          40,
+          35,
+          43,
+          42,
+          34,
+          71,
+          64,
+          82
+        ],
+        "recall10": 1,
+        "mrr": 1,
+        "ndcg10": 0.9747429528567879
+      },
+      "hybrid": {
+        "ranked_top10": [
+          44,
+          41,
+          40,
+          35,
+          64,
+          82,
+          42,
+          43,
+          34,
+          71
+        ],
+        "recall10": 1,
+        "mrr": 1,
+        "ndcg10": 0.9427731067700877
+      }
+    },
+    {
+      "query": "protecting personal data while delivering public services",
+      "category": "conceptual",
+      "expected": [
+        50,
+        64,
+        71,
+        72
+      ],
+      "keyword": {
+        "ranked_top10": [
+          50,
+          64,
+          34,
+          36,
+          71,
+          35,
+          38,
+          45,
+          46,
+          87
+        ],
+        "recall10": 0.75,
+        "mrr": 1,
+        "ndcg10": 0.787702056960637
+      },
+      "semantic": {
+        "ranked_top10": [
+          50,
+          64,
+          41,
+          81,
+          38,
+          34,
+          71,
+          36,
+          35,
+          33
+        ],
+        "recall10": 0.75,
+        "mrr": 1,
+        "ndcg10": 0.7668091220635322
+      },
+      "hybrid": {
+        "ranked_top10": [
+          50,
+          64,
+          34,
+          41,
+          38,
+          36,
+          71,
+          35,
+          81,
+          80
+        ],
+        "recall10": 0.75,
+        "mrr": 1,
+        "ndcg10": 0.7668091220635322
+      }
+    },
+    {
+      "query": "improving the quality of search results",
+      "category": "synonym",
+      "expected": [
+        322,
+        323,
+        324,
+        327
+      ],
+      "keyword": {
+        "ranked_top10": [
+          41,
+          96,
+          83,
+          90,
+          95,
+          88,
+          78,
+          44,
+          93,
+          72
+        ],
+        "recall10": 0,
+        "mrr": 0.07142857142857142,
+        "ndcg10": 0
+      },
+      "semantic": {
+        "ranked_top10": [
+          78,
+          41,
+          93,
+          50,
+          71,
+          46,
+          45,
+          64,
+          85,
+          112
+        ],
+        "recall10": 0,
+        "mrr": 0.05555555555555555,
+        "ndcg10": 0
+      },
+      "hybrid": {
+        "ranked_top10": [
+          78,
+          41,
+          93,
+          96,
+          83,
+          50,
+          45,
+          64,
+          44,
+          90
+        ],
+        "recall10": 0,
+        "mrr": 0.05555555555555555,
+        "ndcg10": 0
+      }
+    },
+    {
+      "query": "local government reform and democracy",
+      "category": "topic",
+      "expected": [
+        90,
+        91,
+        92
+      ],
+      "keyword": {
+        "ranked_top10": [
+          91,
+          90,
+          98,
+          92
+        ],
+        "recall10": 1,
+        "mrr": 1,
+        "ndcg10": 0.9674679834891693
+      },
+      "semantic": {
+        "ranked_top10": [
+          90,
+          91,
+          81,
+          98,
+          92
+        ],
+        "recall10": 1,
+        "mrr": 1,
+        "ndcg10": 0.9469024295259745
+      },
+      "hybrid": {
+        "ranked_top10": [
+          91,
+          90,
+          98,
+          81,
+          92
+        ],
+        "recall10": 1,
+        "mrr": 1,
+        "ndcg10": 0.9469024295259745
+      }
+    },
+    {
+      "query": "records management and retention in local authorities",
+      "category": "topic",
+      "expected": [
+        97,
+        112,
+        318
+      ],
+      "keyword": {
+        "ranked_top10": [
+          90,
+          97,
+          91,
+          318,
+          93,
+          112,
+          50,
+          98,
+          88,
+          86
+        ],
+        "recall10": 1,
+        "mrr": 0.5,
+        "ndcg10": 0.6653497124326151
+      },
+      "semantic": {
+        "ranked_top10": [
+          97,
+          91,
+          78,
+          90,
+          41,
+          50,
+          71,
+          64,
+          98,
+          93
+        ],
+        "recall10": 0.3333333333333333,
+        "mrr": 1,
+        "ndcg10": 0.46927872602275644
+      },
+      "hybrid": {
+        "ranked_top10": [
+          97,
+          90,
+          91,
+          78,
+          50,
+          93,
+          112,
+          41,
+          98,
+          71
+        ],
+        "recall10": 0.6666666666666666,
+        "mrr": 1,
+        "ndcg10": 0.6257049680303419
+      }
+    },
+    {
+      "query": "workforce planning and skills development",
+      "category": "topic",
+      "expected": [
+        84,
+        85,
+        86,
+        320,
+        321
+      ],
+      "keyword": {
+        "ranked_top10": [
+          84,
+          86,
+          80,
+          39,
+          82,
+          36,
+          35,
+          44,
+          81,
+          320
+        ],
+        "recall10": 0.6,
+        "mrr": 1,
+        "ndcg10": 0.6511857558395008
+      },
+      "semantic": {
+        "ranked_top10": [
+          84,
+          86,
+          35,
+          39,
+          80,
+          36,
+          82,
+          44,
+          34,
+          85
+        ],
+        "recall10": 0.6,
+        "mrr": 1,
+        "ndcg10": 0.6511857558395008
+      },
+      "hybrid": {
+        "ranked_top10": [
+          84,
+          86,
+          39,
+          80,
+          35,
+          82,
+          36,
+          44,
+          81,
+          34
+        ],
+        "recall10": 0.4,
+        "mrr": 1,
+        "ndcg10": 0.5531464700081437
+      }
+    },
+    {
+      "query": "lunar mining licences",
+      "category": "unanswerable",
+      "expected": [],
+      "keyword": {
+        "ranked_top10": [
+          83,
+          95,
+          78,
+          36,
+          88,
+          46,
+          33,
+          89,
+          90,
+          111
+        ],
+        "recall10": null,
+        "mrr": null,
+        "ndcg10": null
+      },
+      "semantic": {
+        "ranked_top10": [
+          93,
+          88,
+          44,
+          83,
+          78,
+          35,
+          94,
+          90,
+          41,
+          50
+        ],
+        "recall10": null,
+        "mrr": null,
+        "ndcg10": null
+      },
+      "hybrid": {
+        "ranked_top10": [
+          93,
+          88,
+          83,
+          78,
+          95,
+          44,
+          36,
+          90,
+          46,
+          89
+        ],
+        "recall10": null,
+        "mrr": null,
+        "ndcg10": null
+      }
+    }
+  ]
+}

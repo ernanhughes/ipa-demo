@@ -72,5 +72,15 @@
     "instructions": "Copy content/products/ipa-library into the aibussin.com Hugo content tree and static/demos/ipa-library into the static tree, then publish with the site's normal release process.",
     "approval_required": true,
     "approved_by": null
+  },
+  "ai_qualification": {
+    "semantic_search": "Executed in the extracted distribution with the production browser embedding worker; see ipa-demo docs/BROWSER_AI_QUALIFICATION.md.",
+    "browser_managed_ai": "API detected but no on-device model in the qualification browser; no generated answer is claimed.",
+    "retrieval_metrics": {
+      "judgment_set": "10 queries (9 answerable), title-level relevance, ipa-demo evaluation/browser-retrieval.queries.json",
+      "keyword": { "recall10": 0.75, "mrr": 0.8413, "ndcg10": 0.7091 },
+      "semantic": { "recall10": 0.7204, "mrr": 0.8951, "ndcg10": 0.7287 },
+      "hybrid": { "recall10": 0.7352, "mrr": 0.8951, "ndcg10": 0.7323 }
+    }
   }
 }
