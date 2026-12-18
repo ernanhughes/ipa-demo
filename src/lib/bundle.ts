@@ -92,6 +92,10 @@ export interface BundleDocument {
   passage_count: number;
   original: { file: string; content_type: string; file_size: number } | null;
   academic?: AcademicMetadata | null;
+  // Present in the compiled documents.json; optional for older bundles.
+  is_synthetic?: boolean;
+  access_level?: string;
+  state?: string;
 }
 
 export interface BundlePassage {

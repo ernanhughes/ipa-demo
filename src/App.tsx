@@ -28,6 +28,8 @@ import {
 import { BrowserEmbedder, EMBEDDING_MODEL_ID, type EmbedderStatus } from "./lib/embeddings";
 import { AcademicDetails, CitationPanel, DiscoveryPanel } from "./components/PublicationIntelligence";
 import { ScholarlyRecord } from "./components/ScholarlyRecord";
+import { ProjectsPage, ProjectPage } from "./components/ResearchPages";
+import { ClipButton, FindRelatedPassages, RelatedResearch } from "./components/ResearchActions";
 import { filterDocuments, parseFilters } from "./lib/discovery";
 import { trace } from "./lib/observability";
 import { briefToJson, briefToMarkdown, buildExtractiveBrief } from "./lib/research";
@@ -193,6 +195,7 @@ function Layout({ children }: { children: React.ReactNode }) {
     ["/library", "Library"],
     ["/search", "Search"],
     ["/research", "Research"],
+    ["/projects", "Research Projects"],
     ["/workspace", "Workspace"],
     ["/history", "History"],
     ["/institutions", "Institutions"],
@@ -249,6 +252,14 @@ function Overview({ library }: { library: LibraryState }) {
           <h2>Research</h2>
           <p className="muted">Ask a question and collect verbatim, cited evidence.</p>
           <Link to="/research">Start research →</Link>
+        </div>
+        <div className="card">
+          <h2>Research Projects</h2>
+          <p className="muted">
+            Keep sources, evidence, themes, questions and a draft research document together.
+            Unlike a quick research brief, a project persists in this browser.
+          </p>
+          <Link to="/projects">Open research projects →</Link>
         </div>
         <div className="card">
           <h2>Workspace</h2>
@@ -370,6 +381,7 @@ function DocumentPage({ library }: { library: LibraryState }) {
       <AcademicDetails document={document} />
       <ScholarlyRecord reader={library.reader} documentId={document.id} />
       <CitationPanel document={document} authorNames={authorNames} />
+      <RelatedResearch document={document} library={library} />
 
       <div className="card">
         <h2>Indexed passages</h2>
@@ -389,6 +401,10 @@ function DocumentPage({ library }: { library: LibraryState }) {
             <p>{passage.text}</p>
             <div className="muted">
               <SourceLink document={document} page={passage.page_number} />
+            </div>
+            <div className="row" style={{ flexWrap: "wrap", marginTop: "0.4rem" }}>
+              <ClipButton document={document} passage={passage} compact />
+              <FindRelatedPassages document={document} passage={passage} library={library} />
             </div>
           </div>
         ))}
@@ -627,6 +643,10 @@ function SearchPage({ library }: { library: LibraryState }) {
               <div className="muted">
                 <SourceLink document={hit.document} page={hit.bestPassage.passage.page_number} />
               </div>
+              <div className="row" style={{ flexWrap: "wrap" }}>
+                <ClipButton document={hit.document} passage={hit.bestPassage.passage} compact />
+                <FindRelatedPassages document={hit.document} passage={hit.bestPassage.passage} library={library} />
+              </div>
             </div>
           ))}
           {!hits.length && <p>No passage matched. Try broader keywords.</p>}
@@ -691,19 +711,28 @@ function ResearchPage({ library }: { library: LibraryState }) {
           {brief.groups.map((group) => (
             <div key={group.document.id}>
               <h3><Link to={`/documents/${group.document.id}`}>{group.document.title}</Link></h3>
-              {group.passages.map((passage) => (
-                <blockquote key={passage.passageId}>
-                  {passage.quote}
-                  <div className="muted">
-                    passage {passage.passageId}
-                    {passage.section ? ` · ${passage.section}` : ""}
-                    {passage.pageNumber ? ` · page ${passage.pageNumber}` : ""}
-                  </div>
-                  <div className="muted">
-                    <SourceLink document={group.document} page={passage.pageNumber} />
-                  </div>
-                </blockquote>
-              ))}
+              {group.passages.map((passage) => {
+                const full = library.passages.find((item) => item.id === passage.passageId);
+                return (
+                  <blockquote key={passage.passageId}>
+                    {passage.quote}
+                    <div className="muted">
+                      passage {passage.passageId}
+                      {passage.section ? ` · ${passage.section}` : ""}
+                      {passage.pageNumber ? ` · page ${passage.pageNumber}` : ""}
+                    </div>
+                    <div className="muted">
+                      <SourceLink document={group.document} page={passage.pageNumber} />
+                    </div>
+                    {full && (
+                      <div className="row" style={{ flexWrap: "wrap" }}>
+                        <ClipButton document={group.document} passage={full} compact />
+                        <FindRelatedPassages document={group.document} passage={full} library={library} />
+                      </div>
+                    )}
+                  </blockquote>
+                );
+              })}
             </div>
           ))}
           {!brief.groups.length && <p>No matching evidence was found. The library abstains rather than inventing an answer.</p>}
@@ -1081,6 +1110,8 @@ export function App() {
         <Route path="/documents/:id" element={<DocumentPage library={library} />} />
         <Route path="/search" element={<SearchPage library={library} />} />
         <Route path="/research" element={<ResearchPage library={library} />} />
+        <Route path="/projects" element={<ProjectsPage />} />
+        <Route path="/projects/:id" element={<ProjectPage />} />
         <Route path="/workspace" element={<WorkspacePage />} />
         <Route path="/history" element={<HistoryPage />} />
         <Route path="/institutions" element={<InstitutionsPage library={library} />} />
