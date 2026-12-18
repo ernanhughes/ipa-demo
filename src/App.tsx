@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Link,
   NavLink,
@@ -139,6 +139,52 @@ function download(filename: string, content: string, type = "text/plain"): void 
   anchor.download = filename;
   anchor.click();
   URL.revokeObjectURL(url);
+}
+
+/**
+ * Citation-to-source navigation. The document title opens the catalogue
+ * record; this opens the original evidence at the cited page when the library
+ * has a source for it:
+ *
+ *   redistributable original included -> embedded viewer at the page
+ *   public PDF source URL             -> source URL with a #page=N fragment
+ *   official publication page        -> the source page
+ *   no source                        -> the limitation, with the passage kept
+ */
+function SourceLink({ document, page }: { document: BundleDocument; page?: number | null }) {
+  const [current, setCurrent] = useState<number | null>(page ?? null);
+  const original = document.original;
+  if (original) {
+    const base = `./bundle/${original.file}`;
+    const href = `${base}${current ? `#page=${current}` : ""}`;
+    return (
+      <details>
+        <summary>
+          View source{current ? ` · Page ${current}` : ""}
+        </summary>
+        <div className="row" style={{ margin: "0.4rem 0" }}>
+          <button className="ghost" aria-label="Previous source page"
+            onClick={() => setCurrent(Math.max(1, (current ?? 1) - 1))}>Previous</button>
+          <button className="ghost" aria-label="Next source page"
+            onClick={() => setCurrent((current ?? 1) + 1)}>Next</button>
+          <a href={href} target="_blank" rel="noreferrer">Open in new tab</a>
+          <a href={base} download>Download original</a>
+        </div>
+        <iframe title="Original document" src={href}
+          style={{ width: "100%", height: "70vh", border: "1px solid #d8e0ea" }} />
+      </details>
+    );
+  }
+  if (document.source_url) {
+    const isPdf = /\.pdf($|[?#])/i.test(document.source_url);
+    const href = isPdf && page ? `${document.source_url}#page=${page}` : document.source_url;
+    return (
+      <a href={href} target="_blank" rel="noreferrer">
+        {isPdf ? `View source${page ? ` · Page ${page}` : ""}` : "Open original publication"}
+      </a>
+    );
+  }
+  return <span>Original not available in this edition - the extracted passage is shown above.</span>;
 }
 
 function Layout({ children }: { children: React.ReactNode }) {
@@ -341,6 +387,9 @@ function DocumentPage({ library }: { library: LibraryState }) {
               {passage.page_number ? ` · page ${passage.page_number}` : ""}
             </div>
             <p>{passage.text}</p>
+            <div className="muted">
+              <SourceLink document={document} page={passage.page_number} />
+            </div>
           </div>
         ))}
         {passages.length > limit && (
@@ -360,7 +409,7 @@ function SearchPage({ library }: { library: LibraryState }) {
   useEffect(() => {
     if (query.trim()) recordSearch(loadMemory(), query);
   }, [query]);
-  const [mode, setMode] = useState<"keyword" | "semantic" | "hybrid">("keyword");
+  const [mode, setMode] = useState<"keyword" | "semantic" | "hybrid">("hybrid");
   const [embedder] = useState(() => new BrowserEmbedder());
   const [embedderStatus, setEmbedderStatus] = useState<EmbedderStatus>({
     state: "idle",
@@ -375,7 +424,10 @@ function SearchPage({ library }: { library: LibraryState }) {
 
   useEffect(() => () => embedder.terminate(), [embedder]);
 
-  const enableSemantic = async () => {
+  // The embedding model is initialised as soon as the search page opens: the
+  // customer should never have to enable AI manually. Keyword retrieval stays
+  // available the whole time.
+  const initialise = useCallback(async () => {
     embedder.onStatus = setEmbedderStatus;
     setSemanticError(null);
     try {
@@ -384,7 +436,33 @@ function SearchPage({ library }: { library: LibraryState }) {
     } catch (error) {
       setSemanticError(String(error));
     }
+  }, [embedder, library.reader]);
+
+  useEffect(() => {
+    void initialise();
+  }, [initialise]);
+
+  const semanticReady = embedderStatus.state === "ready" && embeddings !== null;
+  const aiFailed = embedderStatus.state === "failed" || embedderStatus.state === "unsupported" || !!semanticError;
+  const effectiveMode = mode === "keyword" || semanticReady ? mode : "keyword";
+
+  const selectMode = (value: "keyword" | "semantic" | "hybrid") => {
+    setMode(value);
+    if (value !== "keyword" && !semanticReady && !aiFailed) return; // already initialising
+    if (value !== "keyword" && !semanticReady && aiFailed) {
+      // An explicit selection retries a failed initialisation.
+      embedder.terminate();
+      void initialise();
+    }
   };
+
+  const aiStatus = semanticReady
+    ? "AI search ready"
+    : aiFailed
+      ? "AI search unavailable - keyword search remains available"
+      : embedderStatus.state === "loading" && embedderStatus.progress?.progress != null
+        ? `Downloading search model… ${Math.round((embedderStatus.progress.progress ?? 0) * 100)}%`
+        : "Preparing AI search…";
 
   // Eligible institutional population: filters are applied to the candidate
   // set before ranking, never after an unbounded top-k.
@@ -433,9 +511,9 @@ function SearchPage({ library }: { library: LibraryState }) {
   }, [mode, query, embedderStatus.state, embeddings, library, embedder, eligibleDocumentIds]);
 
   const hits =
-    mode === "keyword"
+    effectiveMode === "keyword"
       ? keywordHits
-      : mode === "semantic"
+      : effectiveMode === "semantic"
         ? semanticHits
         : reciprocalRankFusion([keywordHits, semanticHits]);
   const documents = aggregateDocuments(hits);
@@ -468,46 +546,64 @@ function SearchPage({ library }: { library: LibraryState }) {
         <button className="btn" type="submit">Search</button>
       </form>
       <div className="card">
-        <div className="row">
+        <div className="row" role="group" aria-label="Retrieval mode">
           <span className="muted">Retrieval mode</span>
-          {(["keyword", "semantic", "hybrid"] as const).map((value) => (
+          {([
+            ["hybrid", "Hybrid"],
+            ["keyword", "Keyword"],
+            ["semantic", "Semantic"],
+          ] as const).map(([value, label]) => (
             <button
               key={value}
               className={mode === value ? "btn" : "ghost"}
-              disabled={value !== "keyword" && embedderStatus.state !== "ready"}
-              onClick={() => setMode(value)}
+              aria-pressed={mode === value}
+              onClick={() => selectMode(value)}
             >
-              {value}
+              {label}
             </button>
           ))}
-          {embedderStatus.state !== "ready" ? (
-            <button className="ghost" onClick={enableSemantic} disabled={embedderStatus.state === "loading"}>
-              {embedderStatus.state === "loading" ? "Acquiring embedding model…" : "Enable semantic search"}
-            </button>
-          ) : (
-            <span className="badge green">embedding model ready</span>
-          )}
+          <span
+            className={`badge ${semanticReady ? "green" : aiFailed ? "amber" : "gray"}`}
+            role="status"
+            aria-live="polite"
+          >
+            {aiStatus}
+          </span>
         </div>
-        {embedderStatus.state === "loading" && (
-          <p className="muted">
+        <p className="muted">
+          {mode === "hybrid"
+            ? "Combines keyword matching with AI-powered understanding."
+            : mode === "semantic"
+              ? "Uses AI to match meaning, even when the words differ."
+              : "Matches the words you type exactly - fastest, no AI required."}
+        </p>
+        <p className="muted">Search queries are processed privately in your browser.</p>
+        {!semanticReady && !aiFailed && embedderStatus.state === "loading" && (
+          <p className="muted" aria-live="polite">
             {embedderStatus.detail}
             {embedderStatus.progress?.file
               ? ` · ${embedderStatus.progress.file} ${Math.round((embedderStatus.progress.progress ?? 0) * 100)}%`
               : ""}
           </p>
         )}
-        {embedderStatus.state === "ready" && (
+        {!semanticReady && !aiFailed && (
+          <p className="notice amber">
+            Keyword results are shown while AI search prepares. The model is downloaded once and
+            cached by your browser.
+          </p>
+        )}
+        {aiFailed && (
+          <p className="notice amber">
+            AI search unavailable - keyword search remains available.
+          </p>
+        )}
+        {semanticReady && (
           <p className="muted">
-            Model {embedderStatus.model} · exact cosine search over {library.manifest.embeddings.count} compiled passage vectors
+            {embedderStatus.model} · exact cosine search over {library.manifest.embeddings.count} compiled passage vectors
             {semanticLatency !== null ? ` · last query ${semanticLatency} ms` : ""}
           </p>
         )}
-        {embedderStatus.state === "failed" && <p className="notice red">{embedderStatus.detail}</p>}
         {semanticError && <p className="notice red">{semanticError}</p>}
-        <p className="muted" style={{ marginTop: "0.4rem" }}>
-          Semantic search downloads a small embedding model once (cached by the browser). Keyword
-          search always works without it. No question leaves this browser.
-        </p>
       </div>
       {query && (
         <>
@@ -527,6 +623,9 @@ function SearchPage({ library }: { library: LibraryState }) {
               </blockquote>
               <div className="muted">
                 Best passage score {hit.bestPassage.score.toFixed(3)} · {hit.passages.length} matching passages
+              </div>
+              <div className="muted">
+                <SourceLink document={hit.document} page={hit.bestPassage.passage.page_number} />
               </div>
             </div>
           ))}
@@ -599,6 +698,9 @@ function ResearchPage({ library }: { library: LibraryState }) {
                     passage {passage.passageId}
                     {passage.section ? ` · ${passage.section}` : ""}
                     {passage.pageNumber ? ` · page ${passage.pageNumber}` : ""}
+                  </div>
+                  <div className="muted">
+                    <SourceLink document={group.document} page={passage.pageNumber} />
                   </div>
                 </blockquote>
               ))}

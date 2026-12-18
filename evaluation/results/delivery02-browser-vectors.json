@@ -1,12 +1,12 @@
 {
-  "captured_at": "2026-12-18T12:32:50.807Z",
+  "captured_at": "2026-12-18T16:51:00.765Z",
   "distribution": "C:\\Projects\\ipa-demo\\release\\.delivery-extract",
   "model": "Xenova/bge-small-en-v1.5",
   "pooling": "cls",
   "normalisation": "l2",
   "dimension": 384,
-  "first_load_ms": 6241,
-  "cached_load_ms": 39,
+  "first_load_ms": 7559,
+  "cached_load_ms": 37,
   "queries": [
     {
       "query": "open data strategy",

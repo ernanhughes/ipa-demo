@@ -94,3 +94,40 @@ test("static edition shows the compiled scholarly record and downloads a citatio
   expect(body).toMatch(/^@\w+\{/);
   expect(body).toContain(manifest.documents[0].title.split(" ")[0]);
 });
+
+test("cited passages link to the original source at the cited page", async ({ page }) => {
+  const passages = await (await page.request.get("./bundle/library/passages.json")).json();
+  const documents = await (await page.request.get("./bundle/library/documents.json")).json();
+  // The named case: Digital Ireland strategy, passage 434, page 42.
+  const target = passages.find((passage: any) => passage.id === 434);
+  expect(target).toBeTruthy();
+  expect(target.document_id).toBe(35);
+  expect(target.page_number).toBe(42);
+  const source = documents.find((document: any) => document.id === 35);
+  expect(source.source_url).toMatch(/\.pdf$/);
+
+  await page.goto("./#/documents/35");
+  await expect(page.getByRole("button", { name: /Show more/ })).toBeVisible();
+  // 40 passages are shown initially and each click adds 40; the target is the
+  // 121st passage of this document.
+  for (let attempt = 0; attempt < 3; attempt++) {
+    await page.getByRole("button", { name: /Show more/ }).click();
+  }
+  await expect(page.getByText("chunk 120", { exact: false }).first()).toBeVisible();
+  const link = page.getByRole("link", { name: "View source · Page 42" }).first();
+  await expect(link).toBeVisible();
+  await expect(link).toHaveAttribute("href", `${source.source_url}#page=42`);
+
+  // A document without a source explains the limitation instead of inventing one.
+  const unavailable = documents.find((document: any) => !document.source_url && !document.original);
+  await page.goto(`./#/documents/${unavailable.id}`);
+  await expect(page.getByText(/Original not available in this edition/).first()).toBeVisible();
+
+  // Research briefs expose the same source action on their citations.
+  await page.goto("./#/research");
+  await page.locator("textarea").fill("What are Ireland's digital and artificial intelligence ambitions?");
+  await page.getByRole("button", { name: "Run extractive research" }).click();
+  await expect(
+    page.getByText(/View source|Open original publication|Original not available/).first(),
+  ).toBeVisible();
+});

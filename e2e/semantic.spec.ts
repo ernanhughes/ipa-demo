@@ -181,12 +181,65 @@ test("keyword search survives when the embedding model cannot load", async ({ pa
   await page.route("**huggingface.co/**", (route) => route.abort());
   await page.route("**cdn-lfs**", (route) => route.abort());
   await page.goto("./#/search?q=open%20data");
-  await expect(page.getByText(/passages in \d+ documents/)).toBeVisible();
-  await page.getByRole("button", { name: "Enable semantic search" }).click();
-  await expect(page.getByText(/failed|error|Worker/i).first()).toBeVisible({ timeout: 120_000 });
+  // No manual step: the page initialises AI itself and reports the failure.
+  await expect(page.getByText("AI search unavailable - keyword search remains available").first()).toBeVisible({
+    timeout: 180_000,
+  });
   // The deterministic keyword result is still there; the failure did not disable it.
+  await expect(page.getByText(/passages in \d+ documents/)).toBeVisible();
   await page.getByRole("button", { name: "Search", exact: true }).click();
   await expect(page.getByText(/passages in \d+ documents/)).toBeVisible();
+});
+
+test("hybrid is the default, AI initialises automatically and reload uses the cache", async ({ page }) => {
+  test.setTimeout(900_000);
+  const requests: string[] = [];
+  page.on("request", (request) => {
+    if (/huggingface\.co|cdn-lfs/.test(request.url())) requests.push(request.url());
+  });
+  await page.goto("./#/search?q=open%20data");
+  await expect(page.getByRole("button", { name: "Hybrid", exact: true })).toHaveAttribute("aria-pressed", "true");
+  // The customer never enables AI manually.
+  await expect(page.getByRole("button", { name: /Enable semantic search/ })).toHaveCount(0);
+  await expect(page.getByText("AI search ready")).toBeVisible({ timeout: 600_000 });
+  await expect(page.getByText(/passages in \d+ documents/)).toBeVisible();
+  const firstLoadRequests = requests.length;
+  expect(firstLoadRequests).toBeGreaterThan(0);
+
+  await page.reload();
+  await expect(page.getByText("AI search ready")).toBeVisible({ timeout: 120_000 });
+  const reloadRequests = requests.length - firstLoadRequests;
+  console.log(`Model-host requests: first load ${firstLoadRequests}, after reload ${reloadRequests}`);
+  // The cached model avoids re-fetching what the first load downloaded.
+  expect(reloadRequests).toBeLessThan(firstLoadRequests);
+});
+
+test("selecting Semantic triggers model availability and semantic ranking", async ({ page }) => {
+  test.setTimeout(900_000);
+  await page.goto("./#/search?q=open%20data");
+  await page.getByRole("button", { name: "Semantic", exact: true }).click();
+  await expect(page.getByText("AI search ready")).toBeVisible({ timeout: 600_000 });
+  await expect(page.getByRole("button", { name: "Semantic", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByText(/passages in \d+ documents/)).toBeVisible();
+  await page.getByRole("button", { name: "Keyword", exact: true }).click();
+  await expect(page.getByText(/passages in \d+ documents/)).toBeVisible();
+});
+
+test("keyword results are usable while AI search initialises", async ({ page }) => {
+  test.setTimeout(900_000);
+  let delayed = false;
+  await page.route("**/*.onnx*", async (route) => {
+    if (!delayed) {
+      delayed = true;
+      await new Promise((resolve) => setTimeout(resolve, 8_000));
+    }
+    await route.continue();
+  });
+  await page.goto("./#/search?q=open%20data");
+  // Results are present before the model is ready.
+  await expect(page.getByText(/passages in \d+ documents/)).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByText("AI search ready")).toHaveCount(0);
+  await expect(page.getByText("AI search ready")).toBeVisible({ timeout: 600_000 });
 });
 
 test("browser-managed AI capability is reported honestly", async ({ page }) => {
