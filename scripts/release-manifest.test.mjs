@@ -254,4 +254,23 @@ describe("release manifest and archive validation", () => {
     expect(validation.ok).toBe(false);
     expect(validation.errors.some((error) => error.includes("analytics marker"))).toBe(true);
   });
+
+  it("detects deposit review and notification data in the public payload", () => {
+    const dir = payloadFixture();
+    write(
+      path.join(dir, "bundle", "library", "review.json"),
+      JSON.stringify({ review_comments: [{ body: "internal" }], assigned_reviewer_id: 3 }),
+    );
+    const manifest = buildManifest({
+      payloadDir: dir,
+      version: "0.1.1",
+      sourceRevision: "src",
+      demoRevision: "demo",
+      demoDirty: false,
+    });
+    writeManifest(dir, manifest);
+    const validation = validateReleaseDir(dir, { version: "0.1.1", documents: 1 });
+    expect(validation.ok).toBe(false);
+    expect(validation.errors.some((error) => error.includes("review workflow marker"))).toBe(true);
+  });
 });
