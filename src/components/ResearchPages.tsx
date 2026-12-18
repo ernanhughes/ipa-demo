@@ -29,6 +29,8 @@ import {
   exportProjectMarkdown,
   getProject,
   importProjectJson,
+  cleanText,
+  PROJECT_LIMITS,
   insertEvidence,
   loadProjects,
   moveSection,
@@ -71,18 +73,22 @@ export function ProjectsPage() {
   const refresh = () => setProjects(loadProjects());
 
   const create = () => {
-    const project = newProject(title || "Untitled research project", template || undefined);
-    upsertProject(project);
-    setTitle("");
-    setTemplate("");
-    navigate(`/projects/${project.id}`);
+    try {
+      const project = newProject(title || "Untitled research project", template || undefined);
+      upsertProject(project);
+      setTitle("");
+      setTemplate("");
+      navigate(`/projects/${project.id}`);
+    } catch (exc: any) {
+      setError(exc?.message || "The project could not be created.");
+    }
   };
 
   const importFile = async (file: File | null) => {
     if (!file) return;
     setError(null);
     try {
-      const project = importProjectJson(await file.text());
+      const project = await importProjectJson(await file.text());
       refresh();
       navigate(`/projects/${project.id}`);
     } catch (exc: any) {
@@ -161,6 +167,7 @@ export function ProjectPage() {
   const [params, setParams] = useSearchParams();
   const tab = (params.get("tab") as Tab) || "sources";
   const [project, setProject] = useState<ResearchProject | null>(() => (id ? getProject(id) : null));
+  const [saveError, setSaveError] = useState<string | null>(null);
 
   useEffect(() => {
     setProject(id ? getProject(id) : null);
@@ -168,7 +175,13 @@ export function ProjectPage() {
 
   const commit = useCallback((next: ResearchProject) => {
     setProject(next);
-    upsertProject(next);
+    try {
+      upsertProject(next);
+      setSaveError(null);
+    } catch (exc: any) {
+      // The edit is visible but not durable: say so instead of pretending it saved.
+      setSaveError(exc?.message || "The project could not be saved.");
+    }
   }, []);
 
   if (!project) {
@@ -188,6 +201,11 @@ export function ProjectPage() {
         <h1 style={{ margin: 0 }}>{project.title}</h1>
         <span className="badge gray">browser-local</span>
       </header>
+      {saveError && (
+        <p className="notice red" role="alert">
+          {saveError} Your most recent edit is shown but may not survive a reload - export the project.
+        </p>
+      )}
       <nav className="row" aria-label="Research workbench sections" style={{ flexWrap: "wrap" }}>
         {TABS.map((item) => (
           <button key={item} className={tab === item ? "btn" : "ghost"} aria-current={tab === item ? "page" : undefined}
@@ -212,18 +230,19 @@ function ProjectFields({ project, commit }: { project: ResearchProject; commit: 
     <div className="card space-y-2">
       <label>
         <span className="muted">Title</span>
-        <input value={project.title} onChange={(event) => commit({ ...project, title: event.target.value })} />
+        <input value={project.title}
+          onChange={(event) => commit({ ...project, title: cleanText(event.target.value, PROJECT_LIMITS.title) })} />
       </label>
       <label>
         <span className="muted">Research objective</span>
         <textarea rows={2} value={project.objective}
-          onChange={(event) => commit({ ...project, objective: event.target.value })}
+          onChange={(event) => commit({ ...project, objective: cleanText(event.target.value) })}
           placeholder="What should this research establish?" />
       </label>
       <label>
         <span className="muted">Description</span>
         <textarea rows={2} value={project.description}
-          onChange={(event) => commit({ ...project, description: event.target.value })} />
+          onChange={(event) => commit({ ...project, description: cleanText(event.target.value) })} />
       </label>
     </div>
   );
@@ -617,7 +636,7 @@ function ExportTab({ project, commit }: { project: ResearchProject; commit: (nex
           const file = event.target.files?.[0];
           if (!file) return;
           try {
-            const imported = importProjectJson(await file.text());
+            const imported = await importProjectJson(await file.text());
             commit(imported);
           } catch (exc: any) {
             window.alert(exc?.message || "The project could not be imported.");

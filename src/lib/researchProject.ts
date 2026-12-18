@@ -27,6 +27,12 @@ const MAX_CLIPPINGS = 2000;
 const MAX_SECTIONS = 200;
 const MAX_TEXT = 20_000;
 const MAX_TITLE = 300;
+export const PROJECT_LIMITS = { title: MAX_TITLE, text: MAX_TEXT } as const;
+
+/** Bound and sanitise researcher-authored text before it is stored. */
+export function cleanText(value: unknown, limit: number = MAX_TEXT): string {
+  return clean(value, limit);
+}
 
 export type EvidenceRole =
   | "supporting"
@@ -365,7 +371,10 @@ export async function verifyClipping(
   }
   const digest = await sha256Hex(clipping.quote);
   if (digest !== clipping.content_digest) {
-    return { id: clipping.id, state: "changed", detail: "The saved quotation does not match its recorded digest." };
+    return { id: clipping.id, state: "changed", detail: "The saved quotation does not match its recorded digest; it is preserved but not trusted." };
+  }
+  if (clipping.source.quote_sha256 && digest !== clipping.source.quote_sha256) {
+    return { id: clipping.id, state: "changed", detail: "The quotation does not match the source passage's recorded digest; it is preserved unchanged." };
   }
   if (clipping.source.passage_id !== null) {
     const passage = passages.get(clipping.source.passage_id);
@@ -375,8 +384,16 @@ export async function verifyClipping(
     if (passage.text !== clipping.quote) {
       return { id: clipping.id, state: "changed", detail: "The indexed passage differs from the saved quotation; the saved quotation is preserved." };
     }
+    return { id: clipping.id, state: "intact", detail: "The quotation still matches its recorded source." };
   }
-  return { id: clipping.id, state: "intact", detail: "The quotation still matches its recorded source." };
+  // No passage reference (e.g. imported evidence): it is only intact if the
+  // exact quotation can be found in the source document's indexed passages.
+  const located = [...passages.values()].some(
+    (passage) => passage.document_id === document.id && passage.text === clipping.quote,
+  );
+  return located
+    ? { id: clipping.id, state: "intact", detail: "The quotation was located verbatim in the source document." }
+    : { id: clipping.id, state: "unverifiable", detail: "The quotation could not be located in the indexed source; it is preserved but unverified." };
 }
 
 // ---------------------------------------------------------------- organisation
@@ -508,24 +525,35 @@ export function exportProjectJson(project: ResearchProject): string {
   return JSON.stringify({ schema: PROJECT_SCHEMA, exported_at: isoNow(), project }, null, 2);
 }
 
+function escapeMarkdown(value: string): string {
+  // Untrusted text must not become active HTML or a link in a Markdown viewer.
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/\[/g, "\\[")
+    .replace(/\]/g, "\\]");
+}
+
 export function exportProjectMarkdown(project: ResearchProject): string {
-  const lines = [`# ${project.title}`, "", project.objective ? `**Objective:** ${project.objective}` : "", ""];
+  const lines = [`# ${escapeMarkdown(project.title)}`, "", project.objective ? `**Objective:** ${escapeMarkdown(project.objective)}` : "", ""];
   if (project.questions.length) {
-    lines.push("## Research questions", "", ...project.questions.map((q) => `- ${q.text} _(${q.kind}, ${q.status})_`), "");
+    lines.push("## Research questions", "", ...project.questions.map((q) => `- ${escapeMarkdown(q.text)} _(${q.kind}, ${q.status})_`), "");
   }
   if (project.themes.length) {
-    lines.push("## Themes", "", ...project.themes.map((t) => `- ${t.name}`), "");
+    lines.push("## Themes", "", ...project.themes.map((t) => `- ${escapeMarkdown(t.name)}`), "");
   }
   if (project.clippings.length) {
     lines.push("## Evidence register", "");
     for (const clipping of project.clippings) {
       lines.push(
-        `### ${clipping.source.title}${clipping.source.page_number ? ` · page ${clipping.source.page_number}` : ""}`,
+        `### ${escapeMarkdown(clipping.source.title)}${clipping.source.page_number ? ` · page ${clipping.source.page_number}` : ""}`,
         "",
-        `> ${clipping.quote.replace(/\n/g, "\n> ")}`,
+        `> ${escapeMarkdown(clipping.quote).replace(/\n/g, "\n> ")}`,
         "",
         `- role: ${clipping.role} · digest: ${clipping.content_digest.slice(0, 16)}…`,
-        clipping.annotation ? `- researcher note: ${clipping.annotation}` : "",
+        clipping.annotation ? `- researcher note: ${escapeMarkdown(clipping.annotation)}` : "",
+        clipping.restrictions ? `- restrictions: ${escapeMarkdown(clipping.restrictions)}` : "",
         "",
       );
     }
@@ -533,10 +561,10 @@ export function exportProjectMarkdown(project: ResearchProject): string {
   if (project.outline.length) {
     lines.push("## Research document", "");
     for (const section of project.outline) {
-      lines.push(`### ${section.title}`, "", section.content || "_Not written yet._", "");
+      lines.push(`### ${escapeMarkdown(section.title)}`, "", section.content || "_Not written yet._", "");
     }
   }
-  lines.push("## References", "", ...bibliography(project).map((item) => `- ${item}`), "");
+  lines.push("## References", "", ...bibliography(project).map((item) => `- ${escapeMarkdown(item)}`), "");
   lines.push("---", "_Derived research artefact. Source quotations remain attributed to their originals._");
   return lines.join("\n");
 }
@@ -544,16 +572,17 @@ export function exportProjectMarkdown(project: ResearchProject): string {
 export function exportEvidenceRegisterCsv(project: ResearchProject): string {
   const escape = (value: unknown) => {
     const text = String(value ?? "");
-    const safe = /^[=+\-@\t\r]/.test(text) ? `'${text}` : text;
+    // Guard against spreadsheet formulas even after leading whitespace.
+    const safe = /^\s*[=+\-@\t\r]/.test(text) ? `'${text}` : text;
     return `"${safe.replace(/"/g, '""')}"`;
   };
   const rows = [
-    ["clipping_id", "document_id", "title", "page", "section", "role", "digest", "themes", "questions", "quote"],
+    ["clipping_id", "document_id", "title", "page", "section", "role", "digest", "themes", "questions", "restrictions", "quote"],
     ...project.clippings.map((clipping) => [
       clipping.id, clipping.source.document_id, clipping.source.title,
       clipping.source.page_number ?? "", clipping.source.section ?? "", clipping.role,
       clipping.content_digest, clipping.theme_ids.join(" "), clipping.question_ids.join(" "),
-      clipping.selected_text ?? clipping.quote,
+      clipping.restrictions ?? "", clipping.selected_text ?? clipping.quote,
     ]),
   ];
   return rows.map((row) => row.map(escape).join(",")).join("\n");
@@ -622,6 +651,20 @@ export function buildResearchPrompt(project: ResearchProject, instruction: strin
 
 // ---------------------------------------------------------------- storage
 
+function isValidProject(value: unknown): value is ResearchProject {
+  return (
+    isObject(value) &&
+    value.schema === PROJECT_SCHEMA &&
+    typeof value.id === "string" &&
+    typeof value.title === "string" &&
+    Array.isArray(value.questions) &&
+    Array.isArray(value.themes) &&
+    Array.isArray(value.sources) &&
+    Array.isArray(value.clippings) &&
+    Array.isArray(value.outline)
+  );
+}
+
 export function loadProjects(storage: Storage = localStorage): ResearchProject[] {
   try {
     const raw = storage.getItem(STORAGE_KEY);
@@ -651,14 +694,23 @@ export function upsertProject(project: ResearchProject, storage: Storage = local
   const projects = loadProjects(storage);
   const index = projects.findIndex((item) => item.id === project.id);
   if (index >= 0) projects[index] = project;
-  else projects.unshift(project);
-  saveProjects(projects, storage);
+  else {
+    if (projects.length >= MAX_PROJECTS) {
+      throw new Error(`Project limit reached (${MAX_PROJECTS}). Export and delete a project first.`);
+    }
+    projects.unshift(project);
+  }
+  if (!saveProjects(projects, storage)) {
+    throw new Error("The project could not be saved: browser storage is full or unavailable. Export your work and remove old projects.");
+  }
   return projects;
 }
 
 export function deleteProject(id: string, storage: Storage = localStorage): ResearchProject[] {
   const projects = loadProjects(storage).filter((project) => project.id !== id);
-  saveProjects(projects, storage);
+  if (!saveProjects(projects, storage)) {
+    throw new Error("The deletion could not be saved: browser storage is unavailable.");
+  }
   return projects;
 }
 
@@ -682,18 +734,179 @@ function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-function isValidProject(value: unknown): value is ResearchProject {
-  if (!isObject(value)) return false;
-  if (value.schema !== PROJECT_SCHEMA) return false;
-  if (typeof value.id !== "string" || typeof value.title !== "string") return false;
-  for (const key of ["questions", "themes", "sources", "clippings", "outline"] as const) {
-    if (!Array.isArray(value[key])) return false;
+function asString(value: unknown, field: string, limit: number, fallback = ""): string {
+  if (value === undefined || value === null) return fallback;
+  if (typeof value !== "string") throw new Error(`The project file has an invalid ${field}.`);
+  return clean(value, limit);
+}
+
+function asNullableString(value: unknown, field: string, limit: number): string | null {
+  if (value === undefined || value === null) return null;
+  return asString(value, field, limit) || null;
+}
+
+function asArray(value: unknown, field: string, max: number): unknown[] {
+  if (value === undefined || value === null) return [];
+  if (!Array.isArray(value)) throw new Error(`The project file has an invalid ${field}.`);
+  if (value.length > max) throw new Error(`The project file exceeds the ${field} limit.`);
+  return value;
+}
+
+function asEnum<T extends string>(value: unknown, allowed: readonly T[], fallback: T): T {
+  return typeof value === "string" && (allowed as readonly string[]).includes(value) ? (value as T) : fallback;
+}
+
+function asId(value: unknown, field: string): string {
+  if (typeof value !== "string" || !value.trim()) throw new Error(`The project file has an invalid ${field}.`);
+  return clean(value, 200);
+}
+
+function asStringList(value: unknown, field: string, allowed?: Set<string>): string[] {
+  return asArray(value, field, 100)
+    .map((item) => {
+      if (typeof item !== "string") throw new Error(`The project file has an invalid ${field} entry.`);
+      return clean(item, 200);
+    })
+    .filter((item) => !allowed || allowed.has(item));
+}
+
+async function normaliseProject(candidate: Record<string, unknown>): Promise<ResearchProject> {
+  const now = isoNow();
+  const questions: ResearchQuestion[] = asArray(candidate.questions, "questions", 500).map((raw) => {
+    if (!isObject(raw)) throw new Error("The project file has an invalid question.");
+    return {
+      id: asId(raw.id, "question id"),
+      text: asString(raw.text, "question text", 2000),
+      kind: asEnum(raw.kind, ["primary", "supporting", "passage", "comparative", "follow_up"], "supporting"),
+      status: asEnum(raw.status, ["open", "investigating", "answered", "unresolved"], "open"),
+      notes: asString(raw.notes, "question notes", MAX_TEXT),
+      created_at: asString(raw.created_at, "question date", 40, now),
+    };
+  });
+  const themes: Theme[] = asArray(candidate.themes, "themes", 200).map((raw) => {
+    if (!isObject(raw)) throw new Error("The project file has an invalid theme.");
+    return {
+      id: asId(raw.id, "theme id"),
+      name: asString(raw.name, "theme name", 200) || "Untitled theme",
+      description: asString(raw.description, "theme description", 2000),
+    };
+  });
+  const sources: ProjectSource[] = [];
+  for (const raw of asArray(candidate.sources, "sources", 500)) {
+    if (!isObject(raw) || typeof raw.document_id !== "number" || !Number.isInteger(raw.document_id) || raw.document_id <= 0) {
+      throw new Error("The project file has an invalid source.");
+    }
+    if (sources.some((source) => source.document_id === raw.document_id)) continue;
+    sources.push({
+      document_id: raw.document_id,
+      title: asString(raw.title, "source title", 500),
+      checksum: asString(raw.checksum, "source checksum", 64),
+      source_url: asNullableString(raw.source_url, "source URL", 2000),
+      license: asNullableString(raw.license, "source licence", 255),
+      is_synthetic: raw.is_synthetic === true,
+      added_at: asString(raw.added_at, "source date", 40, now),
+    });
   }
-  return true;
+  const themeIds = new Set(themes.map((theme) => theme.id));
+  const questionIds = new Set(questions.map((question) => question.id));
+  const clippings: Clipping[] = [];
+  for (const raw of asArray(candidate.clippings, "clippings", MAX_CLIPPINGS)) {
+    if (!isObject(raw) || !isObject(raw.source)) throw new Error("The project file has an invalid evidence record.");
+    const source = raw.source;
+    if (typeof source.document_id !== "number" || !Number.isInteger(source.document_id) || source.document_id <= 0) {
+      throw new Error("The project contains evidence without a source document.");
+    }
+    const quote = asString(raw.quote, "quotation", MAX_TEXT);
+    if (!quote) throw new Error("The project contains an empty quotation.");
+    const digest = asString(raw.content_digest, "quotation digest", 64);
+    // Imported evidence must match its digest; a forged quotation is refused.
+    if (digest !== (await sha256Hex(quote))) {
+      throw new Error("The project contains a quotation that does not match its recorded digest.");
+    }
+    const selectionRaw = isObject(raw.selection) ? raw.selection : null;
+    const start = selectionRaw && typeof selectionRaw.start === "number" ? Math.max(0, Math.min(selectionRaw.start, quote.length)) : null;
+    const end = selectionRaw && typeof selectionRaw.end === "number" ? Math.max(0, Math.min(selectionRaw.end, quote.length)) : null;
+    const selection = start !== null && end !== null && end > start ? { start, end } : null;
+    const passageId = typeof source.passage_id === "number" && Number.isInteger(source.passage_id) ? source.passage_id : null;
+    const chunkIndex = typeof source.chunk_index === "number" && Number.isInteger(source.chunk_index) ? source.chunk_index : null;
+    const page = typeof source.page_number === "number" && Number.isInteger(source.page_number) ? source.page_number : null;
+    clippings.push({
+      id: asId(raw.id, "clipping id"),
+      source: {
+        document_id: source.document_id,
+        title: asString(source.title, "source title", 500),
+        checksum: asString(source.checksum, "source checksum", 64),
+        source_url: asNullableString(source.source_url, "source URL", 2000),
+        license: asNullableString(source.license, "source licence", 255),
+        page_number: page,
+        section: asNullableString(source.section, "section", 500),
+        passage_id: passageId,
+        chunk_index: chunkIndex,
+        quote_sha256: asNullableString(source.quote_sha256, "passage digest", 64),
+      },
+      quote,
+      selected_text: asNullableString(raw.selected_text, "selected text", MAX_TEXT),
+      selection,
+      content_digest: digest,
+      annotation: asString(raw.annotation, "annotation", MAX_TEXT),
+      tags: asStringList(raw.tags, "tags"),
+      theme_ids: asStringList(raw.theme_ids, "themes", themeIds),
+      question_ids: asStringList(raw.question_ids, "questions", questionIds),
+      role: asEnum(raw.role, EVIDENCE_ROLES, "unresolved"),
+      created_at: asString(raw.created_at, "clipping date", 40, now),
+      provenance: isObject(raw.provenance)
+        ? {
+            kind: asEnum(raw.provenance.kind, ["passage", "selection"], "passage"),
+            retrieval_score: typeof raw.provenance.retrieval_score === "number" ? raw.provenance.retrieval_score : undefined,
+            method: asNullableString(raw.provenance.method, "retrieval method", 100) ?? undefined,
+          }
+        : { kind: "passage" },
+      restrictions: asNullableString(raw.restrictions, "restrictions", 1000),
+    });
+  }
+  const clippingIds = new Set(clippings.map((clipping) => clipping.id));
+  const outline: OutlineSection[] = asArray(candidate.outline, "outline", MAX_SECTIONS).map((raw) => {
+    if (!isObject(raw)) throw new Error("The project file has an invalid section.");
+    return {
+      id: asId(raw.id, "section id"),
+      title: asString(raw.title, "section title", 200) || "Untitled section",
+      content: asString(raw.content, "section content", MAX_TEXT),
+      evidence_ids: asStringList(raw.evidence_ids, "section evidence", clippingIds),
+      created_at: asString(raw.created_at, "section date", 40, now),
+    };
+  });
+  let analogy: AnalogyPlan | null = null;
+  if (isObject(candidate.analogy)) {
+    const fields: Record<string, string> = {};
+    for (const key of ANALOGY_FIELDS) fields[key] = asString((candidate.analogy.fields as any)?.[key], `analogy ${key}`, MAX_TEXT);
+    const evidenceIds: Record<string, string[]> = {};
+    if (isObject(candidate.analogy.evidence_ids)) {
+      for (const key of ANALOGY_FIELDS) {
+        evidenceIds[key] = asStringList((candidate.analogy.evidence_ids as any)[key], `analogy evidence ${key}`, clippingIds);
+      }
+    }
+    analogy = { fields, evidence_ids: evidenceIds, created_at: asString(candidate.analogy.created_at, "analogy date", 40, now) };
+  }
+  return {
+    schema: PROJECT_SCHEMA,
+    id: asId(candidate.id, "project id"),
+    title: asString(candidate.title, "project title", MAX_TITLE) || "Untitled research project",
+    objective: asString(candidate.objective, "objective", MAX_TEXT),
+    description: asString(candidate.description, "description", MAX_TEXT),
+    questions,
+    themes,
+    sources,
+    clippings,
+    outline,
+    analogy,
+    notes: asString(candidate.notes, "notes", MAX_TEXT),
+    created_at: asString(candidate.created_at, "creation date", 40, now),
+    updated_at: asString(candidate.updated_at, "update date", 40, now),
+  };
 }
 
 /** Import one project package. Rejects wrong schemas, oversized or unsafe content. */
-export function importProjectJson(raw: string, storage: Storage = localStorage): ResearchProject {
+export async function importProjectJson(raw: string, storage: Storage = localStorage): Promise<ResearchProject> {
   if (typeof raw !== "string" || raw.length > 20_000_000) {
     throw new Error("The project file is too large.");
   }
@@ -704,26 +917,15 @@ export function importProjectJson(raw: string, storage: Storage = localStorage):
     throw new Error("The project file is not valid JSON.");
   }
   const candidate = isObject(parsed) && isObject(parsed.project) ? parsed.project : parsed;
-  if (!isValidProject(candidate)) {
+  if (!isObject(candidate) || candidate.schema !== PROJECT_SCHEMA) {
     throw new Error("The project file is not an IPA research project (schema mismatch or missing fields).");
   }
-  const project = candidate as ResearchProject;
-  if (project.clippings.length > MAX_CLIPPINGS || project.outline.length > MAX_SECTIONS) {
-    throw new Error("The project exceeds this edition's limits.");
-  }
-  for (const clipping of project.clippings) {
-    if (!isObject(clipping.source) || typeof clipping.quote !== "string" || typeof clipping.content_digest !== "string") {
-      throw new Error("The project contains an invalid evidence record.");
-    }
-    if (typeof clipping.source.document_id !== "number") {
-      throw new Error("The project contains evidence without a source document.");
-    }
-  }
+  const project = await normaliseProject(candidate);
   // Imported projects get a fresh identity so they never overwrite an existing one.
   const imported: ResearchProject = {
     ...project,
     id: newId("rp"),
-    title: `${clean(project.title, MAX_TITLE)} (imported)`,
+    title: `${project.title} (imported)`.slice(0, MAX_TITLE),
     created_at: isoNow(),
     updated_at: isoNow(),
   };

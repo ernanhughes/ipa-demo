@@ -1,11 +1,11 @@
 {
-  "evaluated_at": "2026-12-18T18:32:21.866Z",
+  "evaluated_at": "2026-12-18T18:47:33.207Z",
   "corpus_documents": 56,
   "target_documents": 20,
   "method": "document similarity = mean passage embedding, re-normalised",
   "judgment": "proxy: same institutional collection as the target",
   "same_collection_precision_at_5": 0.78,
   "duplicate_rate": 0,
-  "vector_build_ms": 16,
+  "vector_build_ms": 33,
   "limitation": "A proxy judgment cannot establish researcher usefulness; the corpus has few collections."
 }

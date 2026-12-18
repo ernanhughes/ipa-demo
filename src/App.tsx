@@ -153,12 +153,23 @@ function download(filename: string, content: string, type = "text/plain"): void 
  *   official publication page        -> the source page
  *   no source                        -> the limitation, with the passage kept
  */
+function safeHttpUrl(value: string | null | undefined): string | null {
+  if (!value) return null;
+  try {
+    const parsed = new URL(value);
+    return parsed.protocol === "http:" || parsed.protocol === "https:" ? value : null;
+  } catch {
+    return null;
+  }
+}
+
 function SourceLink({ document, page }: { document: BundleDocument; page?: number | null }) {
   const [current, setCurrent] = useState<number | null>(page ?? null);
   const original = document.original;
   if (original) {
     const base = `./bundle/${original.file}`;
     const href = `${base}${current ? `#page=${current}` : ""}`;
+    const embeddable = (original.content_type || "").toLowerCase().includes("pdf");
     return (
       <details>
         <summary>
@@ -172,14 +183,22 @@ function SourceLink({ document, page }: { document: BundleDocument; page?: numbe
           <a href={href} target="_blank" rel="noreferrer">Open in new tab</a>
           <a href={base} download>Download original</a>
         </div>
-        <iframe title="Original document" src={href}
-          style={{ width: "100%", height: "70vh", border: "1px solid #d8e0ea" }} />
+        {embeddable ? (
+          <iframe title="Original document" src={href} sandbox="allow-same-origin allow-downloads"
+            style={{ width: "100%", height: "70vh", border: "1px solid #d8e0ea" }} />
+        ) : (
+          <p className="muted">
+            This format is not embedded. Open it in a new tab or download it; it is never executed
+            inside this application.
+          </p>
+        )}
       </details>
     );
   }
-  if (document.source_url) {
-    const isPdf = /\.pdf($|[?#])/i.test(document.source_url);
-    const href = isPdf && page ? `${document.source_url}#page=${page}` : document.source_url;
+  const source = safeHttpUrl(document.source_url);
+  if (source) {
+    const isPdf = /\.pdf($|[?#])/i.test(source);
+    const href = isPdf && page ? `${source}#page=${page}` : source;
     return (
       <a href={href} target="_blank" rel="noreferrer">
         {isPdf ? `View source${page ? ` · Page ${page}` : ""}` : "Open original publication"}

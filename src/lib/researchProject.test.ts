@@ -79,7 +79,7 @@ describe("research projects", () => {
     expect(project.clippings[0].quote).toBe(passage.text);
     expect(project.clippings[0].annotation).toBe("Researcher view");
     // The update API has no way to alter the quotation.
-    expect(Object.keys(project.clippings[0])).toContain("quote");
+    expect(project.clippings[0].quote).toBe(passage.text);
   });
 
   it("records a selection with its offsets", async () => {
@@ -91,10 +91,15 @@ describe("research projects", () => {
   });
 
   it("verifies saved evidence without rewriting it", async () => {
-    const { clipping } = await createClipping(newProject("Verify"), { document, passage });
+    const digest = await sha256Hex(passage.text);
+    const genuine = { ...passage, quote_sha256: digest } as BundlePassage;
+    const { clipping } = await createClipping(newProject("Verify"), { document, passage: genuine });
     const documents = new Map([[7, document]]);
-    const passages = new Map([[434, passage]]);
+    const passages = new Map([[434, genuine]]);
     expect((await verifyClipping(clipping, documents, passages)).state).toBe("intact");
+    // A clipping recorded against a passage with a disagreeing digest is changed.
+    const { clipping: forged } = await createClipping(newProject("Verify2"), { document, passage });
+    expect((await verifyClipping(forged, documents, new Map([[434, passage]]))).state).toBe("changed");
     const newer = { ...document, checksum: "c".repeat(64) } as BundleDocument;
     const changed = await verifyClipping(clipping, new Map([[7, newer]]), passages);
     expect(changed.state).toBe("changed");
@@ -126,21 +131,21 @@ describe("research projects", () => {
     expect(bibliography(project)[0]).toContain("Digital inclusion strategy");
   });
 
-  it("round-trips a project export and import under a new identity", () => {
+  it("round-trips a project export and import under a new identity", async () => {
     const storage = new MemoryStorage();
     const project = newProject("Round trip", "Literature review");
     upsertProject(project, storage);
-    const imported = importProjectJson(exportProjectJson(project), storage);
+    const imported = await importProjectJson(exportProjectJson(project), storage);
     expect(imported.id).not.toBe(project.id);
     expect(imported.title).toContain("imported");
     expect(imported.outline.length).toBe(project.outline.length);
   });
 
-  it("rejects malformed, oversized or foreign project files", () => {
+  it("rejects malformed, oversized or foreign project files", async () => {
     const storage = new MemoryStorage();
-    expect(() => importProjectJson("not json", storage)).toThrow(/valid JSON/);
-    expect(() => importProjectJson(JSON.stringify({ schema: "other", project: {} }), storage)).toThrow(/schema/);
-    expect(() => importProjectJson("x".repeat(20_000_001), storage)).toThrow(/too large/);
+    await expect(importProjectJson("not json", storage)).rejects.toThrow(/valid JSON/);
+    await expect(importProjectJson(JSON.stringify({ schema: "other", project: {} }), storage)).rejects.toThrow(/schema/);
+    await expect(importProjectJson("x".repeat(20_000_001), storage)).rejects.toThrow(/too large/);
   });
 
   it("exports Markdown with quotations and references", async () => {
@@ -162,5 +167,71 @@ describe("research projects", () => {
     expect(prompt).toContain("researcher_annotation");
     expect(prompt).toContain("Do not invent sources");
     expect(prompt).toContain(passage.text);
+  });
+});
+
+describe("research project hardening (independent review)", () => {
+  const storage = () => new MemoryStorage();
+
+  it("refuses a forged quotation whose digest does not match", async () => {
+    const base = newProject("Forged");
+    const raw = JSON.stringify({
+      schema: PROJECT_SCHEMA,
+      project: {
+        ...base,
+        clippings: [{
+          id: "c1",
+          source: { document_id: 7, title: document.title, checksum: document.checksum },
+          quote: "A quotation that never existed.",
+          content_digest: await sha256Hex("something else"),
+        }],
+      },
+    });
+    await expect(importProjectJson(raw, storage())).rejects.toThrow(/digest/);
+  });
+
+  it("reports imported evidence without a passage as unverifiable, not intact", async () => {
+    const quote = "A quotation that is preserved but cannot be located.";
+    const imported = await importProjectJson(JSON.stringify({
+      schema: PROJECT_SCHEMA,
+      project: {
+        ...newProject("Imported"),
+        clippings: [{
+          id: "c1",
+          source: { document_id: 7, title: document.title, checksum: document.checksum, passage_id: null },
+          quote,
+          content_digest: await sha256Hex(quote),
+        }],
+      },
+    }), storage());
+    const result = await verifyClipping(
+      imported.clippings[0], new Map([[7, document]]), new Map([[434, passage]]),
+    );
+    expect(result.state).toBe("unverifiable");
+  });
+
+  it("rejects type-confused records instead of crashing the interface", async () => {
+    await expect(importProjectJson(JSON.stringify({
+      schema: PROJECT_SCHEMA, project: { ...newProject("x"), objective: {} },
+    }), storage())).rejects.toThrow(/objective/);
+    await expect(importProjectJson(JSON.stringify({
+      schema: PROJECT_SCHEMA,
+      project: {
+        ...newProject("y"),
+        clippings: [{
+          id: "c", source: { document_id: 7 }, quote: "q",
+          content_digest: await sha256Hex("q"), created_at: 5,
+        }],
+      },
+    }), storage())).rejects.toThrow(/clipping date/);
+  });
+
+  it("surfaces storage exhaustion instead of pretending to save", () => {
+    class FullStorage extends MemoryStorage {
+      override setItem(_key: string, _value: string): void {
+        throw new Error("quota exceeded");
+      }
+    }
+    expect(() => upsertProject(newProject("Full"), new FullStorage())).toThrow(/could not be saved/);
   });
 });

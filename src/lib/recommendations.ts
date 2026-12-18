@@ -32,6 +32,15 @@ function vectorAt(embeddings: Float32Array, dimension: number, index: number): F
   return embeddings.subarray(index * dimension, (index + 1) * dimension);
 }
 
+/**
+ * Only records the application would let this visitor open are recommended.
+ * The compiled edition carries no grants, so a non-open record is excluded
+ * rather than disclosing its title, passage text or link.
+ */
+function navigable(document: BundleDocument): boolean {
+  return (document.access_level ?? "open") === "open";
+}
+
 export function passageVector(
   passage: BundlePassage,
   embeddings: Float32Array,
@@ -86,10 +95,12 @@ export function relatedDocuments(
   const target = vectors.get(targetId);
   if (!target) return [];
   const targetDocument = documents.find((document) => document.id === targetId);
+  if (!targetDocument || !navigable(targetDocument)) return [];
   const seenChecksums = new Set<string>(targetDocument?.checksum ? [targetDocument.checksum] : []);
   const scored: RelatedDocument[] = [];
   for (const document of documents) {
     if (document.id === targetId) continue;
+    if (!navigable(document)) continue;
     if (!options.includeSynthetic && document.is_synthetic) continue;
     if (seenChecksums.has(document.checksum)) continue; // duplicate publication
     const vector = vectors.get(document.id);
@@ -111,6 +122,7 @@ export function relatedPassagesFromVector(
   const byId = new Map(documents.map((document) => [document.id, document]));
   const eligible = new Set(
     documents
+      .filter((document) => navigable(document))
       .filter((document) => options.includeSynthetic || !document.is_synthetic)
       .filter((document) => !options.excludeDocumentId || document.id !== options.excludeDocumentId)
       .map((document) => document.id),

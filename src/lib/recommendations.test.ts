@@ -61,8 +61,22 @@ describe("related research", () => {
       new Float32Array([1, 0, 0, 0]), passages, documents, embeddings, dimension,
       { limit: 3, maxPerDocument: 1 },
     );
+    expect(related.length).toBeGreaterThan(0);
     const perDocument = new Map<number, number>();
     for (const hit of related) perDocument.set(hit.document.id, (perDocument.get(hit.document.id) ?? 0) + 1);
     expect([...perDocument.values()].every((count) => count === 1)).toBe(true);
+  });
+
+  it("never recommends a document the visitor could not open", () => {
+    const restricted = document(9, { access_level: "restricted" });
+    const vectors = documentVectors(passages, embeddings, dimension);
+    vectors.set(9, new Float32Array([1, 0, 0, 0]));
+    expect(relatedDocuments(1, [...documents, restricted], vectors).map((item) => item.document.id))
+      .not.toContain(9);
+    const related = relatedPassagesFromVector(
+      new Float32Array([1, 0, 0, 0]), [...passages, passage(5, 9, 0, 0)],
+      [...documents, restricted], embeddings, dimension, { limit: 8 },
+    );
+    expect(related.some((hit) => hit.document.id === 9)).toBe(false);
   });
 });

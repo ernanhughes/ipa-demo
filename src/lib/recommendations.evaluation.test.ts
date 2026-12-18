@@ -64,5 +64,8 @@ describe("related research on the delivered corpus", () => {
     console.log("Related-research evaluation:", result);
     expect(recommended).toBeGreaterThan(0);
     expect(duplicates).toBe(0);
+    // A precision floor: a recommendation set that never finds a same-collection
+    // document would be meaningless even though it is diverse.
+    expect(result.same_collection_precision_at_5 ?? 0).toBeGreaterThan(0.5);
   });
 });
