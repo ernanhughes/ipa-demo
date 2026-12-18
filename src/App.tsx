@@ -28,6 +28,8 @@ import {
 import { BrowserEmbedder, EMBEDDING_MODEL_ID, type EmbedderStatus } from "./lib/embeddings";
 import { AcademicDetails, CitationPanel, DiscoveryPanel } from "./components/PublicationIntelligence";
 import { ScholarlyRecord } from "./components/ScholarlyRecord";
+import { ProjectsPage, ProjectPage } from "./components/ResearchPages";
+import { ClipButton, FindRelatedPassages, RelatedResearch } from "./components/ResearchActions";
 import { filterDocuments, parseFilters } from "./lib/discovery";
 import { trace } from "./lib/observability";
 import { briefToJson, briefToMarkdown, buildExtractiveBrief } from "./lib/research";
@@ -151,12 +153,23 @@ function download(filename: string, content: string, type = "text/plain"): void 
  *   official publication page        -> the source page
  *   no source                        -> the limitation, with the passage kept
  */
+function safeHttpUrl(value: string | null | undefined): string | null {
+  if (!value) return null;
+  try {
+    const parsed = new URL(value);
+    return parsed.protocol === "http:" || parsed.protocol === "https:" ? value : null;
+  } catch {
+    return null;
+  }
+}
+
 function SourceLink({ document, page }: { document: BundleDocument; page?: number | null }) {
   const [current, setCurrent] = useState<number | null>(page ?? null);
   const original = document.original;
   if (original) {
     const base = `./bundle/${original.file}`;
     const href = `${base}${current ? `#page=${current}` : ""}`;
+    const embeddable = (original.content_type || "").toLowerCase().includes("pdf");
     return (
       <details>
         <summary>
@@ -170,14 +183,22 @@ function SourceLink({ document, page }: { document: BundleDocument; page?: numbe
           <a href={href} target="_blank" rel="noreferrer">Open in new tab</a>
           <a href={base} download>Download original</a>
         </div>
-        <iframe title="Original document" src={href}
-          style={{ width: "100%", height: "70vh", border: "1px solid #d8e0ea" }} />
+        {embeddable ? (
+          <iframe title="Original document" src={href} sandbox="allow-same-origin allow-downloads"
+            style={{ width: "100%", height: "70vh", border: "1px solid #d8e0ea" }} />
+        ) : (
+          <p className="muted">
+            This format is not embedded. Open it in a new tab or download it; it is never executed
+            inside this application.
+          </p>
+        )}
       </details>
     );
   }
-  if (document.source_url) {
-    const isPdf = /\.pdf($|[?#])/i.test(document.source_url);
-    const href = isPdf && page ? `${document.source_url}#page=${page}` : document.source_url;
+  const source = safeHttpUrl(document.source_url);
+  if (source) {
+    const isPdf = /\.pdf($|[?#])/i.test(source);
+    const href = isPdf && page ? `${source}#page=${page}` : source;
     return (
       <a href={href} target="_blank" rel="noreferrer">
         {isPdf ? `View source${page ? ` · Page ${page}` : ""}` : "Open original publication"}
@@ -193,6 +214,7 @@ function Layout({ children }: { children: React.ReactNode }) {
     ["/library", "Library"],
     ["/search", "Search"],
     ["/research", "Research"],
+    ["/projects", "Research Projects"],
     ["/workspace", "Workspace"],
     ["/history", "History"],
     ["/institutions", "Institutions"],
@@ -249,6 +271,14 @@ function Overview({ library }: { library: LibraryState }) {
           <h2>Research</h2>
           <p className="muted">Ask a question and collect verbatim, cited evidence.</p>
           <Link to="/research">Start research →</Link>
+        </div>
+        <div className="card">
+          <h2>Research Projects</h2>
+          <p className="muted">
+            Keep sources, evidence, themes, questions and a draft research document together.
+            Unlike a quick research brief, a project persists in this browser.
+          </p>
+          <Link to="/projects">Open research projects →</Link>
         </div>
         <div className="card">
           <h2>Workspace</h2>
@@ -370,6 +400,7 @@ function DocumentPage({ library }: { library: LibraryState }) {
       <AcademicDetails document={document} />
       <ScholarlyRecord reader={library.reader} documentId={document.id} />
       <CitationPanel document={document} authorNames={authorNames} />
+      <RelatedResearch document={document} library={library} />
 
       <div className="card">
         <h2>Indexed passages</h2>
@@ -389,6 +420,10 @@ function DocumentPage({ library }: { library: LibraryState }) {
             <p>{passage.text}</p>
             <div className="muted">
               <SourceLink document={document} page={passage.page_number} />
+            </div>
+            <div className="row" style={{ flexWrap: "wrap", marginTop: "0.4rem" }}>
+              <ClipButton document={document} passage={passage} compact />
+              <FindRelatedPassages document={document} passage={passage} library={library} />
             </div>
           </div>
         ))}
@@ -627,6 +662,10 @@ function SearchPage({ library }: { library: LibraryState }) {
               <div className="muted">
                 <SourceLink document={hit.document} page={hit.bestPassage.passage.page_number} />
               </div>
+              <div className="row" style={{ flexWrap: "wrap" }}>
+                <ClipButton document={hit.document} passage={hit.bestPassage.passage} compact />
+                <FindRelatedPassages document={hit.document} passage={hit.bestPassage.passage} library={library} />
+              </div>
             </div>
           ))}
           {!hits.length && <p>No passage matched. Try broader keywords.</p>}
@@ -691,19 +730,28 @@ function ResearchPage({ library }: { library: LibraryState }) {
           {brief.groups.map((group) => (
             <div key={group.document.id}>
               <h3><Link to={`/documents/${group.document.id}`}>{group.document.title}</Link></h3>
-              {group.passages.map((passage) => (
-                <blockquote key={passage.passageId}>
-                  {passage.quote}
-                  <div className="muted">
-                    passage {passage.passageId}
-                    {passage.section ? ` · ${passage.section}` : ""}
-                    {passage.pageNumber ? ` · page ${passage.pageNumber}` : ""}
-                  </div>
-                  <div className="muted">
-                    <SourceLink document={group.document} page={passage.pageNumber} />
-                  </div>
-                </blockquote>
-              ))}
+              {group.passages.map((passage) => {
+                const full = library.passages.find((item) => item.id === passage.passageId);
+                return (
+                  <blockquote key={passage.passageId}>
+                    {passage.quote}
+                    <div className="muted">
+                      passage {passage.passageId}
+                      {passage.section ? ` · ${passage.section}` : ""}
+                      {passage.pageNumber ? ` · page ${passage.pageNumber}` : ""}
+                    </div>
+                    <div className="muted">
+                      <SourceLink document={group.document} page={passage.pageNumber} />
+                    </div>
+                    {full && (
+                      <div className="row" style={{ flexWrap: "wrap" }}>
+                        <ClipButton document={group.document} passage={full} compact />
+                        <FindRelatedPassages document={group.document} passage={full} library={library} />
+                      </div>
+                    )}
+                  </blockquote>
+                );
+              })}
             </div>
           ))}
           {!brief.groups.length && <p>No matching evidence was found. The library abstains rather than inventing an answer.</p>}
@@ -1081,6 +1129,8 @@ export function App() {
         <Route path="/documents/:id" element={<DocumentPage library={library} />} />
         <Route path="/search" element={<SearchPage library={library} />} />
         <Route path="/research" element={<ResearchPage library={library} />} />
+        <Route path="/projects" element={<ProjectsPage />} />
+        <Route path="/projects/:id" element={<ProjectPage />} />
         <Route path="/workspace" element={<WorkspacePage />} />
         <Route path="/history" element={<HistoryPage />} />
         <Route path="/institutions" element={<InstitutionsPage library={library} />} />
