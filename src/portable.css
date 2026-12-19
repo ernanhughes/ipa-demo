@@ -1,0 +1,98 @@
+.portable {
+  margin: 1rem 0;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.portable .tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.9rem 0;
+}
+.portable button,
+.portable select,
+.portable .import {
+  padding: 0.52rem 0.9rem;
+  border: 1px solid #90abbe;
+  background: white;
+  color: #163d5e;
+  border-radius: 0.45rem;
+  cursor: pointer;
+  font-size: 0.92rem;
+  max-width: 100%;
+}
+.portable .import {
+  background: #124a69;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+.portable .import input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  cursor: pointer;
+}
+.portable .import:focus-within,
+.portable button:hover {
+  outline: 2px solid #16887b;
+}
+.portable button:disabled {
+  opacity: 0.55;
+}
+.portable details {
+  background: white;
+  border: 1px solid #cbd9df;
+  border-radius: 0.65rem;
+  margin: 0.7rem 0;
+  padding: 1rem;
+  color: #17384b;
+}
+.portable summary,
+.portable h3 {
+  cursor: pointer;
+  font-weight: 650;
+}
+.portable h3 {
+  margin-top: 1rem;
+  cursor: auto;
+}
+.portable article {
+  padding: 1rem 0;
+  border-bottom: 1px solid #dde7eb;
+}
+.portable p {
+  margin: 0.45rem 0;
+  color: #465e6e;
+  font-size: 0.94rem;
+}
+.portable blockquote {
+  margin: 0.8rem 0;
+  padding: 0.85rem 1rem;
+  background: #f0f7f6;
+  border-left: 3px solid #20847a;
+  white-space: pre-line;
+}
+.portable textarea,
+.portable pre {
+  width: 100%;
+  display: block;
+  border: 1px solid #abc2cd;
+  padding: 0.6rem;
+  white-space: pre-wrap;
+  max-height: 24rem;
+  overflow: auto;
+}
+.portable ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+}
+.portable a {
+  text-decoration: underline;
+  color: #075e83;
+}
+.portable [role="alert"] {
+  color: #a22624;
+}

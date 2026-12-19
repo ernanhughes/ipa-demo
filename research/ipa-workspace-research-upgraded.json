@@ -1,0 +1,1708 @@
+[
+  {
+    "id": "brief-1797612069563-r6ds3d",
+    "title": "Who is in charge of AI regulations in Ireland",
+    "createdAt": "2026-12-18T16:41:09.563Z",
+    "brief": {
+      "question": "Who is in charge of AI regulations in Ireland",
+      "mode": "extractive",
+      "status": "answered",
+      "generatedAt": "2026-12-18T16:41:07.664Z",
+      "groups": [
+        {
+          "document": {
+            "id": 35,
+            "title": "Digital Ireland: National Digital and AI Strategy 2030",
+            "description": "National digital and AI strategy setting out Ireland's approach to digital adoption, AI and public service delivery to 2030.",
+            "collection_id": 11,
+            "author_ids": [
+              8
+            ],
+            "subject_ids": [
+              4,
+              10,
+              13
+            ],
+            "publication_date": null,
+            "license": "CC BY 4.0 (Irish PSI licence)",
+            "licence": {
+              "label": "CC BY 4.0 (Irish PSI licence)",
+              "licence_id": "CC-BY-4.0",
+              "name": "Creative Commons Attribution 4.0 International",
+              "url": "https://creativecommons.org/licenses/by/4.0/",
+              "spdx": "CC-BY-4.0",
+              "redistributable": true,
+              "reason": "resolved"
+            },
+            "is_synthetic": false,
+            "synthetic_attestation": null,
+            "attribution": "Government of Ireland",
+            "provenance": "Published by Government of Ireland on gov.ie; original PDF downloaded from https://assets.gov.ie/static/documents/5e511b3a/National_Digital_and_AI_Strategy_2030.pdf on 2026-12-10. Re-used under the Irish PSI licence (CC BY 4.0).",
+            "source_url": "https://assets.gov.ie/static/documents/5e511b3a/National_Digital_and_AI_Strategy_2030.pdf",
+            "checksum": "69f09d2ec7f56fd708a05c14e6b8e8295c4682008695eaf83858ce1093ba107e",
+            "version": 1,
+            "state": "published",
+            "private": false,
+            "access_level": "open",
+            "content_type": "application/pdf",
+            "file_size": 18700392,
+            "passage_count": 249,
+            "academic": null,
+            "original": null,
+            "authorNames": [
+              "Government of Ireland"
+            ],
+            "subjectNames": [
+              "Digital Government",
+              "Digital Strategy",
+              "Artificial Intelligence"
+            ]
+          },
+          "score": 11.42707609377569,
+          "passages": [
+            {
+              "passageId": 434,
+              "chunkIndex": 120,
+              "section": null,
+              "pageNumber": 42,
+              "quote": "National Broadband\nPlan to date, which is on track for completion by\nend-2026, providing transformative access to high-\nspeed, future-proofed services for 1.1 million people\nacross 560,000 premises, including remote and rural\npremises.\nTo advance Ireland’s digital and AI ambitions,\nsustained and coherent investment is needed in\nin the Advanced Computing portfolio, bringing\ntogether high-performance computing (HPC), data\nmanagement and federation and large-scale AI\nresources. Research and innovation in academia,\nindustry and the public sector relies on access\nto scalable accelerated computing and data\nenvironments.\nThrough the EuroHPC Joint Undertaking, the EU is\nproviding access to a network of AI Factories and\nsoon Gigafactories offering advanced computing\nresources and expert support, tailored for AI\nstartups and industry, and the research and scientific\ncommunity, on an open and free-of-charge basis.\nIreland has secured participation in this ecosystem,\nthrough an AI Factory Antenna20 (AIF IRL-Antenna), as\nwell as our EuroHPC supercomputer, CASPIr. These\nnational resources will be operated by the Irish Centre\nfor High-End Computing (ICHEC) and will provide a\nrobust foundation",
+              "quoteSha256": "c9837490b7389a01b48b1d5f4cfc51ec131a7958bb1eb5f12a5d8311649bf858",
+              "score": 11.42707609377569
+            },
+            {
+              "passageId": 421,
+              "chunkIndex": 107,
+              "section": null,
+              "pageNumber": 35,
+              "quote": "D9+ Group of advanced digital\nMember States. We will ensure Ireland is a strong\nvoice in Europe for well-designed, coherent digital\nregulation which supports competitiveness and\ninnovation as well as protecting fundamental rights.\nAs part of Ireland’s 2026 Presidency of the Council\nof the EU, we will host an International AI and\nDigital Summit to showcase Ireland as a digital and\nregulatory hub, as well as advancing a responsible and\ncompetitive AI ecosystem in Europe, reflecting our\nambition to be at the forefront of digital innovation.\nThe AI Office of Ireland\nIn 2025 Government announced it will establish\nthe AI Office of Ireland, which will act as a\nfocal point for responsible and compliant AI\ninnovation and deployment in Ireland.\nThe Office will have several key functions. It\nwill support the regulatory system in ensuring\nthe effective implementation of the EU AI Act,\nit will champion AI as a strategic technology\nand demonstrate Ireland’s commitment to\nharnessing AI for economic and societal benefit.\nIt will provide clarity and regulatory certainty for\nenterprises and individuals.\nIt will also enable controlled experimentation\nwith emerging technologies. Through the\nhosting",
+              "quoteSha256": "6352b84f4cffb29061eff859be6e5da0866f02eb8c41cef725e79b96af95e0ba",
+              "score": 10.421256576006245
+            },
+            {
+              "passageId": 478,
+              "chunkIndex": 164,
+              "section": null,
+              "pageNumber": 56,
+              "quote": "choice for\nresponsible AI and applied AI Innovation.\nDigital Regulators Group\nIreland’s Digital Regulators Group (DRG) was\nestablished in 2022. Its strategic objectives are\nto support a coherent and cohesive approach to\ndigital regulation in Ireland, to share expertise\nand engage with Government, and to support a\nwider regulatory cooperation framework.\nThe DRG membership comprises of Coimisiún\nna Meán, the Data Protection Commission,\nthe Competition and Consumer Protection\nCommission and the Commission for\nCommunications Regulation. The DRG will\nkeep its membership under review, to ensure\nit continues to reflect the allocation of digital\nregulatory functions.\ni. Ireland as a trusted, agile,\nforward-looking Digital Regulatory Hub\nIn the context of Ireland’s central role in the\nenforcement of EU-wide digital regulation, we will\nfurther strengthen our strategic engagement on the\nEU’s digital agenda, recognising the importance of an\neffective and coherent digital rulebook as a critical\nlever in boosting competitiveness.\nWe will continue to play an active role in the D9+\nGroup of digital front runner EU Member States,\nto advocate for well-designed digital regulation\nand a Digital",
+              "quoteSha256": "332f250b0b4eb509fd3e00467231cabcf8fdc27b3d3a05e4ea4eea3f3d5d6e03",
+              "score": 10.259811787071826
+            }
+          ]
+        },
+        {
+          "document": {
+            "id": 41,
+            "title": "Guidelines for the Responsible Use of AI in the Public Service",
+            "description": "Guidelines setting out principles for trustworthy and responsible use of AI in the public service.",
+            "collection_id": 12,
+            "author_ids": [
+              8
+            ],
+            "subject_ids": [
+              13,
+              15
+            ],
+            "publication_date": "2025-01-01T00:00:00+00:00",
+            "license": "CC BY 4.0 (Irish PSI licence)",
+            "licence": {
+              "label": "CC BY 4.0 (Irish PSI licence)",
+              "licence_id": "CC-BY-4.0",
+              "name": "Creative Commons Attribution 4.0 International",
+              "url": "https://creativecommons.org/licenses/by/4.0/",
+              "spdx": "CC-BY-4.0",
+              "redistributable": true,
+              "reason": "resolved"
+            },
+            "is_synthetic": false,
+            "synthetic_attestation": null,
+            "attribution": "Government of Ireland",
+            "provenance": "Published by Government of Ireland on gov.ie; original PDF downloaded from https://assets.gov.ie/static/documents/09fe3ad4/Guidelines_for_the_Responsible_Use_of_AI_in_the_Public_Service_20250918.pdf on 2026-12-10. Re-used under the Irish PSI licence (CC BY 4.0).",
+            "source_url": "https://assets.gov.ie/static/documents/09fe3ad4/Guidelines_for_the_Responsible_Use_of_AI_in_the_Public_Service_20250918.pdf",
+            "checksum": "c064ed658f89714c73d27db5c473ad257af2395312e421d841e971ff24f8fc82",
+            "version": 1,
+            "state": "published",
+            "private": false,
+            "access_level": "open",
+            "content_type": "application/pdf",
+            "file_size": 5441419,
+            "passage_count": 211,
+            "academic": null,
+            "original": null,
+            "authorNames": [
+              "Government of Ireland"
+            ],
+            "subjectNames": [
+              "Artificial Intelligence",
+              "AI Governance"
+            ]
+          },
+          "score": 10.423719061794447,
+          "passages": [
+            {
+              "passageId": 1230,
+              "chunkIndex": 91,
+              "section": null,
+              "pageNumber": 41,
+              "quote": "5.3\tUsing\t‘free-of-charge’\t or\t enterprise \tv ersus \t licensed \tAI \t offerings\nWhen\tadop ting \tAI, \ta \tw ell-planned \tappr oach \twill \thelp \tt o \tbalanc e \tthe \trisks \tand \tbene fits \to f\tAI \tadop tion.\nPublic\tS ervice \tB odies \tshould \te valuate \twhe ther\tt o \tbuild, \tbuy , \tor\ta vail \to f\t‘fr ee-of-charge’\tsolutions.\nFactors\tsuch\tas\timplementation,\tspeed,\tand\tcompatibility\t need \t to \t be \t considered.\nWe\tw ant \tt o \tdeliv er\tthe \tbest \tpossible \tsolutions, \twhilst \talso \tmee ting \tour\tobliga tions \tt o \tdeliv er\tv alue \tf or\nthe\tpublic, \tdeliv ering \tbene fits, \tand \tmeasuring \timpact. \tT his \tincludes \tpost-pr oject \tr eviews \tt o \tanaly se \tif\nthe\tintended\tbenefits\tw ere \t achieved, \t the \t impact \t of\t those \t benefits, \t and \t the \t lessons \t learned.\n5.3.1\tA dopting \t GenAI \t in \t the \t Irish \t Public \t Service\nIt\tis \tadvised \tagainst \tinc orporating \tG enAI \tin to \tbusiness \tpr ocesses \tunless \tbased \ton \tan \tappr oved \tbusiness\ncase\tin \tac cordance \twith \tthe \tprinciples \tand \tpr actices \tse t \tout\tin \tthis \tdocumen t. \tI t \tis \talso \tr ecommended\nthat\tmor e \tg eneral \tac cess \tt o \tsuch \tt ools \tb y\tsta ff\tshould \tno t \tbe \tpermitt ed \tun til \tD epartments \tha",
+              "quoteSha256": "d3d349c0bae726813f9fe6b5f5fbd9793dbd270af7ccff72d360ad1ea8e8add4",
+              "score": 10.423719061794447
+            },
+            {
+              "passageId": 1140,
+              "chunkIndex": 1,
+              "section": null,
+              "pageNumber": 3,
+              "quote": "Glossary of T erms 3\nMinisterial Foreword 5\n1. Executive \tSummary 7\n2. Introduction 10\n2.1 What is AI? 10\n2.2 Overview of the Guidelines 10\n2.3 Audience 11\n3. AI\tin\tthe\tP ublic\tServic e 14\n3.1 Types of tasks AI can be used for in public services 14\n3.2\t Benefits\tof\tAI\tf or\tB etter\tP ublic\tS ervices\t 16\n3.3\t Risks\tassociated\twith\tusing\tAI\tin\tP ublic\tS ervices\t 18\n4. Principles\tfor\tR esponsible\tU se\to f\tAI\tin\tthe\tP ublic\tServic e 21\n4.1 Human Agency and Oversight 23\n4.2\t Technical\tRobustness\tand\tSafety\t 25\n4.3 Privacy and Data Governance 27\n4.4 Transparency 30\n4.5\t Diversity,\tNon-discrimination,\tand\tFairness\t 32\n4.6\t Societal\tand\tEnvironmental\tWell-being\t 34\n4.7\t Accountability\t 36\n5. Decision Framework when working with AI 38\n5.1\t Is\tAI\tthe\tbest\tsolution ?\t 38\n5.2\t What\ttype\tof\tAI\tsolution\tis\tthe\tbest\tfit?\t 39\n5.3\t Using\t‘free-of-charge’\tor\ten terprise\tver sus\tlic ensed\tAI\to fferings\t 39\n5.4\t Inclusion\tand\tdiversity\tin\tAI\tfr om\tthe\tstart\t 41\n5.5\t Next\tsteps\tafter\tthe\tD ecision\tF ramework\t 41\nTable of Contents\nGuidelines for the Responsible Use of AI in the Public Service\n1",
+              "quoteSha256": "9fd5d02ffdff9a162be04a47b35a7fb12e75b31383c8ea7d8be2911170b48936",
+              "score": 10.108328485283987
+            },
+            {
+              "passageId": 1169,
+              "chunkIndex": 30,
+              "section": null,
+              "pageNumber": 15,
+              "quote": "2.4.1.\t‘Providers’\t & \t ‘Deployers’\t of\tAI\nUnderstanding\tthe \tdiff erence \tbe tween \tan \tAI \tP rovider\tand \tan \tAI \tD eployer\tis \tcrucial \tbecause \tunder\tthe\nEU\tAI \tA ct \teach \thas \tdistinct \tr esponsibilities \tand \tc ompliance \tprinciples \ttha t \ta ffect \tho w\tAI \tis \tde veloped,\nused, and regulated. This is also relevant to how these Guidelines apply. It is important to note that\nthese two roles are not the only two outlined in the AI Act, but they are the most common for public\nservice projects.\n2.4.1.1\tAI \t Providers:\nThese\tar e \tde fined \tin \tthe \tEU \tAI \tA ct \t(R egulation \t(EU) \t2024/1689) \tas \t“a natural or legal person, public\nauthority,\tag ency\tor\to ther\tbody\ttha t \tde velops \tan \tAI \ts ystem \tor\ta \tg eneral-purpose \tAI \tmodel \tor\ttha t\nhas\tan \tAI \ts ystem \tor\ta \tg eneral-purpose \tAI \tmodel \tde veloped \tand \tplac es \tit \ton \tthe \tmark et \tor\tputs \tthe \tAI\nsystem\tinto\tservice\tunder\t its \t own \t name \t or\t trademark, \twhe ther\t for\t payment \t or\t free \t of\t charge”\t[6].\n2.4.1.2\tAI \t Deployers\nThese\tar e \tde fined \tin \tthe \tEU \tAI \tA ct \tas \t“a natural or legal person, public authority, agency or other body\nusing an AI system under its authority except where the AI system",
+              "quoteSha256": "1ada0c31c10182a3023f095bdc64df0f947d54d4c2c51369c98a246036ceb2d0",
+              "score": 9.819749809883774
+            }
+          ]
+        },
+        {
+          "document": {
+            "id": 42,
+            "title": "National AI Strategy Refresh 2024",
+            "description": "Refresh of Ireland's national AI strategy, including responsible AI adoption in public services.",
+            "collection_id": 12,
+            "author_ids": [
+              8
+            ],
+            "subject_ids": [
+              10,
+              13,
+              15
+            ],
+            "publication_date": "2024-01-01T00:00:00+00:00",
+            "license": "CC BY 4.0 (Irish PSI licence)",
+            "licence": {
+              "label": "CC BY 4.0 (Irish PSI licence)",
+              "licence_id": "CC-BY-4.0",
+              "name": "Creative Commons Attribution 4.0 International",
+              "url": "https://creativecommons.org/licenses/by/4.0/",
+              "spdx": "CC-BY-4.0",
+              "redistributable": true,
+              "reason": "resolved"
+            },
+            "is_synthetic": false,
+            "synthetic_attestation": null,
+            "attribution": "Government of Ireland",
+            "provenance": "Published by Government of Ireland on gov.ie; original PDF downloaded from https://assets.gov.ie/static/documents/national-ai-strategy-refresh-2024.pdf on 2026-12-10. Re-used under the Irish PSI licence (CC BY 4.0).",
+            "source_url": "https://assets.gov.ie/static/documents/national-ai-strategy-refresh-2024.pdf",
+            "checksum": "cb13bd4abc00518bf7bddb6c24688ceb2771eeb8927dd38df4a9818a58bc2d03",
+            "version": 1,
+            "state": "published",
+            "private": false,
+            "access_level": "open",
+            "content_type": "application/pdf",
+            "file_size": 1567779,
+            "passage_count": 65,
+            "academic": null,
+            "original": null,
+            "authorNames": [
+              "Government of Ireland"
+            ],
+            "subjectNames": [
+              "Digital Strategy",
+              "Artificial Intelligence",
+              "AI Governance"
+            ]
+          },
+          "score": 10.312776498756104,
+          "passages": [
+            {
+              "passageId": 1358,
+              "chunkIndex": 8,
+              "section": null,
+              "pageNumber": 5,
+              "quote": "AI Strategy takes account of the significant\ndevelopments in AI technology and regulation since the original Strategy was published\nin 2021.\nIt builds on the solid foundations in place, continuing to emphasise the importance of\ntrustworthy, person-centred AI development and use, while positioning Ireland as a\nleader in seizing AI's economic and societal benefits. It aims to balance innovation with\nproportionate regulation and trust-building measures.\nHighlighted Strategic Actions in this refresh include:\n• Ensuring Ireland is a leader in the effective implementation of the EU AI Act,\nincluding through constructive participation in the EU AI Board and its\nworking groups and rolling out AI standards and certification,\n• Commissioning a landmark study on the potential impacts of AI (including\ngenerative AI) and other advanced technologies on key sectors of the Irish\neconomy,\n• Developing a national campaign to raise awareness among SMEs of the\nbenefits of AI adoption and the supports available,\n• Establishing an AI regulatory sandbox to foster innovation in AI,\n• Creating a National AI Research Nexus with a unified identity,\n• Continuing to develop high calibre AI talent through",
+              "quoteSha256": "77b45d630ea697d0bf764a6ab05b0a7c786cdebe6d82ca03dfeae3e710b3e127",
+              "score": 10.312776498756104
+            },
+            {
+              "passageId": 1374,
+              "chunkIndex": 24,
+              "section": null,
+              "pageNumber": 13,
+              "quote": "Update to Ireland’s National AI Strategy\nAI – Here for Good Refresh 2024\n\n——\n13\nStandards and Certification\nThe National Standards Authority of Ireland (NSAI) is actively involved in the\ndevelopment of EU-wide standards for AI, which will be implemented in parallel with the\nAI Act.  Developers and deployers of AI systems will be required to comply with these\nstandards under the Act, which will provide reassurance to businesses acquiring AI\nsystems.\nThe field of AI is highly dynamic, and its regulation continues to present new and novel\nchallenges. We will continuously review and revise governance structures, in light of\ndevelopments and experience.\n\nStrategic Actions\n• 2A: Ensure Ireland is a leader in the effective implementation of the EU AI Act,\nincluding through constructive participation in the EU AI Board and its working\ngroups.  (DETE, other Departments, Competent Authorities, as appropriate)\n\n• 2B: Develop a campaign to raise SME and MNC awareness of the implications of\nthe AI Act, and AI standards regime, for them. (DETE, Enterprise Ireland, IDA)\n\n• 2C: Implement the National Standards Authority of Ireland Roadmap for AI\nStandards and Assurance. (DETE, NSAI, Enterprise",
+              "quoteSha256": "d9d8c98f871220636da6d008b8e0c3262abc9940b6102be376ba32b7c8b1b066",
+              "score": 10.17902439219917
+            },
+            {
+              "passageId": 1357,
+              "chunkIndex": 7,
+              "section": null,
+              "pageNumber": 5,
+              "quote": "Update to Ireland’s National AI Strategy\nAI – Here for Good Refresh 2024\n\n——\n5\nExecutive Summary\nIreland's first National Artificial Intelligence (AI) Strategy, 'AI – Here for Good' was\nlaunched in July 2021. The National AI Strategy serves as a roadmap for how Ireland\ncan leverage the potential of AI for unlocking productivity, for addressing societal\nchallenges, and for delivering public services. It envisions a future for Ireland as an\ninternational leader in using AI to the benefit of business, public services, and - most\nimportantly - for people, through a people-centred, ethical approach to AI development,\nadoption and use.\nThe strategy set out a whole of Government approach to putting the necessary enablers\nin place to underpin AI adoption in enterprise and public services, including a supportive\ninnovation ecosystem, a secure data and connectivity infrastructure, and policies to\nensure that the workforce is prepared for the impact of AI.\nThis refresh of Ireland’s National AI Strategy takes account of the significant\ndevelopments in AI technology and regulation since the original Strategy was published\nin 2021.\nIt builds on the solid foundations in place, continuing to",
+              "quoteSha256": "d89addd34ca56004292c2f97bb542d0de04054bef9952eb3980e9ebe9db1e3d1",
+              "score": 9.913341565715713
+            }
+          ]
+        },
+        {
+          "document": {
+            "id": 90,
+            "title": "Putting People First: Action Programme for Effective Local Government",
+            "description": "Action programme for effective local government, including citizen engagement and public consultation.",
+            "collection_id": 14,
+            "author_ids": [
+              8
+            ],
+            "subject_ids": [
+              21,
+              22
+            ],
+            "publication_date": null,
+            "license": "CC BY 4.0 (Irish PSI licence)",
+            "licence": {
+              "label": "CC BY 4.0 (Irish PSI licence)",
+              "licence_id": "CC-BY-4.0",
+              "name": "Creative Commons Attribution 4.0 International",
+              "url": "https://creativecommons.org/licenses/by/4.0/",
+              "spdx": "CC-BY-4.0",
+              "redistributable": true,
+              "reason": "resolved"
+            },
+            "is_synthetic": false,
+            "synthetic_attestation": null,
+            "attribution": "Government of Ireland",
+            "provenance": "Published by Government of Ireland on gov.ie; original PDF downloaded from https://assets.gov.ie/static/documents/putting-people-first-action-programme-for-effective-local-government-745c933f-fcbb-421.pdf on 2026-12-10. Re-used under the Irish PSI licence (CC BY 4.0).",
+            "source_url": "https://assets.gov.ie/static/documents/putting-people-first-action-programme-for-effective-local-government-745c933f-fcbb-421.pdf",
+            "checksum": "ed1f224adf6152f645b27a90d2f74a8cb5093010723adfcc4f864868a8b84199",
+            "version": 1,
+            "state": "published",
+            "private": false,
+            "access_level": "open",
+            "content_type": "application/pdf",
+            "file_size": 8304987,
+            "passage_count": 667,
+            "academic": null,
+            "original": null,
+            "authorNames": [
+              "Government of Ireland"
+            ],
+            "subjectNames": [
+              "Local Government",
+              "Citizen Engagement"
+            ]
+          },
+          "score": 9.651881969471322,
+          "passages": [
+            {
+              "passageId": 4341,
+              "chunkIndex": 464,
+              "section": null,
+              "pageNumber": 148,
+              "quote": "10.2 Interim funding arrangements\n10.2.1The EU/IMF Programme of Financial Support for Ireland commits the Government to the\nintroduction of a property tax in 2012. The Programme reflects the need, in the context of the State's\noverall financial position, to put the funding of locally delivered services on a sound financial footing,\nimprove accountability and better align the cost of providing services with the demand for such\nservices. In light of the complex issues involved, a comprehensive property tax would take time to\nintroduce. Accordingly, to meet the requirements in the EU/IMF Programme, the Government decided\nto introduce a household charge in 2012. The household charge, introduced in 2012, is an interim\nmeasure and will be replaced by an equitable valuation based property tax in due course. The Local\nGovernment (Household Charge) Act 2011 provides the legislative basis for the household charge.\nUnder the Act, an owner of a residential property on the liability date of 1 January 2012 is liable to pay\nthe €100 household charge, unless otherwise exempted or entitled to claim a waiver. The household\ncharge is on a self-assessment basis and it is a matter for an owner of a",
+              "quoteSha256": "74b76995c2a1113d43bfc364996fac223967f45451754a2a916bf215a3f8e4d3",
+              "score": 9.651881969471322
+            },
+            {
+              "passageId": 4342,
+              "chunkIndex": 465,
+              "section": null,
+              "pageNumber": 148,
+              "quote": "nuary 2012 is liable to pay\nthe €100 household charge, unless otherwise exempted or entitled to claim a waiver. The household\ncharge is on a self-assessment basis and it is a matter for an owner of a residential property on the\nliability date to determine if he/she has a liability and, if so, to declare that liability and pay the\nhousehold charge.\n10.2.2 The Local Government Management Agency (LGMA) is administering the household charge\nsystem on a shared service/agency basis for all city and county councils. As of 17 August 2012, a total\nof 1,014,770 property declarations had been processed by the household charge bureau. This\ncomprises 19,537 residential properties registered for a waiver from payment of the charge, with\n995,233 registered for payment of the charge, representing payments of over €100.5m. An estimated\n6,000 postal declarations received in the household charge bureau have yet to be processed due to\noutstanding queries, which would equate to a further €600,000. This brings the total number of\ndeclarations made to 1,020,770, equating to over €101m of payments.\n10.3 Future local government funding arrangements\n10.3.1 An independently chaired Inter-Departmental expert",
+              "quoteSha256": "641983b73b647226554fa0fce5135549a6eeb23fc2f3b555731e97885aeb6676",
+              "score": 8.838816686078985
+            }
+          ]
+        },
+        {
+          "document": {
+            "id": 44,
+            "title": "National Artificial Intelligence Strategy for Ireland",
+            "description": "Ireland's national AI strategy, covering public trust, governance and economic and societal benefits.",
+            "collection_id": 12,
+            "author_ids": [
+              8
+            ],
+            "subject_ids": [
+              13,
+              15
+            ],
+            "publication_date": "2021-01-01T00:00:00+00:00",
+            "license": "CC BY 4.0 (Irish PSI licence)",
+            "licence": {
+              "label": "CC BY 4.0 (Irish PSI licence)",
+              "licence_id": "CC-BY-4.0",
+              "name": "Creative Commons Attribution 4.0 International",
+              "url": "https://creativecommons.org/licenses/by/4.0/",
+              "spdx": "CC-BY-4.0",
+              "redistributable": true,
+              "reason": "resolved"
+            },
+            "is_synthetic": false,
+            "synthetic_attestation": null,
+            "attribution": "Government of Ireland",
+            "provenance": "Published by Government of Ireland on gov.ie; original PDF downloaded from https://assets.gov.ie/152580/b8ad2fa0-9ef2-44da-bab6-aaf8bb03c898.pdf on 2026-12-10. Re-used under the Irish PSI licence (CC BY 4.0).",
+            "source_url": "https://assets.gov.ie/152580/b8ad2fa0-9ef2-44da-bab6-aaf8bb03c898.pdf",
+            "checksum": "fc779d083c22459b045aaca3b6c1c884bbc5fe8b350d8e866d5bf640aaf88d42",
+            "version": 1,
+            "state": "published",
+            "private": false,
+            "access_level": "open",
+            "content_type": "application/pdf",
+            "file_size": 4737615,
+            "passage_count": 233,
+            "academic": null,
+            "original": null,
+            "authorNames": [
+              "Government of Ireland"
+            ],
+            "subjectNames": [
+              "Artificial Intelligence",
+              "AI Governance"
+            ]
+          },
+          "score": 9.60662003988713,
+          "passages": [
+            {
+              "passageId": 1494,
+              "chunkIndex": 61,
+              "section": null,
+              "pageNumber": 23,
+              "quote": "23\nAI – HERE FOR GOOD A National Artificial Intelligence Strategy for Ireland\nROLE OF RELEVANT NATIONAL AUTHORITIES AND\nREGULATORY BODIES\nAn effective system of monitoring and enforcement is\nan essential component of the governance framework\nfor AI. The proposed EU rules on AI will be enforced\nthrough a governance system at Member State\nlevel based on a system of notifying authorities, and\na cooperation mechanism at Union level with the\nestablishment of a European Artificial Intelligence\nBoard.\nGovernment will consider the establishment of an\nappropriate mechanism for ensuring a coordinated\napproach by different regulators in Ireland to digital,\nincluding AI, as part of the forthcoming National Digital\nStrategy.\nEXPERIMENTAL REGULATION – REGULATORY\nSANDBOXES FOR AI\nIn its proposed new regulation for AI, the EU\nencourages Member States to establish regulatory\nsandboxes to give small and medium enterprises\nthe opportunity to experiment with innovative AI\napproaches and provides a specific framework to do\nso.19  Such sandboxes provide a structured context for\nexperimentation, enabling the testing of innovative\ntechnologies, products, services or approaches in a\nreal-world environment",
+              "quoteSha256": "7f6ffbc185e217e460ea168c1d8176f88974910c75fd5098e4de8f772cdb7bed",
+              "score": 9.60662003988713
+            },
+            {
+              "passageId": 1448,
+              "chunkIndex": 15,
+              "section": null,
+              "pageNumber": 7,
+              "quote": "7\nAI – HERE FOR GOOD A National Artificial Intelligence Strategy for Ireland\nStrand 2:\nA Governance Ecosystem that Promotes Trustworthy AI\nIreland is committed to an AI approach which is responsible, ethical and trustworthy.\nThat will require an agile and appropriate governance and regulatory environment\nacross three key areas:\nLegal Framework:\nVarious pieces of legislation already apply to the\ndevelopment and use of AI today, and much of Ireland’s\nexisting legal framework should be sufficient to provide\nfor the smooth deployment of AI. However, some legal\ngaps may require additional regulation and work is\nongoing across Government to examine and address\nlegal gaps for AI.\nAt EU level development of a horizontal European\nregulatory framework for AI is underway. Ireland is\nplaying an active part in shaping this work, to develop a\nframework that ensures the protection of fundamental\nrights, while fostering innovation and benefiting from\nthe opportunities presented by AI.\nEthics:\nAI must support the ethical values of society and\nprotect human rights. T o achieve this, the EU has\ndeveloped Ethics Guidelines for Trustworthy AI.\nAn ethical approach will be at the forefront",
+              "quoteSha256": "8bb3e3666939a26a85db42cea6007189ac746c0a8f3e0706eca3884cf521ce2b",
+              "score": 9.580619883534323
+            },
+            {
+              "passageId": 1495,
+              "chunkIndex": 62,
+              "section": null,
+              "pageNumber": 23,
+              "quote": "c framework to do\nso.19  Such sandboxes provide a structured context for\nexperimentation, enabling the testing of innovative\ntechnologies, products, services or approaches in a\nreal-world environment and for a limited time, under\nregulatory supervision and ensuring that appropriate\nsafeguards are in place. They are particularly useful in\nareas where there is uncertainty about how regulations\nshould be interpreted. The Government will consider\nthe potential and requirements of regulatory sandboxes\nfor AI in selected sectors.\nIMPACT OF AI ON EXISTING REGULATION\nMuch of the existing regulatory acquis also applies in\nthe context of AI. However, given some of the novelties\nposed by AI, some legal gaps may emerge where\nexisting regulations do not yet offer legal certainty or\ndo not comprehensively tackle the potential adverse\neffects of AI. In some cases, the gap can be bridged\nwith interpretive guidance. However, in other instances\nupdated or new regulation may be needed.\nIn addition to proposals at EU level for the regulation\nof AI, work is ongoing at national level to examine and\naddress legal gaps for AI. For example, the Company\nLaw Review Group submitted a report on AI to the\nT",
+              "quoteSha256": "e6b75c0941389b7196f6d148d893843ee5aa20627693a4d127af964bb84377d9",
+              "score": 9.275413139506448
+            }
+          ]
+        },
+        {
+          "document": {
+            "id": 96,
+            "title": "Better Regulation White Paper",
+            "description": "White paper on better regulation, including regulatory impact analysis.",
+            "collection_id": 15,
+            "author_ids": [
+              8
+            ],
+            "subject_ids": [
+              2,
+              24
+            ],
+            "publication_date": null,
+            "license": "CC BY 4.0 (Irish PSI licence)",
+            "licence": {
+              "label": "CC BY 4.0 (Irish PSI licence)",
+              "licence_id": "CC-BY-4.0",
+              "name": "Creative Commons Attribution 4.0 International",
+              "url": "https://creativecommons.org/licenses/by/4.0/",
+              "spdx": "CC-BY-4.0",
+              "redistributable": true,
+              "reason": "resolved"
+            },
+            "is_synthetic": false,
+            "synthetic_attestation": null,
+            "attribution": "Government of Ireland",
+            "provenance": "Published by Government of Ireland on gov.ie; original PDF downloaded from https://assets.gov.ie/static/documents/better-regulation-white-paper.pdf on 2026-12-10. Re-used under the Irish PSI licence (CC BY 4.0).",
+            "source_url": "https://assets.gov.ie/static/documents/better-regulation-white-paper.pdf",
+            "checksum": "7319819e3736d9f63f0177bc2770df240c578921952ab528b7e01cb82095e3e6",
+            "version": 1,
+            "state": "published",
+            "private": false,
+            "access_level": "open",
+            "content_type": "application/pdf",
+            "file_size": 610242,
+            "passage_count": 175,
+            "academic": null,
+            "original": null,
+            "authorNames": [
+              "Government of Ireland"
+            ],
+            "subjectNames": [
+              "Policy Analysis",
+              "Regulation"
+            ]
+          },
+          "score": 9.41405922134126,
+          "passages": [
+            {
+              "passageId": 5612,
+              "chunkIndex": 82,
+              "section": null,
+              "pageNumber": 27,
+              "quote": "loyed. For larger firms, the comparable figure\nwas put at €153. In Small and Medium Enterprises\n(SMEs), owners and managers tend to combine a number\nof functions, and administrative compliance is not easily\ndelegated or contracted out.  Excessive compliance\nRegulating Better 21\nALTERNATIVES TO REGULATION\nA range of regulatory and non-regulatory\nalternatives exist including:\n+ Co-regulation: usually involves sharing the\nregulatory role between the regulating authority\nand regulated parties, such as particular\nindustries or groups. Objectives may be set by\nthe regulator, with implementation largely\ndevolved to the regulated parties through\nenforceable codes of practice.\n+ Economic instruments: By raising or lowering the\ncost of engaging in a particular activity,\nregulatory authorities can provide incentives to\nundertake desired actions. Options include\ntaxes, charges, subsidies, user-pays pricing and\nrefund schemes.\n+ Performance-based regulation: specifies the\nends rather than the means. Firms and\nindividuals are allowed to choose the process by\nwhich they will comply with the law. This\npromotes compliance at a lower cost and\nencourages use of technology and innovation. A\nfurther",
+              "quoteSha256": "828a44b873c990284bb0372924ab76538f4502e89e6a5fab3e91ebce77c806f2",
+              "score": 9.41405922134126
+            }
+          ]
+        }
+      ],
+      "limitations": [
+        "Extractive only: passages are quoted verbatim and no interpretation is generated.",
+        "Evidence coverage depends on the keyword ranking; semantic support is not assessed.",
+        "Absence of a result is not evidence that the library does not cover the topic."
+      ]
+    }
+  },
+  {
+    "id": "brief-1797612040207-1lujiu",
+    "title": "what are upcoming AI regulations we should be aware of",
+    "createdAt": "2026-12-18T16:40:40.207Z",
+    "brief": {
+      "question": "what are upcoming AI regulations we should be aware of",
+      "mode": "extractive",
+      "status": "answered",
+      "generatedAt": "2026-12-18T16:39:35.607Z",
+      "groups": [
+        {
+          "document": {
+            "id": 41,
+            "title": "Guidelines for the Responsible Use of AI in the Public Service",
+            "description": "Guidelines setting out principles for trustworthy and responsible use of AI in the public service.",
+            "collection_id": 12,
+            "author_ids": [
+              8
+            ],
+            "subject_ids": [
+              13,
+              15
+            ],
+            "publication_date": "2025-01-01T00:00:00+00:00",
+            "license": "CC BY 4.0 (Irish PSI licence)",
+            "licence": {
+              "label": "CC BY 4.0 (Irish PSI licence)",
+              "licence_id": "CC-BY-4.0",
+              "name": "Creative Commons Attribution 4.0 International",
+              "url": "https://creativecommons.org/licenses/by/4.0/",
+              "spdx": "CC-BY-4.0",
+              "redistributable": true,
+              "reason": "resolved"
+            },
+            "is_synthetic": false,
+            "synthetic_attestation": null,
+            "attribution": "Government of Ireland",
+            "provenance": "Published by Government of Ireland on gov.ie; original PDF downloaded from https://assets.gov.ie/static/documents/09fe3ad4/Guidelines_for_the_Responsible_Use_of_AI_in_the_Public_Service_20250918.pdf on 2026-12-10. Re-used under the Irish PSI licence (CC BY 4.0).",
+            "source_url": "https://assets.gov.ie/static/documents/09fe3ad4/Guidelines_for_the_Responsible_Use_of_AI_in_the_Public_Service_20250918.pdf",
+            "checksum": "c064ed658f89714c73d27db5c473ad257af2395312e421d841e971ff24f8fc82",
+            "version": 1,
+            "state": "published",
+            "private": false,
+            "access_level": "open",
+            "content_type": "application/pdf",
+            "file_size": 5441419,
+            "passage_count": 211,
+            "academic": null,
+            "original": null,
+            "authorNames": [
+              "Government of Ireland"
+            ],
+            "subjectNames": [
+              "Artificial Intelligence",
+              "AI Governance"
+            ]
+          },
+          "score": 15.727937988674066,
+          "passages": [
+            {
+              "passageId": 1211,
+              "chunkIndex": 72,
+              "section": null,
+              "pageNumber": 32,
+              "quote": "4.4.1\tOverview\nWe\tar e \tc ommitted \tt o \tbeing \ttr ansparent \tand \tup front \twith \tend-user s \ton \tthe \tAI \ts ystems \tbeing \tused. \tT his\nincludes\tno tifying \tend-user s \twhen \tthe y\tar e \tin teracting \twith \tan \tAI \ts ystem \t( e.g. \ta \tcha tbot) \tor\twher e \tan\noutput\thas \tbeen \tg enerated \tb y\tan \tAI \ts ystem. \tW e \tar e \tc ommitted \tt o \te xplaining \tk ey\taspects \to f\tthe \tAI\nsystem\tin \tt erms \ttha t \tthe \tend-user s \tunder stand. \tW e \twill \tmain tain \thigh \tstandar ds \to f\tdocumen tation.\nThis\twill \tensur e \tin formed \to versight, \tf acilitate \tauditability\tand \tc orrective \taction \tshould \tsome thing \tg o\nwrong.\nAccording\tt o \tthe \tE uropean \tC ommission, \t“the \tda ta, \ts ystem \tand \tAI \tbusiness \tmodels \tshould \tbe\ntransparent.\tT raceability\tmechanisms \tcan \thelp \tachie ving \tthis. \tM oreover, \tAI \ts ystems \tand \ttheir\tdecisions\nshould be explained in a manner adapted to the stakeholder concerned. Humans need to be aware\nthat\tthe y \tar e \tin teracting \twith \tan \tAI \ts ystem \tand \tmust \tbe \tin formed \to f\tthe \ts ystem’s \tcapabilities \tand\nlimitations”\t[15].\n4.4.2\tW hat \t this \t principle \t means \t for\t us \t in \t the \t Irish \t Public \t Service\nThe\tbelow\t guidance \t has \t been",
+              "quoteSha256": "329781ee3026ca9834ec3ea855881a92a20b622adbc15d80c92ab09d0847ff68",
+              "score": 15.727937988674066
+            },
+            {
+              "passageId": 1219,
+              "chunkIndex": 80,
+              "section": null,
+              "pageNumber": 36,
+              "quote": "4.6.1\tOverview\nWe\tar e \tc ommitted \tt o \tensuring \ttha t \tall \tAI \ts ystems \tin \tthe \tI rish \tP ublic \tS ervice \tha ve \ta \tpositiv e \timpact \ton\nIrish\tsocie ty. \tA ccording \tt o \tthe \tE uropean \tC ommission, \t“ AI \ts ystems \tshould \tbene fit \tall \thuman \tbeings,\nincluding\tfutur e \tg enerations. \tI t \tmust \thenc e \tbe \tensur ed \ttha t \tthe y\tar e \tsustainable \tand \ten vironmentally\nfriendly.\tM oreover, \tthe y\tshould \ttak e \tin to \tac count \tthe \ten vironment, \tincluding \to ther\tliving \tbeings, \tand\ntheir\t social \t and \t societal \t impact \t should \t be \t carefully\t considered”\t[15].\n4.6.2\tW hat \t this \t principle \t means \t for\t us \t in \t the \t Irish \t Public \t Service\nThe\tbelow\t guidance \t has \t been \t adapted \t from \t the \t European \t Commission’s \t HLEG’s \t publication \t[2].\nSustainable\tand\tenvironmentally\t conscious \tAI \t deployment\nWe\tmu st \tensur e \ttha t, \twhile \tbene fiting \tfr om \tthe \tpo wer\to f\tAI, \tw e \tdo \tso \tin \ta \tmeans \ttha t \tis \tas\nenvironmentally\tc onscious \tas \tpossible. \tW e \tha ve \tc ommitted \tt o \tr educing \tcarbon \temissions \tin \tline \twith\nGovernment’s\tClima te \tA ction \tP lan. \tW e \tmust \tensur e \ttha t \tan y\ten vironmental \tharm \tr elated \tt o \tan",
+              "quoteSha256": "4df4669f831f3e4546deaa9d80bbdd71c5273cb06b67b01b1e464df4e37c6383",
+              "score": 11.069802021292356
+            },
+            {
+              "passageId": 1221,
+              "chunkIndex": 82,
+              "section": null,
+              "pageNumber": 36,
+              "quote": "ider\tthe \tpo tential\nnegative\timpac ts \ton \tpeople ’s \tph ysical \tand \tmen tal \thealth. \tO ngoing \tmonit oring \twill \tbe \tneeded \tt o \tensur e\nthese\ts ystems \tdo \tno t \tnega tively\timpact \tuser s. \tF urthermore, \tthe \tpublic \tservic e \tpla ys \ta \tcrucial \tr ole \tin\nmaintaining\tpublic\ttrust\tin \t institutions \tand \t supporting \tdemocr acy. \tA ny\tAI \t system \t that \t runs \t the \t risk \t of\nnegatively\t impacting \t the \t democratic \t process \t should \t not \t be \t deployed.\n4.6\tSocietal\tand\tEnvironmental\tW ell-being\n● AI used as a means of good:  This principle puts a focus on the broader impact of AI systems.\nWe\tshould \talw ays \tw ork \tt o \tensur e \ttha t \tAI \tc ontributes \tpositiv ely\tt o \tsocie ty, \toutw eighing \tan y\npotential\tnegative\teffects\tit\tmay\t have.\n4.6.3\tBenefits\tof\t this \t Principle\nGuidelines for the Responsible Use of AI in the Public Service\n34",
+              "quoteSha256": "6db7a9e51ea3a7ee86ad283aaf9a67b14b2359843349561c01c82a30685a14a5",
+              "score": 10.711478539457099
+            }
+          ]
+        },
+        {
+          "document": {
+            "id": 96,
+            "title": "Better Regulation White Paper",
+            "description": "White paper on better regulation, including regulatory impact analysis.",
+            "collection_id": 15,
+            "author_ids": [
+              8
+            ],
+            "subject_ids": [
+              2,
+              24
+            ],
+            "publication_date": null,
+            "license": "CC BY 4.0 (Irish PSI licence)",
+            "licence": {
+              "label": "CC BY 4.0 (Irish PSI licence)",
+              "licence_id": "CC-BY-4.0",
+              "name": "Creative Commons Attribution 4.0 International",
+              "url": "https://creativecommons.org/licenses/by/4.0/",
+              "spdx": "CC-BY-4.0",
+              "redistributable": true,
+              "reason": "resolved"
+            },
+            "is_synthetic": false,
+            "synthetic_attestation": null,
+            "attribution": "Government of Ireland",
+            "provenance": "Published by Government of Ireland on gov.ie; original PDF downloaded from https://assets.gov.ie/static/documents/better-regulation-white-paper.pdf on 2026-12-10. Re-used under the Irish PSI licence (CC BY 4.0).",
+            "source_url": "https://assets.gov.ie/static/documents/better-regulation-white-paper.pdf",
+            "checksum": "7319819e3736d9f63f0177bc2770df240c578921952ab528b7e01cb82095e3e6",
+            "version": 1,
+            "state": "published",
+            "private": false,
+            "access_level": "open",
+            "content_type": "application/pdf",
+            "file_size": 610242,
+            "passage_count": 175,
+            "academic": null,
+            "original": null,
+            "authorNames": [
+              "Government of Ireland"
+            ],
+            "subjectNames": [
+              "Policy Analysis",
+              "Regulation"
+            ]
+          },
+          "score": 14.385448760818024,
+          "passages": [
+            {
+              "passageId": 5598,
+              "chunkIndex": 68,
+              "section": null,
+              "pageNumber": 23,
+              "quote": "enforcement\nprocedures.  A simple example of this might be the\nregulations restricting the use of bituminous coal to achieve\ncleaner air.  The regulations that were introduced for urban\nareas did not make the burning of bituminous coal illegal –\nnot least because this would require significant numbers of\ninspectors to enforce.  The regulations simply banned the\nsale of bituminous coal in specified urban areas.\nIt is important, therefore, that when considering the\nregulations, we are aware of factors such as the levels of\ncompliance that are likely to be achieved under the\nproposed enforcement regime and the costs involved.\nThe introduction of a regulation must be seen as the first\nstep only in achieving a policy goal. If it is not adequately\nformulated, implemented, enforced and complied with,\nthe desired policy outcomes will not be achieved.\nWe have not tended to use compliance and enforcement\nindicators to formally assess the success of regulatory\ndecisions.  Regulatory Impact Analysis will help to\nredress this for new regulations.  With regard to existing\nregulations, assessments of compliance levels and\nenforcement will form an important part of the reviews of\nregulation",
+              "quoteSha256": "c7584cedbe965abf653f5f61a71e4ee6708a36f8a6b52d08bc712bdb32a4f135",
+              "score": 14.385448760818024
+            },
+            {
+              "passageId": 5572,
+              "chunkIndex": 42,
+              "section": null,
+              "pageNumber": 16,
+              "quote": "sses will\nbe improved and made\nmore consistent across\nGovernment Departments\nand Offices.\nThere will be greater\nclarity about Public\nService Obligations\nWe will ensure that Public\nService Obligations are\nmade more explicit when\nregulating, in terms of\ncosts and service levels.\nRegulations will be\nstraightforward, clear\nand accessible\nRegulations will be as\nstraightforward, clear and\naccessible as possible,\nwith guidance in plain\nlanguage.\nWe will strengthen\naccountability in the\nregulatory process\nRegulators and\nenforcement agencies\nshould be clearly\naccountable to citizens,\nthrough the Houses of the\nOireachtas and\nGovernment.\nWe will improve appeals\nprocedures\nThere should be well\npublicised, accessible\nand equitable appeals\nprocedures that balance\nrights of appeal with the\nneed for speedy action,\nin a fair manner.   Where\nregulatory decisions are\nreferred to the courts,\nthere are particular\nrequirements of speed\nand expertise.\nWe will ensure greater\nconsistency across\nregulatory bodies\nAs far as possible, there\nshould be greater similarity\nin the remit, responsibilities,\nstructure and approaches of\nregulatory institutions.\nWe will ensure that\nregulations in",
+              "quoteSha256": "af92652d64a5c28e8b48035d6e96fd38f176f75b0e0fed6e9819d653bed72d06",
+              "score": 12.942058065631326
+            },
+            {
+              "passageId": 5634,
+              "chunkIndex": 104,
+              "section": null,
+              "pageNumber": 34,
+              "quote": "The costs related to the delivery of USOs to ‘uneconomic’\ncustomers are usually balanced against the provider’s overall\nprofits and presence in the market.  If the extra costs are\ndeemed to be relatively insignificant, then the USO provider\nmust absorb them into its cost base.  However, if the USO\ncan be shown as a significant and undue burden on the\nprovider, then recompense may be available.  This is usually\nfunded through a levy on other service providers in the\nmarket.  Thus, the cost of USOs generally falls ultimately on\nthe other customers in the market.\nIn cases where the Government contracts out such\nservices, it is important that alternative service providers\nare kept fully aware of the issues around PSOs, to ensure\nthat barriers to sectoral entry are not created that would\ndeter future competitors.\nHigh quality regulation is essential for the appropriate\nfunctioning of society.  How the regulation is explained to\naffected parties is critically important if it is to be\neffectively implemented, accepted and supported.  The\nobjectives and implications of the regulation and the\nresponsibilities of those involved should be plainly set out\nand easily understood.\nRegulation",
+              "quoteSha256": "3041ee6a4f3c6a69da21dc5e55afe28b36af8961c626a86a469af7581dca1597",
+              "score": 12.661800228284422
+            }
+          ]
+        },
+        {
+          "document": {
+            "id": 35,
+            "title": "Digital Ireland: National Digital and AI Strategy 2030",
+            "description": "National digital and AI strategy setting out Ireland's approach to digital adoption, AI and public service delivery to 2030.",
+            "collection_id": 11,
+            "author_ids": [
+              8
+            ],
+            "subject_ids": [
+              4,
+              10,
+              13
+            ],
+            "publication_date": null,
+            "license": "CC BY 4.0 (Irish PSI licence)",
+            "licence": {
+              "label": "CC BY 4.0 (Irish PSI licence)",
+              "licence_id": "CC-BY-4.0",
+              "name": "Creative Commons Attribution 4.0 International",
+              "url": "https://creativecommons.org/licenses/by/4.0/",
+              "spdx": "CC-BY-4.0",
+              "redistributable": true,
+              "reason": "resolved"
+            },
+            "is_synthetic": false,
+            "synthetic_attestation": null,
+            "attribution": "Government of Ireland",
+            "provenance": "Published by Government of Ireland on gov.ie; original PDF downloaded from https://assets.gov.ie/static/documents/5e511b3a/National_Digital_and_AI_Strategy_2030.pdf on 2026-12-10. Re-used under the Irish PSI licence (CC BY 4.0).",
+            "source_url": "https://assets.gov.ie/static/documents/5e511b3a/National_Digital_and_AI_Strategy_2030.pdf",
+            "checksum": "69f09d2ec7f56fd708a05c14e6b8e8295c4682008695eaf83858ce1093ba107e",
+            "version": 1,
+            "state": "published",
+            "private": false,
+            "access_level": "open",
+            "content_type": "application/pdf",
+            "file_size": 18700392,
+            "passage_count": 249,
+            "academic": null,
+            "original": null,
+            "authorNames": [
+              "Government of Ireland"
+            ],
+            "subjectNames": [
+              "Digital Government",
+              "Digital Strategy",
+              "Artificial Intelligence"
+            ]
+          },
+          "score": 14.202978777790877,
+          "passages": [
+            {
+              "passageId": 522,
+              "chunkIndex": 208,
+              "section": null,
+              "pageNumber": 72,
+              "quote": "• Enhance awareness of the skilling, upskilling and\nreskilling opportunities available, for employers\nand individuals, including free AI Regulation and\nEthics training opportunities, working with the\nNational Skills Council and stakeholders.\n• Facilitate the establishment of a Working Group,\nworking with stakeholders, to encourage the\ndevelopment of skills initiatives, as part of the\nGovernment’s commitment to Ireland as a Centre\nof Regulatory Excellence.\n• Leverage funding opportunities available\nunder Horizon Europe and the Digital Europe\nProgramme and their successor, the European\nCompetitiveness Fund. This includes the\nNational Cyber Security Centre which,\nthrough its role as the National Cyber Security\nCoordination and Development Centre (NCC-\nIE) will encourage and support applicants for\nupcoming calls relating to AI and cyber security.\niii. Digital transformation of\nthe tertiary education sector\nDigital technologies, including AI, are transforming\nthe subject matter of education, as well as the\nexperience of learners and educators. To ensure\nthe continuous adaptation of the tertiary sector to\nchanging technology needs, we will:\n• Oversee the continued digital",
+              "quoteSha256": "9af480b36bc8dd804700e0411916a656318f8c64fb2a6b9870ac9eeb06331cca",
+              "score": 14.202978777790877
+            },
+            {
+              "passageId": 318,
+              "chunkIndex": 4,
+              "section": null,
+              "pageNumber": 4,
+              "quote": "Executive\nSummary\nThe Government recognises the\nimportance of the digital economy,\nand the potential opportunities of\nAI in particular, and is committed to\nstrengthening Ireland’s position as a\ndigital leader.\nThis is reflected in the Programme for Government,\nwhich commits to fully realising the economic\npotential of the digital and AI revolution to deliver\neffective and modern public services, and to grow the\neconomy.\nThe Government will enhance our strategic\nengagement at EU level, including through our\nmembership of the D9+ group of advanced digital\nMember States, ensuring Ireland is a strong voice in\nEurope for well-designed digital regulation which\nsupports competitiveness and innovation.\nWe will also continue to advocate for an ambitious\nand dynamic approach to digital simplification,\nsupporting the EU’s strategic positioning as the\nlocation of choice for trustworthy digital innovation,\nwhile also protecting data privacy and fundamental\nrights of individuals.\nWith many of the global tech companies\nheadquartered in Ireland, we are acutely aware of the\ninter-dependencies in digital technology. While we\nsupport efforts to increase resilience and decrease\ndependencies in",
+              "quoteSha256": "4f4ccbc06cca3f1608ccfc5230d315ddbcab66e995a7f29bd846318c6afb18b1",
+              "score": 13.875296620270445
+            },
+            {
+              "passageId": 319,
+              "chunkIndex": 5,
+              "section": null,
+              "pageNumber": 4,
+              "quote": "the global tech companies\nheadquartered in Ireland, we are acutely aware of the\ninter-dependencies in digital technology. While we\nsupport efforts to increase resilience and decrease\ndependencies in critical digital value chains, we must\npursue this in an open manner, maintaining access\nto critical markets, ensuring interoperability, and\nprotecting international collaboration with like-\nminded global partners.\nAs part of Ireland’s 2026 Presidency of the Council\nof the EU, we will host an International AI and\nDigital Summit to showcase Ireland as a digital and\nregulatory hub, as well as advancing a responsible and\ncompetitive AI ecosystem in Europe, reflecting our\nambition to be at the forefront of digital innovation.\nThis updated National Digital & AI Strategy is\nstructured across five strategic and mutually\nreinforcing ambitions – Apply, Grow, Invest, Lead,\nand Empower – reflecting the agile approach needed\nto succeed in a fast-evolving digital world.\n04",
+              "quoteSha256": "7cc593435ed81c551632533d47e33e2a4c9d8231e9754cd8cbd3b3bc2775969f",
+              "score": 13.470753135256428
+            }
+          ]
+        },
+        {
+          "document": {
+            "id": 40,
+            "title": "Interim Guidelines for Use of AI in the Public Service",
+            "description": "Interim guidance for public sector organisations considering the use of AI tools.",
+            "collection_id": 12,
+            "author_ids": [
+              8
+            ],
+            "subject_ids": [
+              13,
+              15
+            ],
+            "publication_date": null,
+            "license": "CC BY 4.0 (Irish PSI licence)",
+            "licence": {
+              "label": "CC BY 4.0 (Irish PSI licence)",
+              "licence_id": "CC-BY-4.0",
+              "name": "Creative Commons Attribution 4.0 International",
+              "url": "https://creativecommons.org/licenses/by/4.0/",
+              "spdx": "CC-BY-4.0",
+              "redistributable": true,
+              "reason": "resolved"
+            },
+            "is_synthetic": false,
+            "synthetic_attestation": null,
+            "attribution": "Government of Ireland",
+            "provenance": "Published by Government of Ireland on gov.ie; original PDF downloaded from https://assets.gov.ie/static/documents/interim-guidelines-for-use-of-ai.pdf on 2026-12-10. Re-used under the Irish PSI licence (CC BY 4.0).",
+            "source_url": "https://assets.gov.ie/static/documents/interim-guidelines-for-use-of-ai.pdf",
+            "checksum": "d326d271364c0b217dc0ca653019959d24ebab2b71c413e9561aee899ee3b15c",
+            "version": 1,
+            "state": "published",
+            "private": false,
+            "access_level": "open",
+            "content_type": "application/pdf",
+            "file_size": 887896,
+            "passage_count": 20,
+            "academic": null,
+            "original": null,
+            "authorNames": [
+              "Government of Ireland"
+            ],
+            "subjectNames": [
+              "Artificial Intelligence",
+              "AI Governance"
+            ]
+          },
+          "score": 13.837689480106457,
+          "passages": [
+            {
+              "passageId": 1135,
+              "chunkIndex": 16,
+              "section": null,
+              "pageNumber": 9,
+              "quote": "e minimized and prevented.\n\n Privacy and data governance: besides ensuring full respect for privacy and data\nprotection, adequate data governance mechanisms must also be ensured, taking\ninto account the quality and integrity of the data, and ensuring legitimised access to\ndata.\n\n Transparency: the data, system and AI business models should be transparent.\nTraceability mechanisms can help achieving this. Moreover, AI systems and their\ndecisions should be explained in a manner adapted to the stakeholder concerned.\nHumans need to be aware that they are interacting with an AI system, and must be\ninformed of the system’s capabilities and limitations.\n\n Diversity, non-discrimination and fairness: Unfair bias must be avoided, as it could\nhave multiple negative implications, from the marginalization of vulnerable groups, to\nthe exacerbation of prejudice and discrimination. Fostering diversity, AI systems\nshould be accessible to all, regardless of any disability, and involve relevant\nstakeholders throughout their entire life circle.\n\n Societal and environmental well-being: AI systems should benefit all human beings,\nincluding future generations. It must hence be ensured that they are",
+              "quoteSha256": "b7aaa111abbb9c28d611225d359bbb6d19145d5ee73bf55ee8988ee774a090cb",
+              "score": 13.837689480106457
+            },
+            {
+              "passageId": 1130,
+              "chunkIndex": 11,
+              "section": null,
+              "pageNumber": 7,
+              "quote": "——\n7\n5 .2 B I AS  AN D  U N F AIR NESS\n\nWhen using AI as a tool, it is important to be aware of the potential for AI-based systems to\nintroduce or reinforce a risk of perpetuating inequity and historic bias. The bias can come\nfrom the data set, the system programmer, the user, or all three.\nConversely, AI can be used as a tool to reduce human biases, for example by excluding\nidentifiers that can trigger unconscious bias.\nA thorough consideration of bias is a prerequisite for the introduction of any AI system in the\npublic service.  Robust consultation with a diverse range of stakeholders is recommended, to\nsurface possible biases.\nWhere the AI system is built in house, testing for accuracy and bias is an essential step. A\nrobust data set that represents the diversity of potential end users in real world conditions\nand environments should be used for testing.\nWhere the AI system is procured from a 3rd party vendor, it is essential to evaluate for\naccuracy and bias before implementing the system.\n5 .3 D AT A P R OT E C T I ON  AN D  IN T E LL E C TU AL  P R OP E R T Y\nIM P L IC AT I ON S\n\nData used in an AI model must comply with GDPR requirements. Under GDPR, permission\nmust be",
+              "quoteSha256": "a19626414958b39579590e31286f82e3841099c620dcaee4e7e1666ba8c5ad2e",
+              "score": 12.006029406347789
+            }
+          ]
+        },
+        {
+          "document": {
+            "id": 42,
+            "title": "National AI Strategy Refresh 2024",
+            "description": "Refresh of Ireland's national AI strategy, including responsible AI adoption in public services.",
+            "collection_id": 12,
+            "author_ids": [
+              8
+            ],
+            "subject_ids": [
+              10,
+              13,
+              15
+            ],
+            "publication_date": "2024-01-01T00:00:00+00:00",
+            "license": "CC BY 4.0 (Irish PSI licence)",
+            "licence": {
+              "label": "CC BY 4.0 (Irish PSI licence)",
+              "licence_id": "CC-BY-4.0",
+              "name": "Creative Commons Attribution 4.0 International",
+              "url": "https://creativecommons.org/licenses/by/4.0/",
+              "spdx": "CC-BY-4.0",
+              "redistributable": true,
+              "reason": "resolved"
+            },
+            "is_synthetic": false,
+            "synthetic_attestation": null,
+            "attribution": "Government of Ireland",
+            "provenance": "Published by Government of Ireland on gov.ie; original PDF downloaded from https://assets.gov.ie/static/documents/national-ai-strategy-refresh-2024.pdf on 2026-12-10. Re-used under the Irish PSI licence (CC BY 4.0).",
+            "source_url": "https://assets.gov.ie/static/documents/national-ai-strategy-refresh-2024.pdf",
+            "checksum": "cb13bd4abc00518bf7bddb6c24688ceb2771eeb8927dd38df4a9818a58bc2d03",
+            "version": 1,
+            "state": "published",
+            "private": false,
+            "access_level": "open",
+            "content_type": "application/pdf",
+            "file_size": 1567779,
+            "passage_count": 65,
+            "academic": null,
+            "original": null,
+            "authorNames": [
+              "Government of Ireland"
+            ],
+            "subjectNames": [
+              "Digital Strategy",
+              "Artificial Intelligence",
+              "AI Governance"
+            ]
+          },
+          "score": 11.957257421757838,
+          "passages": [
+            {
+              "passageId": 1356,
+              "chunkIndex": 6,
+              "section": null,
+              "pageNumber": 4,
+              "quote": "Update to Ireland’s National AI Strategy\nAI – Here for Good Refresh 2024\n\n——\n4\nWe must recognise concerns about the risks of AI, both real and perceived. We must\naddress these to ensure that we are not letting opportunities pass us by. Effective\nimplementation of the EU AI Act, which is framed around the protection of fundamental\nrights will be a big part of this, as will the rollout of a standards and certification regime\nfor AI. We must also ensure that we are having open and informed conversations on AI\nand its potential.\nNow is the time to take decisive and informed action to deliver a vision for AI in Ireland,\nwhere our businesses are more competitive, our public services are more efficient, and\nour economy and our society, are enhanced.\n\nDara Calleary T.D.\nMinister of State for Trade Promotion, Digital and Company\nRegulation",
+              "quoteSha256": "33aa55894b340ed8939517607d0a420a35ab6fc588a5380b245acd33286390dc",
+              "score": 11.957257421757838
+            }
+          ]
+        },
+        {
+          "document": {
+            "id": 93,
+            "title": "Public Procurement Guidelines for Goods and Services 2023",
+            "description": "Public procurement guidelines setting out the national procurement policy framework.",
+            "collection_id": 15,
+            "author_ids": [
+              8
+            ],
+            "subject_ids": [
+              23,
+              24
+            ],
+            "publication_date": "2023-01-01T00:00:00+00:00",
+            "license": "CC BY 4.0 (Irish PSI licence)",
+            "licence": {
+              "label": "CC BY 4.0 (Irish PSI licence)",
+              "licence_id": "CC-BY-4.0",
+              "name": "Creative Commons Attribution 4.0 International",
+              "url": "https://creativecommons.org/licenses/by/4.0/",
+              "spdx": "CC-BY-4.0",
+              "redistributable": true,
+              "reason": "resolved"
+            },
+            "is_synthetic": false,
+            "synthetic_attestation": null,
+            "attribution": "Government of Ireland",
+            "provenance": "Published by Office of Government Procurement on gov.ie; original PDF downloaded from https://assets.gov.ie/static/documents/OGP_Public_Procurement_Guidelines_2023_WEB.pdf on 2026-12-10. Re-used under the Irish PSI licence (CC BY 4.0).",
+            "source_url": "https://assets.gov.ie/static/documents/OGP_Public_Procurement_Guidelines_2023_WEB.pdf",
+            "checksum": "5411ada43112f4f2aeadf7393fb3c090d3e4bed545a9b2f26d30981e7bc29f0a",
+            "version": 1,
+            "state": "published",
+            "private": false,
+            "access_level": "open",
+            "content_type": "application/pdf",
+            "file_size": 1395722,
+            "passage_count": 269,
+            "academic": null,
+            "original": null,
+            "authorNames": [
+              "Government of Ireland"
+            ],
+            "subjectNames": [
+              "Public Procurement",
+              "Regulation"
+            ]
+          },
+          "score": 11.522688617752276,
+          "passages": [
+            {
+              "passageId": 4987,
+              "chunkIndex": 26,
+              "section": null,
+              "pageNumber": 14,
+              "quote": "PUBLIC PROCUREMENT GUIDELINES FOR GOODS AND SERVICES | Version 3: Issued October 2023\n12\nRECORD KEEPING\n21. Appropriate records should be maintained\nby the contracting authority throughout the\npurchasing process and beyond for a minimum\nof three years. Records should provide an audit\ntrail of the reasons for making a particular\nprocurement decision. The type and detail of the\nrecord keeping will depend on the value of the\nprocurement and the complexity or sensitivity\nof the particular purchasing issue. eTenders\nprovides a detailed audit trail of the procurement\nprocess from a Contract Notice through to the\nContract Award Notice. eTenders should not be\nused as a storage facility and that all relevant\ndocumentation records should be maintained\noff the platform by the contracting authority.\nContracting authorities should be aware that\ndocument retention periods are subject to any\nother document retention legislation that a\npublic body may be required to follow by law, for\nexample, the National Archives Act 1986 or the\nGeneral Data Protection Regulation Act 2018\nalong with further national rules set out in the\nIrish Data Protection Act 2018.\nTRAINING AND\nPROFESSIONALISATION\n22. There",
+              "quoteSha256": "fa73ca3d271f373dd872f34b332d934faa77b88f9e41a890092408c8c87a2f4a",
+              "score": 11.522688617752276
+            },
+            {
+              "passageId": 5045,
+              "chunkIndex": 84,
+              "section": null,
+              "pageNumber": 33,
+              "quote": "hedule 3 of the 2016 Regulations.\nPublication of a PIN does not commit contracting\nauthorities to purchasing or proceeding with a\nproject if circumstances change. The purpose\nof a PIN is to alert the market to upcoming\nprocurement opportunities and aids transparency\nfor the benefit of suppliers. Publication of a PIN\nalso permits a contracting authority to reduce\nthe minimum time period for tendering if certain\nconditions are met (namely that the PIN was\npublished between 35 days and 12 months\nbefore the date on which the Contract Notice\nwas sent and that all the required information\nlisted in Part 2 of Schedule 3 of the 2016\nRegulations was contained in the PIN). In most\ncases, public service bodies will be required to\nfollow up the publication of a PIN with a Contract\nNotice when they are ready to carry out the\nprocurement exercise. However, sub-central\ncontracting authorities may use a PIN as a call for\ncompetition provided certain conditions are met.\nCONTRACT NOTICE\n95. Contract Notices are generally used as the\nmeans of calling for competition in respect of\nall procedures and should be published in the\nOJEU (via eTenders). Contract Notices set out\nthe key details of the",
+              "quoteSha256": "456dbeb404f865f01cb095591d8effc75127907fe25daaf0036c8ccfd97ab2a9",
+              "score": 11.11014167428738
+            },
+            {
+              "passageId": 5145,
+              "chunkIndex": 184,
+              "section": null,
+              "pageNumber": 61,
+              "quote": "232. All customer queries relating to technical\nqueries about the eTenders website should\nbe directed to European Dynamics who are\navailable to provide assistance and support via\ntelephone and email services. Office hours are\nfrom 9:00 am to 5:00 pm Monday to Friday.\n• Telephone support is available during office\nhours on +353 81 8001459.\n• Email support is available during office\nhours. Requests should be emailed to\nirish-eproc-helpdesk@eurodyn.com.\n233. Visit www.ogp.gov.ie for the most relevant\nand up-to-date information on current and\nupcoming arrangements, general guidance and\nFAQs.",
+              "quoteSha256": "d8032074831f57b4f14e69b626ac73293b9a888cc209175b307d957a394da394",
+              "score": 10.684663344941915
+            }
+          ]
+        }
+      ],
+      "limitations": [
+        "Extractive only: passages are quoted verbatim and no interpretation is generated.",
+        "Evidence coverage depends on the keyword ranking; semantic support is not assessed.",
+        "Absence of a result is not evidence that the library does not cover the topic."
+      ]
+    }
+  },
+  {
+    "id": "research-ireland-ai-governance-seed",
+    "title": "How does Ireland plan to coordinate AI regulation, enforcement and innovation?",
+    "createdAt": "2026-12-18T23:40:00Z",
+    "brief": {
+      "question": "How does Ireland plan to coordinate AI regulation, enforcement and innovation?",
+      "mode": "extractive",
+      "status": "answered",
+      "generatedAt": "2026-12-18T23:40:00Z",
+      "groups": [
+        {
+          "document": {
+            "id": 35,
+            "title": "Digital Ireland: National Digital and AI Strategy 2030",
+            "description": "National digital and AI strategy setting out Ireland's approach to digital adoption, AI and public service delivery to 2030.",
+            "collection_id": 11,
+            "author_ids": [
+              8
+            ],
+            "subject_ids": [
+              4,
+              10,
+              13
+            ],
+            "publication_date": null,
+            "license": "CC BY 4.0 (Irish PSI licence)",
+            "licence": {
+              "label": "CC BY 4.0 (Irish PSI licence)",
+              "licence_id": "CC-BY-4.0",
+              "name": "Creative Commons Attribution 4.0 International",
+              "url": "https://creativecommons.org/licenses/by/4.0/",
+              "spdx": "CC-BY-4.0",
+              "redistributable": true,
+              "reason": "resolved"
+            },
+            "is_synthetic": false,
+            "synthetic_attestation": null,
+            "attribution": "Government of Ireland",
+            "provenance": "Published by Government of Ireland on gov.ie; original PDF downloaded from https://assets.gov.ie/static/documents/5e511b3a/National_Digital_and_AI_Strategy_2030.pdf on 2026-12-10. Re-used under the Irish PSI licence (CC BY 4.0).",
+            "source_url": "https://assets.gov.ie/static/documents/5e511b3a/National_Digital_and_AI_Strategy_2030.pdf",
+            "checksum": "69f09d2ec7f56fd708a05c14e6b8e8295c4682008695eaf83858ce1093ba107e",
+            "version": 1,
+            "state": "published",
+            "private": false,
+            "access_level": "open",
+            "content_type": "application/pdf",
+            "file_size": 18700392,
+            "passage_count": 249,
+            "academic": null,
+            "original": null,
+            "authorNames": [
+              "Government of Ireland"
+            ],
+            "subjectNames": [
+              "Digital Government",
+              "Digital Strategy",
+              "Artificial Intelligence"
+            ]
+          },
+          "score": 11.42707609377569,
+          "passages": [
+            {
+              "passageId": 421,
+              "chunkIndex": 107,
+              "section": null,
+              "pageNumber": 35,
+              "quote": "D9+ Group of advanced digital\nMember States. We will ensure Ireland is a strong\nvoice in Europe for well-designed, coherent digital\nregulation which supports competitiveness and\ninnovation as well as protecting fundamental rights.\nAs part of Ireland’s 2026 Presidency of the Council\nof the EU, we will host an International AI and\nDigital Summit to showcase Ireland as a digital and\nregulatory hub, as well as advancing a responsible and\ncompetitive AI ecosystem in Europe, reflecting our\nambition to be at the forefront of digital innovation.\nThe AI Office of Ireland\nIn 2025 Government announced it will establish\nthe AI Office of Ireland, which will act as a\nfocal point for responsible and compliant AI\ninnovation and deployment in Ireland.\nThe Office will have several key functions. It\nwill support the regulatory system in ensuring\nthe effective implementation of the EU AI Act,\nit will champion AI as a strategic technology\nand demonstrate Ireland’s commitment to\nharnessing AI for economic and societal benefit.\nIt will provide clarity and regulatory certainty for\nenterprises and individuals.\nIt will also enable controlled experimentation\nwith emerging technologies. Through the\nhosting",
+              "quoteSha256": "6352b84f4cffb29061eff859be6e5da0866f02eb8c41cef725e79b96af95e0ba",
+              "score": 10.421256576006245
+            },
+            {
+              "passageId": 478,
+              "chunkIndex": 164,
+              "section": null,
+              "pageNumber": 56,
+              "quote": "choice for\nresponsible AI and applied AI Innovation.\nDigital Regulators Group\nIreland’s Digital Regulators Group (DRG) was\nestablished in 2022. Its strategic objectives are\nto support a coherent and cohesive approach to\ndigital regulation in Ireland, to share expertise\nand engage with Government, and to support a\nwider regulatory cooperation framework.\nThe DRG membership comprises of Coimisiún\nna Meán, the Data Protection Commission,\nthe Competition and Consumer Protection\nCommission and the Commission for\nCommunications Regulation. The DRG will\nkeep its membership under review, to ensure\nit continues to reflect the allocation of digital\nregulatory functions.\ni. Ireland as a trusted, agile,\nforward-looking Digital Regulatory Hub\nIn the context of Ireland’s central role in the\nenforcement of EU-wide digital regulation, we will\nfurther strengthen our strategic engagement on the\nEU’s digital agenda, recognising the importance of an\neffective and coherent digital rulebook as a critical\nlever in boosting competitiveness.\nWe will continue to play an active role in the D9+\nGroup of digital front runner EU Member States,\nto advocate for well-designed digital regulation\nand a Digital",
+              "quoteSha256": "332f250b0b4eb509fd3e00467231cabcf8fdc27b3d3a05e4ea4eea3f3d5d6e03",
+              "score": 10.259811787071826
+            }
+          ]
+        },
+        {
+          "document": {
+            "id": 42,
+            "title": "National AI Strategy Refresh 2024",
+            "description": "Refresh of Ireland's national AI strategy, including responsible AI adoption in public services.",
+            "collection_id": 12,
+            "author_ids": [
+              8
+            ],
+            "subject_ids": [
+              10,
+              13,
+              15
+            ],
+            "publication_date": "2024-01-01T00:00:00+00:00",
+            "license": "CC BY 4.0 (Irish PSI licence)",
+            "licence": {
+              "label": "CC BY 4.0 (Irish PSI licence)",
+              "licence_id": "CC-BY-4.0",
+              "name": "Creative Commons Attribution 4.0 International",
+              "url": "https://creativecommons.org/licenses/by/4.0/",
+              "spdx": "CC-BY-4.0",
+              "redistributable": true,
+              "reason": "resolved"
+            },
+            "is_synthetic": false,
+            "synthetic_attestation": null,
+            "attribution": "Government of Ireland",
+            "provenance": "Published by Government of Ireland on gov.ie; original PDF downloaded from https://assets.gov.ie/static/documents/national-ai-strategy-refresh-2024.pdf on 2026-12-10. Re-used under the Irish PSI licence (CC BY 4.0).",
+            "source_url": "https://assets.gov.ie/static/documents/national-ai-strategy-refresh-2024.pdf",
+            "checksum": "cb13bd4abc00518bf7bddb6c24688ceb2771eeb8927dd38df4a9818a58bc2d03",
+            "version": 1,
+            "state": "published",
+            "private": false,
+            "access_level": "open",
+            "content_type": "application/pdf",
+            "file_size": 1567779,
+            "passage_count": 65,
+            "academic": null,
+            "original": null,
+            "authorNames": [
+              "Government of Ireland"
+            ],
+            "subjectNames": [
+              "Digital Strategy",
+              "Artificial Intelligence",
+              "AI Governance"
+            ]
+          },
+          "score": 10.312776498756104,
+          "passages": [
+            {
+              "passageId": 1358,
+              "chunkIndex": 8,
+              "section": null,
+              "pageNumber": 5,
+              "quote": "AI Strategy takes account of the significant\ndevelopments in AI technology and regulation since the original Strategy was published\nin 2021.\nIt builds on the solid foundations in place, continuing to emphasise the importance of\ntrustworthy, person-centred AI development and use, while positioning Ireland as a\nleader in seizing AI's economic and societal benefits. It aims to balance innovation with\nproportionate regulation and trust-building measures.\nHighlighted Strategic Actions in this refresh include:\n• Ensuring Ireland is a leader in the effective implementation of the EU AI Act,\nincluding through constructive participation in the EU AI Board and its\nworking groups and rolling out AI standards and certification,\n• Commissioning a landmark study on the potential impacts of AI (including\ngenerative AI) and other advanced technologies on key sectors of the Irish\neconomy,\n• Developing a national campaign to raise awareness among SMEs of the\nbenefits of AI adoption and the supports available,\n• Establishing an AI regulatory sandbox to foster innovation in AI,\n• Creating a National AI Research Nexus with a unified identity,\n• Continuing to develop high calibre AI talent through",
+              "quoteSha256": "77b45d630ea697d0bf764a6ab05b0a7c786cdebe6d82ca03dfeae3e710b3e127",
+              "score": 10.312776498756104
+            },
+            {
+              "passageId": 1374,
+              "chunkIndex": 24,
+              "section": null,
+              "pageNumber": 13,
+              "quote": "Update to Ireland’s National AI Strategy\nAI – Here for Good Refresh 2024\n\n——\n13\nStandards and Certification\nThe National Standards Authority of Ireland (NSAI) is actively involved in the\ndevelopment of EU-wide standards for AI, which will be implemented in parallel with the\nAI Act.  Developers and deployers of AI systems will be required to comply with these\nstandards under the Act, which will provide reassurance to businesses acquiring AI\nsystems.\nThe field of AI is highly dynamic, and its regulation continues to present new and novel\nchallenges. We will continuously review and revise governance structures, in light of\ndevelopments and experience.\n\nStrategic Actions\n• 2A: Ensure Ireland is a leader in the effective implementation of the EU AI Act,\nincluding through constructive participation in the EU AI Board and its working\ngroups.  (DETE, other Departments, Competent Authorities, as appropriate)\n\n• 2B: Develop a campaign to raise SME and MNC awareness of the implications of\nthe AI Act, and AI standards regime, for them. (DETE, Enterprise Ireland, IDA)\n\n• 2C: Implement the National Standards Authority of Ireland Roadmap for AI\nStandards and Assurance. (DETE, NSAI, Enterprise",
+              "quoteSha256": "d9d8c98f871220636da6d008b8e0c3262abc9940b6102be376ba32b7c8b1b066",
+              "score": 10.17902439219917
+            }
+          ]
+        },
+        {
+          "document": {
+            "id": 41,
+            "title": "Guidelines for the Responsible Use of AI in the Public Service",
+            "description": "Guidelines setting out principles for trustworthy and responsible use of AI in the public service.",
+            "collection_id": 12,
+            "author_ids": [
+              8
+            ],
+            "subject_ids": [
+              13,
+              15
+            ],
+            "publication_date": "2025-01-01T00:00:00+00:00",
+            "license": "CC BY 4.0 (Irish PSI licence)",
+            "licence": {
+              "label": "CC BY 4.0 (Irish PSI licence)",
+              "licence_id": "CC-BY-4.0",
+              "name": "Creative Commons Attribution 4.0 International",
+              "url": "https://creativecommons.org/licenses/by/4.0/",
+              "spdx": "CC-BY-4.0",
+              "redistributable": true,
+              "reason": "resolved"
+            },
+            "is_synthetic": false,
+            "synthetic_attestation": null,
+            "attribution": "Government of Ireland",
+            "provenance": "Published by Government of Ireland on gov.ie; original PDF downloaded from https://assets.gov.ie/static/documents/09fe3ad4/Guidelines_for_the_Responsible_Use_of_AI_in_the_Public_Service_20250918.pdf on 2026-12-10. Re-used under the Irish PSI licence (CC BY 4.0).",
+            "source_url": "https://assets.gov.ie/static/documents/09fe3ad4/Guidelines_for_the_Responsible_Use_of_AI_in_the_Public_Service_20250918.pdf",
+            "checksum": "c064ed658f89714c73d27db5c473ad257af2395312e421d841e971ff24f8fc82",
+            "version": 1,
+            "state": "published",
+            "private": false,
+            "access_level": "open",
+            "content_type": "application/pdf",
+            "file_size": 5441419,
+            "passage_count": 211,
+            "academic": null,
+            "original": null,
+            "authorNames": [
+              "Government of Ireland"
+            ],
+            "subjectNames": [
+              "Artificial Intelligence",
+              "AI Governance"
+            ]
+          },
+          "score": 10.423719061794447,
+          "passages": [
+            {
+              "passageId": 1169,
+              "chunkIndex": 30,
+              "section": null,
+              "pageNumber": 15,
+              "quote": "2.4.1.\t‘Providers’\t & \t ‘Deployers’\t of\tAI\nUnderstanding\tthe \tdiff erence \tbe tween \tan \tAI \tP rovider\tand \tan \tAI \tD eployer\tis \tcrucial \tbecause \tunder\tthe\nEU\tAI \tA ct \teach \thas \tdistinct \tr esponsibilities \tand \tc ompliance \tprinciples \ttha t \ta ffect \tho w\tAI \tis \tde veloped,\nused, and regulated. This is also relevant to how these Guidelines apply. It is important to note that\nthese two roles are not the only two outlined in the AI Act, but they are the most common for public\nservice projects.\n2.4.1.1\tAI \t Providers:\nThese\tar e \tde fined \tin \tthe \tEU \tAI \tA ct \t(R egulation \t(EU) \t2024/1689) \tas \t“a natural or legal person, public\nauthority,\tag ency\tor\to ther\tbody\ttha t \tde velops \tan \tAI \ts ystem \tor\ta \tg eneral-purpose \tAI \tmodel \tor\ttha t\nhas\tan \tAI \ts ystem \tor\ta \tg eneral-purpose \tAI \tmodel \tde veloped \tand \tplac es \tit \ton \tthe \tmark et \tor\tputs \tthe \tAI\nsystem\tinto\tservice\tunder\t its \t own \t name \t or\t trademark, \twhe ther\t for\t payment \t or\t free \t of\t charge”\t[6].\n2.4.1.2\tAI \t Deployers\nThese\tar e \tde fined \tin \tthe \tEU \tAI \tA ct \tas \t“a natural or legal person, public authority, agency or other body\nusing an AI system under its authority except where the AI system",
+              "quoteSha256": "1ada0c31c10182a3023f095bdc64df0f947d54d4c2c51369c98a246036ceb2d0",
+              "score": 9.819749809883774
+            },
+            {
+              "passageId": 1211,
+              "chunkIndex": 72,
+              "section": null,
+              "pageNumber": 32,
+              "quote": "4.4.1\tOverview\nWe\tar e \tc ommitted \tt o \tbeing \ttr ansparent \tand \tup front \twith \tend-user s \ton \tthe \tAI \ts ystems \tbeing \tused. \tT his\nincludes\tno tifying \tend-user s \twhen \tthe y\tar e \tin teracting \twith \tan \tAI \ts ystem \t( e.g. \ta \tcha tbot) \tor\twher e \tan\noutput\thas \tbeen \tg enerated \tb y\tan \tAI \ts ystem. \tW e \tar e \tc ommitted \tt o \te xplaining \tk ey\taspects \to f\tthe \tAI\nsystem\tin \tt erms \ttha t \tthe \tend-user s \tunder stand. \tW e \twill \tmain tain \thigh \tstandar ds \to f\tdocumen tation.\nThis\twill \tensur e \tin formed \to versight, \tf acilitate \tauditability\tand \tc orrective \taction \tshould \tsome thing \tg o\nwrong.\nAccording\tt o \tthe \tE uropean \tC ommission, \t“the \tda ta, \ts ystem \tand \tAI \tbusiness \tmodels \tshould \tbe\ntransparent.\tT raceability\tmechanisms \tcan \thelp \tachie ving \tthis. \tM oreover, \tAI \ts ystems \tand \ttheir\tdecisions\nshould be explained in a manner adapted to the stakeholder concerned. Humans need to be aware\nthat\tthe y \tar e \tin teracting \twith \tan \tAI \ts ystem \tand \tmust \tbe \tin formed \to f\tthe \ts ystem’s \tcapabilities \tand\nlimitations”\t[15].\n4.4.2\tW hat \t this \t principle \t means \t for\t us \t in \t the \t Irish \t Public \t Service\nThe\tbelow\t guidance \t has \t been",
+              "quoteSha256": "329781ee3026ca9834ec3ea855881a92a20b622adbc15d80c92ab09d0847ff68",
+              "score": 15.727937988674066
+            }
+          ]
+        }
+      ],
+      "limitations": [
+        "Indexed passages are copied from the original workspace; their recorded ranking scores are historical, not recomputed.",
+        "Additional PDF page excerpts and analyst notes are in the research extension. New excerpts do not claim corpus passage identifiers.",
+        "This is a document-based research seed, not a current legal determination or an independent evaluation set."
+      ]
+    },
+    "research": {
+      "schema": "ipa.workspace-research-extension.v1",
+      "status": "draft",
+      "objective": "How does Ireland plan to coordinate AI regulation, enforcement and innovation?",
+      "evidence": [
+        {
+          "id": "IRL-G1",
+          "documentId": 35,
+          "documentVersion": 1,
+          "sourceChecksum": "69f09d2ec7f56fd708a05c14e6b8e8295c4682008695eaf83858ce1093ba107e",
+          "sourceUrl": "https://assets.gov.ie/static/documents/5e511b3a/National_Digital_and_AI_Strategy_2030.pdf",
+          "pageNumber": 35,
+          "printedPageNumber": 35,
+          "locatorType": "pdf-page",
+          "passageId": null,
+          "quotation": "In 2025 Government announced it will establish\nthe AI Office of Ireland, which will act as a\nfocal point for responsible and compliant AI\ninnovation and deployment in Ireland.",
+          "quoteSha256": "a5cb1d528f517719787813f3b4607631829f5e889968ea8e3964cec238b3203d",
+          "theme": "Governance",
+          "annotation": "The document describes an announced office; this is not proof of its subsequent establishment.",
+          "verification": "verified-against-attached-pdf-text",
+          "attribution": "Government of Ireland",
+          "license": "CC BY 4.0 (Irish PSI licence)"
+        },
+        {
+          "id": "IRL-G2",
+          "documentId": 35,
+          "documentVersion": 1,
+          "sourceChecksum": "69f09d2ec7f56fd708a05c14e6b8e8295c4682008695eaf83858ce1093ba107e",
+          "sourceUrl": "https://assets.gov.ie/static/documents/5e511b3a/National_Digital_and_AI_Strategy_2030.pdf",
+          "pageNumber": 35,
+          "printedPageNumber": 35,
+          "locatorType": "pdf-page",
+          "passageId": null,
+          "quotation": "The Office will have several key functions. It\nwill support the regulatory system in ensuring\nthe effective implementation of the EU AI Act,\nit will champion AI as a strategic technology\nand demonstrate Ireland’s commitment to\nharnessing AI for economic and societal benefit.\nIt will provide clarity and regulatory certainty for\nenterprises and individuals.",
+          "quoteSha256": "61b7b8a1301a348fc926814d9de6c48db517dad8f3fd4b688e653a0ff78ae225",
+          "theme": "Governance",
+          "annotation": "The office is described as supporting implementation and regulatory certainty.",
+          "verification": "verified-against-attached-pdf-text",
+          "attribution": "Government of Ireland",
+          "license": "CC BY 4.0 (Irish PSI licence)"
+        },
+        {
+          "id": "IRL-G3",
+          "documentId": 35,
+          "documentVersion": 1,
+          "sourceChecksum": "69f09d2ec7f56fd708a05c14e6b8e8295c4682008695eaf83858ce1093ba107e",
+          "sourceUrl": "https://assets.gov.ie/static/documents/5e511b3a/National_Digital_and_AI_Strategy_2030.pdf",
+          "pageNumber": 35,
+          "printedPageNumber": 35,
+          "locatorType": "pdf-page",
+          "passageId": null,
+          "quotation": "Through the\nhosting of an AI regulatory sandbox, it will\nwork with regulators and deployers to create\nan environment where AI technologies can\nbe safely developed, tested, and deployed\nat scale.",
+          "quoteSha256": "3eae4a2393a71cac3874cd8587ef248dccb7391cd37bf4406d4edfaab0efee9f",
+          "theme": "Regulatory experimentation",
+          "annotation": "The strategy envisages supervised experimentation with regulators and deployers.",
+          "verification": "verified-against-attached-pdf-text",
+          "attribution": "Government of Ireland",
+          "license": "CC BY 4.0 (Irish PSI licence)"
+        },
+        {
+          "id": "IRL-G4",
+          "documentId": 35,
+          "documentVersion": 1,
+          "sourceChecksum": "69f09d2ec7f56fd708a05c14e6b8e8295c4682008695eaf83858ce1093ba107e",
+          "sourceUrl": "https://assets.gov.ie/static/documents/5e511b3a/National_Digital_and_AI_Strategy_2030.pdf",
+          "pageNumber": 57,
+          "printedPageNumber": 57,
+          "locatorType": "pdf-page",
+          "passageId": null,
+          "quotation": "A\nsectoral model of enforcement for the EU AI Act,\nwith the AI Office of Ireland at the centre, will\nprovide the regulatory and legal certainty needed\nto develop, deploy, and use AI technologies with\nconfidence.",
+          "quoteSha256": "c6b27adde5420372193fa5b4384e745c3f0ad867f233b744b26e57f9b4779984",
+          "theme": "Governance",
+          "annotation": "Distinguish central coordination from the enforcement responsibilities of individual sectoral authorities.",
+          "verification": "verified-against-attached-pdf-text",
+          "attribution": "Government of Ireland",
+          "license": "CC BY 4.0 (Irish PSI licence)"
+        },
+        {
+          "id": "IRL-G5",
+          "documentId": 35,
+          "documentVersion": 1,
+          "sourceChecksum": "69f09d2ec7f56fd708a05c14e6b8e8295c4682008695eaf83858ce1093ba107e",
+          "sourceUrl": "https://assets.gov.ie/static/documents/5e511b3a/National_Digital_and_AI_Strategy_2030.pdf",
+          "pageNumber": 57,
+          "printedPageNumber": 57,
+          "locatorType": "pdf-page",
+          "passageId": null,
+          "quotation": "We will provide clear and accessible guidance to\nsupport compliance with the AI Act, as well as a\n‘dashboard view’ of the responsibilities assigned\nto competent authorities designated under the AI\nAct.",
+          "quoteSha256": "c192647729b49b563e8cd9862abff0569a9be9728db0ba2f3e64d5c4eca9b636",
+          "theme": "Regulatory transparency",
+          "annotation": "The proposed dashboard could be a useful future source for researching the allocation of responsibilities.",
+          "verification": "verified-against-attached-pdf-text",
+          "attribution": "Government of Ireland",
+          "license": "CC BY 4.0 (Irish PSI licence)"
+        },
+        {
+          "id": "IRL-G6",
+          "documentId": 35,
+          "documentVersion": 1,
+          "sourceChecksum": "69f09d2ec7f56fd708a05c14e6b8e8295c4682008695eaf83858ce1093ba107e",
+          "sourceUrl": "https://assets.gov.ie/static/documents/5e511b3a/National_Digital_and_AI_Strategy_2030.pdf",
+          "pageNumber": 59,
+          "printedPageNumber": 59,
+          "locatorType": "pdf-page",
+          "passageId": null,
+          "quotation": "58. Establish the AI Office of Ireland as the central co-\nordinating body for the AI Act",
+          "quoteSha256": "c1d19d79a6658d7a915981757d20be3a026d62321dcd7e5146ccad5f0040c850",
+          "theme": "Implementation tracking",
+          "annotation": "Deliverable 58 identifies central coordination. Check the original table for its associated August 2026 target; completion is unverified.",
+          "verification": "verified-against-attached-pdf-text",
+          "attribution": "Government of Ireland",
+          "license": "CC BY 4.0 (Irish PSI licence)"
+        }
+      ],
+      "workingFindings": [
+        {
+          "text": "The 2030 strategy envisages a centrally coordinating AI Office alongside sectoral enforcement, rather than a single authority enforcing every AI rule.",
+          "evidenceIds": [
+            "IRL-G1",
+            "IRL-G2",
+            "IRL-G4",
+            "IRL-G6"
+          ]
+        },
+        {
+          "text": "The strategy connects regulatory certainty with supervised innovation and accessible compliance guidance.",
+          "evidenceIds": [
+            "IRL-G3",
+            "IRL-G5"
+          ]
+        }
+      ],
+      "researchQuestions": [
+        "Which competent authorities are formally designated, and how are their responsibilities divided?",
+        "What is the current implementation status of deliverable 58?",
+        "How could researchers measure whether the sandbox improves compliance and innovation?"
+      ],
+      "documentOutline": [
+        "Policy context and chronology",
+        "Central coordination and sectoral enforcement",
+        "Regulatory experimentation",
+        "Implementation status and evidence gaps",
+        "Implications for public-sector research"
+      ],
+      "sourceNotes": [
+        "Source document checksum matches the attached original PDF.",
+        "PDF excerpts preserve raw extracted text and SHA-256; verify page visually as needed. Source passages without confirmed corpus IDs remain page-located.",
+        "Working findings are interpretations, not original quotes; current implementation and legal status require separate research."
+      ]
+    }
+  },
+  {
+    "id": "research-ireland-child-inclusion-seed",
+    "title": "How could Ireland develop an evidence-based digital inclusion and AI literacy strategy for children?",
+    "createdAt": "2026-12-18T23:40:00Z",
+    "brief": {
+      "question": "How could Ireland develop an evidence-based digital inclusion and AI literacy strategy for children?",
+      "mode": "extractive",
+      "status": "answered",
+      "generatedAt": "2026-12-18T23:40:00Z",
+      "groups": [
+        {
+          "document": {
+            "id": 35,
+            "title": "Digital Ireland: National Digital and AI Strategy 2030",
+            "description": "National digital and AI strategy setting out Ireland's approach to digital adoption, AI and public service delivery to 2030.",
+            "collection_id": 11,
+            "author_ids": [
+              8
+            ],
+            "subject_ids": [
+              4,
+              10,
+              13
+            ],
+            "publication_date": null,
+            "license": "CC BY 4.0 (Irish PSI licence)",
+            "licence": {
+              "label": "CC BY 4.0 (Irish PSI licence)",
+              "licence_id": "CC-BY-4.0",
+              "name": "Creative Commons Attribution 4.0 International",
+              "url": "https://creativecommons.org/licenses/by/4.0/",
+              "spdx": "CC-BY-4.0",
+              "redistributable": true,
+              "reason": "resolved"
+            },
+            "is_synthetic": false,
+            "synthetic_attestation": null,
+            "attribution": "Government of Ireland",
+            "provenance": "Published by Government of Ireland on gov.ie; original PDF downloaded from https://assets.gov.ie/static/documents/5e511b3a/National_Digital_and_AI_Strategy_2030.pdf on 2026-12-10. Re-used under the Irish PSI licence (CC BY 4.0).",
+            "source_url": "https://assets.gov.ie/static/documents/5e511b3a/National_Digital_and_AI_Strategy_2030.pdf",
+            "checksum": "69f09d2ec7f56fd708a05c14e6b8e8295c4682008695eaf83858ce1093ba107e",
+            "version": 1,
+            "state": "published",
+            "private": false,
+            "access_level": "open",
+            "content_type": "application/pdf",
+            "file_size": 18700392,
+            "passage_count": 249,
+            "academic": null,
+            "original": null,
+            "authorNames": [
+              "Government of Ireland"
+            ],
+            "subjectNames": [
+              "Digital Government",
+              "Digital Strategy",
+              "Artificial Intelligence"
+            ]
+          },
+          "score": 14.202978777790877,
+          "passages": [
+            {
+              "passageId": 522,
+              "chunkIndex": 208,
+              "section": null,
+              "pageNumber": 72,
+              "quote": "• Enhance awareness of the skilling, upskilling and\nreskilling opportunities available, for employers\nand individuals, including free AI Regulation and\nEthics training opportunities, working with the\nNational Skills Council and stakeholders.\n• Facilitate the establishment of a Working Group,\nworking with stakeholders, to encourage the\ndevelopment of skills initiatives, as part of the\nGovernment’s commitment to Ireland as a Centre\nof Regulatory Excellence.\n• Leverage funding opportunities available\nunder Horizon Europe and the Digital Europe\nProgramme and their successor, the European\nCompetitiveness Fund. This includes the\nNational Cyber Security Centre which,\nthrough its role as the National Cyber Security\nCoordination and Development Centre (NCC-\nIE) will encourage and support applicants for\nupcoming calls relating to AI and cyber security.\niii. Digital transformation of\nthe tertiary education sector\nDigital technologies, including AI, are transforming\nthe subject matter of education, as well as the\nexperience of learners and educators. To ensure\nthe continuous adaptation of the tertiary sector to\nchanging technology needs, we will:\n• Oversee the continued digital",
+              "quoteSha256": "9af480b36bc8dd804700e0411916a656318f8c64fb2a6b9870ac9eeb06331cca",
+              "score": 14.202978777790877
+            }
+          ]
+        },
+        {
+          "document": {
+            "id": 41,
+            "title": "Guidelines for the Responsible Use of AI in the Public Service",
+            "description": "Guidelines setting out principles for trustworthy and responsible use of AI in the public service.",
+            "collection_id": 12,
+            "author_ids": [
+              8
+            ],
+            "subject_ids": [
+              13,
+              15
+            ],
+            "publication_date": "2025-01-01T00:00:00+00:00",
+            "license": "CC BY 4.0 (Irish PSI licence)",
+            "licence": {
+              "label": "CC BY 4.0 (Irish PSI licence)",
+              "licence_id": "CC-BY-4.0",
+              "name": "Creative Commons Attribution 4.0 International",
+              "url": "https://creativecommons.org/licenses/by/4.0/",
+              "spdx": "CC-BY-4.0",
+              "redistributable": true,
+              "reason": "resolved"
+            },
+            "is_synthetic": false,
+            "synthetic_attestation": null,
+            "attribution": "Government of Ireland",
+            "provenance": "Published by Government of Ireland on gov.ie; original PDF downloaded from https://assets.gov.ie/static/documents/09fe3ad4/Guidelines_for_the_Responsible_Use_of_AI_in_the_Public_Service_20250918.pdf on 2026-12-10. Re-used under the Irish PSI licence (CC BY 4.0).",
+            "source_url": "https://assets.gov.ie/static/documents/09fe3ad4/Guidelines_for_the_Responsible_Use_of_AI_in_the_Public_Service_20250918.pdf",
+            "checksum": "c064ed658f89714c73d27db5c473ad257af2395312e421d841e971ff24f8fc82",
+            "version": 1,
+            "state": "published",
+            "private": false,
+            "access_level": "open",
+            "content_type": "application/pdf",
+            "file_size": 5441419,
+            "passage_count": 211,
+            "academic": null,
+            "original": null,
+            "authorNames": [
+              "Government of Ireland"
+            ],
+            "subjectNames": [
+              "Artificial Intelligence",
+              "AI Governance"
+            ]
+          },
+          "score": 15.727937988674066,
+          "passages": [
+            {
+              "passageId": 1211,
+              "chunkIndex": 72,
+              "section": null,
+              "pageNumber": 32,
+              "quote": "4.4.1\tOverview\nWe\tar e \tc ommitted \tt o \tbeing \ttr ansparent \tand \tup front \twith \tend-user s \ton \tthe \tAI \ts ystems \tbeing \tused. \tT his\nincludes\tno tifying \tend-user s \twhen \tthe y\tar e \tin teracting \twith \tan \tAI \ts ystem \t( e.g. \ta \tcha tbot) \tor\twher e \tan\noutput\thas \tbeen \tg enerated \tb y\tan \tAI \ts ystem. \tW e \tar e \tc ommitted \tt o \te xplaining \tk ey\taspects \to f\tthe \tAI\nsystem\tin \tt erms \ttha t \tthe \tend-user s \tunder stand. \tW e \twill \tmain tain \thigh \tstandar ds \to f\tdocumen tation.\nThis\twill \tensur e \tin formed \to versight, \tf acilitate \tauditability\tand \tc orrective \taction \tshould \tsome thing \tg o\nwrong.\nAccording\tt o \tthe \tE uropean \tC ommission, \t“the \tda ta, \ts ystem \tand \tAI \tbusiness \tmodels \tshould \tbe\ntransparent.\tT raceability\tmechanisms \tcan \thelp \tachie ving \tthis. \tM oreover, \tAI \ts ystems \tand \ttheir\tdecisions\nshould be explained in a manner adapted to the stakeholder concerned. Humans need to be aware\nthat\tthe y \tar e \tin teracting \twith \tan \tAI \ts ystem \tand \tmust \tbe \tin formed \to f\tthe \ts ystem’s \tcapabilities \tand\nlimitations”\t[15].\n4.4.2\tW hat \t this \t principle \t means \t for\t us \t in \t the \t Irish \t Public \t Service\nThe\tbelow\t guidance \t has \t been",
+              "quoteSha256": "329781ee3026ca9834ec3ea855881a92a20b622adbc15d80c92ab09d0847ff68",
+              "score": 15.727937988674066
+            },
+            {
+              "passageId": 1221,
+              "chunkIndex": 82,
+              "section": null,
+              "pageNumber": 36,
+              "quote": "ider\tthe \tpo tential\nnegative\timpac ts \ton \tpeople ’s \tph ysical \tand \tmen tal \thealth. \tO ngoing \tmonit oring \twill \tbe \tneeded \tt o \tensur e\nthese\ts ystems \tdo \tno t \tnega tively\timpact \tuser s. \tF urthermore, \tthe \tpublic \tservic e \tpla ys \ta \tcrucial \tr ole \tin\nmaintaining\tpublic\ttrust\tin \t institutions \tand \t supporting \tdemocr acy. \tA ny\tAI \t system \t that \t runs \t the \t risk \t of\nnegatively\t impacting \t the \t democratic \t process \t should \t not \t be \t deployed.\n4.6\tSocietal\tand\tEnvironmental\tW ell-being\n● AI used as a means of good:  This principle puts a focus on the broader impact of AI systems.\nWe\tshould \talw ays \tw ork \tt o \tensur e \ttha t \tAI \tc ontributes \tpositiv ely\tt o \tsocie ty, \toutw eighing \tan y\npotential\tnegative\teffects\tit\tmay\t have.\n4.6.3\tBenefits\tof\t this \t Principle\nGuidelines for the Responsible Use of AI in the Public Service\n34",
+              "quoteSha256": "6db7a9e51ea3a7ee86ad283aaf9a67b14b2359843349561c01c82a30685a14a5",
+              "score": 10.711478539457099
+            }
+          ]
+        },
+        {
+          "document": {
+            "id": 42,
+            "title": "National AI Strategy Refresh 2024",
+            "description": "Refresh of Ireland's national AI strategy, including responsible AI adoption in public services.",
+            "collection_id": 12,
+            "author_ids": [
+              8
+            ],
+            "subject_ids": [
+              10,
+              13,
+              15
+            ],
+            "publication_date": "2024-01-01T00:00:00+00:00",
+            "license": "CC BY 4.0 (Irish PSI licence)",
+            "licence": {
+              "label": "CC BY 4.0 (Irish PSI licence)",
+              "licence_id": "CC-BY-4.0",
+              "name": "Creative Commons Attribution 4.0 International",
+              "url": "https://creativecommons.org/licenses/by/4.0/",
+              "spdx": "CC-BY-4.0",
+              "redistributable": true,
+              "reason": "resolved"
+            },
+            "is_synthetic": false,
+            "synthetic_attestation": null,
+            "attribution": "Government of Ireland",
+            "provenance": "Published by Government of Ireland on gov.ie; original PDF downloaded from https://assets.gov.ie/static/documents/national-ai-strategy-refresh-2024.pdf on 2026-12-10. Re-used under the Irish PSI licence (CC BY 4.0).",
+            "source_url": "https://assets.gov.ie/static/documents/national-ai-strategy-refresh-2024.pdf",
+            "checksum": "cb13bd4abc00518bf7bddb6c24688ceb2771eeb8927dd38df4a9818a58bc2d03",
+            "version": 1,
+            "state": "published",
+            "private": false,
+            "access_level": "open",
+            "content_type": "application/pdf",
+            "file_size": 1567779,
+            "passage_count": 65,
+            "academic": null,
+            "original": null,
+            "authorNames": [
+              "Government of Ireland"
+            ],
+            "subjectNames": [
+              "Digital Strategy",
+              "Artificial Intelligence",
+              "AI Governance"
+            ]
+          },
+          "score": 10.312776498756104,
+          "passages": [
+            {
+              "passageId": 1357,
+              "chunkIndex": 7,
+              "section": null,
+              "pageNumber": 5,
+              "quote": "Update to Ireland’s National AI Strategy\nAI – Here for Good Refresh 2024\n\n——\n5\nExecutive Summary\nIreland's first National Artificial Intelligence (AI) Strategy, 'AI – Here for Good' was\nlaunched in July 2021. The National AI Strategy serves as a roadmap for how Ireland\ncan leverage the potential of AI for unlocking productivity, for addressing societal\nchallenges, and for delivering public services. It envisions a future for Ireland as an\ninternational leader in using AI to the benefit of business, public services, and - most\nimportantly - for people, through a people-centred, ethical approach to AI development,\nadoption and use.\nThe strategy set out a whole of Government approach to putting the necessary enablers\nin place to underpin AI adoption in enterprise and public services, including a supportive\ninnovation ecosystem, a secure data and connectivity infrastructure, and policies to\nensure that the workforce is prepared for the impact of AI.\nThis refresh of Ireland’s National AI Strategy takes account of the significant\ndevelopments in AI technology and regulation since the original Strategy was published\nin 2021.\nIt builds on the solid foundations in place, continuing to",
+              "quoteSha256": "d89addd34ca56004292c2f97bb542d0de04054bef9952eb3980e9ebe9db1e3d1",
+              "score": 9.913341565715713
+            }
+          ]
+        }
+      ],
+      "limitations": [
+        "Indexed passages are copied from the original workspace; their recorded ranking scores are historical, not recomputed.",
+        "Additional PDF page excerpts and analyst notes are in the research extension. New excerpts do not claim corpus passage identifiers.",
+        "This is a document-based research seed, not a current legal determination or an independent evaluation set."
+      ]
+    },
+    "research": {
+      "schema": "ipa.workspace-research-extension.v1",
+      "status": "draft",
+      "objective": "How could Ireland develop an evidence-based digital inclusion and AI literacy strategy for children?",
+      "evidence": [
+        {
+          "id": "IRL-C1",
+          "documentId": 35,
+          "documentVersion": 1,
+          "sourceChecksum": "69f09d2ec7f56fd708a05c14e6b8e8295c4682008695eaf83858ce1093ba107e",
+          "sourceUrl": "https://assets.gov.ie/static/documents/5e511b3a/National_Digital_and_AI_Strategy_2030.pdf",
+          "pageNumber": 20,
+          "printedPageNumber": 20,
+          "locatorType": "pdf-page",
+          "passageId": null,
+          "quotation": "Implement our literacy strategies which will\nenable people of all ages, and those who are\nmarginalised or under-represented, to engage\nmeaningfully in our digital society;",
+          "quoteSha256": "e926a192da3f5ef137f0223ac5585098b9398c98120e83477a2ae6dfd0bef8db",
+          "theme": "Inclusion",
+          "annotation": "An all-ages commitment creates a broad policy basis, not evidence that every group has been served.",
+          "verification": "verified-against-attached-pdf-text",
+          "attribution": "Government of Ireland",
+          "license": "CC BY 4.0 (Irish PSI licence)"
+        },
+        {
+          "id": "IRL-C2",
+          "documentId": 35,
+          "documentVersion": 1,
+          "sourceChecksum": "69f09d2ec7f56fd708a05c14e6b8e8295c4682008695eaf83858ce1093ba107e",
+          "sourceUrl": "https://assets.gov.ie/static/documents/5e511b3a/National_Digital_and_AI_Strategy_2030.pdf",
+          "pageNumber": 58,
+          "printedPageNumber": 58,
+          "locatorType": "pdf-page",
+          "passageId": null,
+          "quotation": "A recent example of cross-agency\ncooperation is the Cooperation Agreement and\nJoint Statement between Coimisiún na Meán and\nthe Data Protection Commission on advancing\nthe safety of children and protection of their\npersonal data online.",
+          "quoteSha256": "c7f826bfb23631d397fbb1248a9c8e878b1e096d361b0b1a07eedcf5184cebe7",
+          "theme": "Children and governance",
+          "annotation": "Example of the overlap between online safety and privacy responsibilities.",
+          "verification": "verified-against-attached-pdf-text",
+          "attribution": "Government of Ireland",
+          "license": "CC BY 4.0 (Irish PSI licence)"
+        },
+        {
+          "id": "IRL-C3",
+          "documentId": 35,
+          "documentVersion": 1,
+          "sourceChecksum": "69f09d2ec7f56fd708a05c14e6b8e8295c4682008695eaf83858ce1093ba107e",
+          "sourceUrl": "https://assets.gov.ie/static/documents/5e511b3a/National_Digital_and_AI_Strategy_2030.pdf",
+          "pageNumber": 67,
+          "printedPageNumber": 67,
+          "locatorType": "pdf-page",
+          "passageId": null,
+          "quotation": "74. Develop a national network of Digital Citizenship\nChampions to support and implement online safety and\ndigital citizenship education in primary schools",
+          "quoteSha256": "05765238a08418a2fbeab48c415d7b56e808b10e90bf309767579dd9f240d0bf",
+          "theme": "Children and education",
+          "annotation": "Action 74 proposes a national champions network. Verify implementation and reach separately.",
+          "verification": "verified-against-attached-pdf-text",
+          "attribution": "Government of Ireland",
+          "license": "CC BY 4.0 (Irish PSI licence)"
+        },
+        {
+          "id": "IRL-C4",
+          "documentId": 35,
+          "documentVersion": 1,
+          "sourceChecksum": "69f09d2ec7f56fd708a05c14e6b8e8295c4682008695eaf83858ce1093ba107e",
+          "sourceUrl": "https://assets.gov.ie/static/documents/5e511b3a/National_Digital_and_AI_Strategy_2030.pdf",
+          "pageNumber": 67,
+          "printedPageNumber": 67,
+          "locatorType": "pdf-page",
+          "passageId": null,
+          "quotation": "75. Support robust age verification across the European\nUnion and through Ireland’s Government Digital Wallet,\nimplement an age verification tool, protecting users’ rights\nincluding privacy, and enhancing online safety",
+          "quoteSha256": "e7a077ee82b617a48a2b28c9317b716ee926a780828e3c3264363659f37f3ec2",
+          "theme": "Children and online safety",
+          "annotation": "Action 75 combines online safety with privacy protection; examine safeguards and unintended consequences.",
+          "verification": "verified-against-attached-pdf-text",
+          "attribution": "Government of Ireland",
+          "license": "CC BY 4.0 (Irish PSI licence)"
+        },
+        {
+          "id": "IRL-C5",
+          "documentId": 35,
+          "documentVersion": 1,
+          "sourceChecksum": "69f09d2ec7f56fd708a05c14e6b8e8295c4682008695eaf83858ce1093ba107e",
+          "sourceUrl": "https://assets.gov.ie/static/documents/5e511b3a/National_Digital_and_AI_Strategy_2030.pdf",
+          "pageNumber": 67,
+          "printedPageNumber": 67,
+          "locatorType": "pdf-page",
+          "passageId": null,
+          "quotation": "76. Work actively with like-minded Member States to explore\noptions to introduce age restrictions on the use of social\nmedia concentrating, in particular, on those under sixteen\nyears of age",
+          "quoteSha256": "b902a936f8123f1b5ca72eac046ff26d81f561843d802747fc1331688fed0083",
+          "theme": "Children and online safety",
+          "annotation": "Action 76 explores options; it does not itself impose a restriction.",
+          "verification": "verified-against-attached-pdf-text",
+          "attribution": "Government of Ireland",
+          "license": "CC BY 4.0 (Irish PSI licence)"
+        },
+        {
+          "id": "IRL-C6",
+          "documentId": 35,
+          "documentVersion": 1,
+          "sourceChecksum": "69f09d2ec7f56fd708a05c14e6b8e8295c4682008695eaf83858ce1093ba107e",
+          "sourceUrl": "https://assets.gov.ie/static/documents/5e511b3a/National_Digital_and_AI_Strategy_2030.pdf",
+          "pageNumber": 67,
+          "printedPageNumber": 67,
+          "locatorType": "pdf-page",
+          "passageId": null,
+          "quotation": "77. Align educational and professional learning supports\nwith national online safety and regulatory frameworks,\nand update our resources for schools on online safety,\ncybersecurity, digital citizenship and AI",
+          "quoteSha256": "cc5871c51947687a9890a67a37d176b62e44f9368c5e2ea174da03271bbcdf62",
+          "theme": "Children and education",
+          "annotation": "Action 77 links online safety, education and AI learning resources.",
+          "verification": "verified-against-attached-pdf-text",
+          "attribution": "Government of Ireland",
+          "license": "CC BY 4.0 (Irish PSI licence)"
+        },
+        {
+          "id": "IRL-C7",
+          "documentId": 35,
+          "documentVersion": 1,
+          "sourceChecksum": "69f09d2ec7f56fd708a05c14e6b8e8295c4682008695eaf83858ce1093ba107e",
+          "sourceUrl": "https://assets.gov.ie/static/documents/5e511b3a/National_Digital_and_AI_Strategy_2030.pdf",
+          "pageNumber": 72,
+          "printedPageNumber": 72,
+          "locatorType": "pdf-page",
+          "passageId": null,
+          "quotation": "Foundational digital skills and digital literacy skills are\nthe baseline essentials to engage fully and safely in\na digital society, to navigate related changes, as well\nas for understanding how AI works, interpreting its\noutputs critically, and using it responsibly.",
+          "quoteSha256": "456aaa98caee8aab6ab5cbcfd2e5af30182a6a096a777944f56d4d4b197297ee",
+          "theme": "AI literacy",
+          "annotation": "The strategy explicitly links digital literacy to critical understanding of AI outputs.",
+          "verification": "verified-against-attached-pdf-text",
+          "attribution": "Government of Ireland",
+          "license": "CC BY 4.0 (Irish PSI licence)"
+        },
+        {
+          "id": "IRL-C8",
+          "documentId": 35,
+          "documentVersion": 1,
+          "sourceChecksum": "69f09d2ec7f56fd708a05c14e6b8e8295c4682008695eaf83858ce1093ba107e",
+          "sourceUrl": "https://assets.gov.ie/static/documents/5e511b3a/National_Digital_and_AI_Strategy_2030.pdf",
+          "pageNumber": 72,
+          "printedPageNumber": 72,
+          "locatorType": "pdf-page",
+          "passageId": null,
+          "quotation": "We will ensure an inclusive approach, including from\na rural and regional perspective, and recognise the\ncentral role of public libraries to promoting digital\naccess and inclusion. Public Libraries serve as vital\ncommunity hubs that offer free access to technology,\nextensive online resources, and essential digital\nskills training.",
+          "quoteSha256": "06d06e5a7ada5f737d81d9e39c40319aaeca9795bec31fc40ec03342f80f5114",
+          "theme": "Libraries and inclusion",
+          "annotation": "Libraries are described as community access and training hubs; assess their accessibility for young people.",
+          "verification": "verified-against-attached-pdf-text",
+          "attribution": "Government of Ireland",
+          "license": "CC BY 4.0 (Irish PSI licence)"
+        }
+      ],
+      "workingFindings": [
+        {
+          "text": "The strategy already contains child-specific online safety and education proposals. A new research project should build on these rather than assume that children are omitted.",
+          "evidenceIds": [
+            "IRL-C2",
+            "IRL-C3",
+            "IRL-C4",
+            "IRL-C5",
+            "IRL-C6"
+          ]
+        },
+        {
+          "text": "All-ages digital inclusion, AI literacy, and public library access offer potential mechanisms to examine for child-specific delivery. Transferability and outcomes require further evidence.",
+          "evidenceIds": [
+            "IRL-C1",
+            "IRL-C7",
+            "IRL-C8"
+          ]
+        }
+      ],
+      "researchQuestions": [
+        "Which existing commitments specifically address school-age children?",
+        "How can public libraries and schools complement one another in digital and AI literacy?",
+        "What privacy, accessibility and safeguarding requirements would a child-focused programme have?",
+        "What measures would distinguish access, literacy, wellbeing and actual outcomes?",
+        "Which populations or educational stages are not covered by the available evidence?"
+      ],
+      "documentOutline": [
+        "Existing national policy commitments",
+        "Child-specific education and online safety",
+        "Transferable inclusion mechanisms",
+        "Research gaps and safeguarding",
+        "Proposed evaluation framework and next evidence collection"
+      ],
+      "sourceNotes": [
+        "Source document checksum matches the attached original PDF.",
+        "PDF excerpts preserve raw extracted text and SHA-256; verify page visually as needed. Source passages without confirmed corpus IDs remain page-located.",
+        "Working findings are interpretations, not original quotes; current implementation and legal status require separate research."
+      ]
+    }
+  }
+]

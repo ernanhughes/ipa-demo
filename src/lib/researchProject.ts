@@ -381,7 +381,9 @@ export async function verifyClipping(
     if (!passage) {
       return { id: clipping.id, state: "missing", detail: "The saved passage is no longer indexed; the quotation is preserved." };
     }
-    if (passage.text !== clipping.quote) {
+    if (passage.document_id !== document.id ||
+        (clipping.source.page_number != null && clipping.source.page_number !== passage.page_number) ||
+        (passage.text !== clipping.quote && !(clipping.provenance.method === "workspace" && clipping.quote && passage.text.includes(clipping.quote)))) {
       return { id: clipping.id, state: "changed", detail: "The indexed passage differs from the saved quotation; the saved quotation is preserved." };
     }
     return { id: clipping.id, state: "intact", detail: "The quotation still matches its recorded source." };

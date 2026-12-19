@@ -96,7 +96,7 @@ if (process.platform === "win32") {
 
 // Independent validation of the actual archive, not the source directory.
 const extract = path.join(releaseRoot, ".validate", name);
-fs.rmSync(path.join(releaseRoot, ".validate"), { recursive: true, force: true });
+fs.rmSync(extract, { recursive: true, force: true });
 
 fs.mkdirSync(extract, { recursive: true });
 if (process.platform === "win32") {

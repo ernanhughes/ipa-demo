@@ -1,3 +1,7 @@
+import fixtureUrl from "../research/ipa-workspace-research-upgraded.json?url";
+import { Portable } from "./Portable";
+import { corpus,compile,transfer } from "./lib/transfer";
+import {loadProjects,saveProjects} from "./lib/researchProject";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Link,
@@ -5,6 +9,7 @@ import {
   Route,
   Routes,
   useParams,
+  useNavigate,
   useSearchParams,
 } from "react-router-dom";
 import {
@@ -36,8 +41,7 @@ import { briefToJson, briefToMarkdown, buildExtractiveBrief } from "./lib/resear
 import {
   addEntry,
   loadWorkspace,
-  removeEntry,
-  type WorkspaceEntry,
+
 } from "./lib/workspace";
 import {
   clearAll,
@@ -764,41 +768,17 @@ function ResearchPage({ library }: { library: LibraryState }) {
   );
 }
 
-function WorkspacePage() {
-  const [entries, setEntries] = useState<WorkspaceEntry[]>(() => loadWorkspace());
-  const [open, setOpen] = useState<string | null>(null);
-  return (
-    <>
-      <h1>Research workspace</h1>
-      <p className="muted">Saved locally in this browser. Nothing is uploaded.</p>
-      {!entries.length && <p>No saved briefs yet. Save one from the Research page.</p>}
-      {entries.map((entry) => (
-        <div key={entry.id} className="card">
-          <div className="row">
-            <strong style={{ flex: 1 }}>{entry.title}</strong>
-            <span className="muted">{entry.createdAt.slice(0, 10)}</span>
-            <button className="ghost" onClick={() => setOpen(open === entry.id ? null : entry.id)}>
-              {open === entry.id ? "Hide" : "View"}
-            </button>
-            <button className="ghost" onClick={() => download(`${entry.id}.json`, briefToJson(entry.brief), "application/json")}>
-              JSON
-            </button>
-            <button className="ghost" onClick={() => setEntries(removeEntry(entries, entry.id))}>
-              Remove
-            </button>
-          </div>
-          {open === entry.id && (
-            <pre className="export">{briefToMarkdown(entry.brief)}</pre>
-          )}
-        </div>
-      ))}
-      {entries.length > 0 && (
-        <button className="ghost" onClick={() => download("workspace.json", JSON.stringify(entries, null, 2), "application/json")}>
-          Export entire workspace
-        </button>
-      )}
-    </>
-  );
+function WorkspacePage({library}:{library:LibraryState}) {
+ const navigate=useNavigate();
+ const resolve=useMemo(()=>corpus(library.documents,library.passages),[library]);
+ return <><h1>Research workspace</h1>
+ <a href={fixtureUrl} download="ipa-workspace-research-upgraded.json">Download the Ireland digital and AI policy workspace</a>
+ <Portable storageKey="ipa.demo.workspace.v1" resolve={resolve} compile={compile} transfer={async(e,rows)=>{
+ const p=transfer(e,rows);
+ const projects=loadProjects();
+ if(projects.length>=50||!saveProjects([p,...projects]))throw Error("Project storage full. Export and clear space first.");
+ navigate("/projects/"+p.id);
+ }}/></>;
 }
 
 function CapabilitiesPage({ library }: { library: LibraryState }) {
@@ -1131,7 +1111,7 @@ export function App() {
         <Route path="/research" element={<ResearchPage library={library} />} />
         <Route path="/projects" element={<ProjectsPage />} />
         <Route path="/projects/:id" element={<ProjectPage />} />
-        <Route path="/workspace" element={<WorkspacePage />} />
+        <Route path="/workspace" element={<WorkspacePage library={library} />} />
         <Route path="/history" element={<HistoryPage />} />
         <Route path="/institutions" element={<InstitutionsPage library={library} />} />
         <Route path="/capabilities" element={<CapabilitiesPage library={library} />} />

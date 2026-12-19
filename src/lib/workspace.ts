@@ -13,9 +13,10 @@ const KEY = "ipa.demo.workspace.v1";
 
 export function loadWorkspace(storage: Storage = localStorage): WorkspaceEntry[] {
   try {
-    const raw = storage.getItem(KEY);
+    const raw = storage.getItem(storage.getItem(KEY+".active")||KEY);
     if (!raw) return [];
-    const parsed = JSON.parse(raw);
+    const stored = JSON.parse(raw);
+    const parsed=stored?.schema==="ipa.workspace.v1"?stored.entries:stored;
     if (!Array.isArray(parsed)) return [];
     return parsed.filter(
       (entry): entry is WorkspaceEntry =>
@@ -28,7 +29,9 @@ export function loadWorkspace(storage: Storage = localStorage): WorkspaceEntry[]
 
 export function saveWorkspace(entries: WorkspaceEntry[], storage: Storage = localStorage): void {
   try {
-    storage?.setItem(KEY, JSON.stringify(entries));
+    const key=storage.getItem(KEY+".active")||KEY;
+    const stored=JSON.parse(storage.getItem(key)||"[]");
+    storage.setItem(key,JSON.stringify(Array.isArray(stored)?entries:{...stored,entries}));
   } catch {
     // Storage may be unavailable (private mode, quota, embedded contexts).
   }

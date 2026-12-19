@@ -1,3 +1,6 @@
 # Compiled bundle files are checksummed byte-for-byte in manifest.json.
 # Never let git rewrite their line endings.
 public/bundle/** -text
+
+# Preserve the source fixture digests across checkouts.
+research/*.json -text
