@@ -1,12 +1,16 @@
 /**
- * Browser-managed AI adapter with explicit capability detection and lifecycle.
+ * Browser-managed AI adapter with automatic capability detection and lifecycle.
  *
  * Uses the documented Chrome Prompt API (`LanguageModel`) when the browser
- * provides it. Experimental flags are never required: when the API is absent
- * the application reports unsupported and keeps working extractively.
+ * provides it. Availability is detected from the browser API, never from a
+ * user-agent string. The adapter never downloads a model silently: a download is
+ * initiated only by an explicit user action when the browser reports that a
+ * download is required. When the API is absent the application reports
+ * unsupported and keeps working without generative AI.
  */
 
 export type BrowserAIState =
+  | "available"
   | "unsupported"
   | "unavailable"
   | "downloadable"
@@ -17,24 +21,49 @@ export type BrowserAIState =
   | "cancelled"
   | "failed";
 
+export type AiStatus =
+  | "AI available"
+  | "AI setup required"
+  | "Preparing AI"
+  | "AI ready"
+  | "AI unavailable";
+
 export interface BrowserAICapability {
   supported: boolean;
   state: BrowserAIState;
   detail: string;
   mechanism: "browser_managed_prompt_api" | "none";
   userAgent: string;
+  rawAvailability?: string;
 }
 
+/**
+ * The same language and modality options are passed to `availability()` and
+ * `create()`, as required by the Prompt API documentation.
+ */
+export const BROWSER_AI_MODEL_OPTIONS = {
+  expectedInputs: [{ type: "text", languages: ["en"] }],
+  expectedOutputs: [{ type: "text", languages: ["en"] }],
+} as const;
+
 interface LanguageModelSessionLike {
-  promptStreaming?: (input: string) => ReadableStream<string>;
-  prompt?: (input: string) => Promise<string>;
+  promptStreaming?: (
+    input: string,
+    options?: Record<string, unknown>,
+  ) => ReadableStream<string>;
+  prompt?: (
+    input: string,
+    options?: Record<string, unknown>,
+  ) => Promise<string>;
   destroy?: () => void;
 }
 
 interface LanguageModelLike {
-  availability?: () => Promise<string>;
+  availability?: (options?: Record<string, unknown>) => Promise<string>;
   capabilities?: () => Promise<Record<string, unknown>>;
-  create?: (options?: Record<string, unknown>) => Promise<LanguageModelSessionLike>;
+  create?: (
+    options?: Record<string, unknown>,
+  ) => Promise<LanguageModelSessionLike>;
 }
 
 function languageModel(): LanguageModelLike | undefined {
@@ -45,41 +74,65 @@ function languageModel(): LanguageModelLike | undefined {
   return global.LanguageModel ?? global.ai?.languageModel;
 }
 
+export function statusForCapability(capability: BrowserAICapability): AiStatus {
+  switch (capability.state) {
+    case "available":
+      return "AI available";
+    case "downloadable":
+      return "AI setup required";
+    case "downloading":
+    case "loading":
+      return "Preparing AI";
+    default:
+      return "AI unavailable";
+  }
+}
+
 export async function detectBrowserAI(): Promise<BrowserAICapability> {
   const userAgent = navigator.userAgent;
   const api = languageModel();
-  if (!api) {
+  if (!api?.availability || !api.create) {
     return {
       supported: false,
       state: "unsupported",
       detail:
-        "This browser does not expose a browser-managed language model API. Extractive research remains available.",
+        "This browser does not offer built-in AI assistance. The research tools remain available.",
       mechanism: "none",
       userAgent,
+      rawAvailability: "unsupported",
     };
   }
+
   let availability = "unknown";
   try {
-    availability = (await api.availability?.()) ?? "unknown";
-  } catch (error) {
-    availability = `error: ${String(error).slice(0, 120)}`;
+    availability = await api.availability(BROWSER_AI_MODEL_OPTIONS);
+  } catch {
+    availability = "failed";
   }
+
   const mapped: BrowserAIState =
     availability === "available"
-      ? "ready"
+      ? "available"
       : availability === "downloadable"
         ? "downloadable"
         : availability === "downloading"
           ? "downloading"
-          : availability === "unavailable"
-            ? "unavailable"
+          : availability === "failed"
+            ? "failed"
             : "unavailable";
+
   return {
     supported: true,
     state: mapped,
-    detail: `Browser-managed language model reported availability: ${availability}.`,
+    detail:
+      mapped === "failed"
+        ? "The browser could not report whether built-in AI is available."
+        : mapped === "unavailable"
+          ? "Built-in AI is not available on this browser or device."
+          : "This browser supports built-in AI assistance.",
     mechanism: "browser_managed_prompt_api",
     userAgent,
+    rawAvailability: availability,
   };
 }
 
@@ -123,6 +176,12 @@ export function classifyRuntimeOutput(
       };
     }
   }
+  if (prompt.trim() && lowered.includes(prompt.trim().toLowerCase())) {
+    return {
+      qualification: "stub_or_echo_detected",
+      reason: "prompt repeated verbatim",
+    };
+  }
   const promptTokens = prompt
     .toLowerCase()
     .split(/\s+/)
@@ -131,7 +190,8 @@ export function classifyRuntimeOutput(
   const overlap =
     promptTokens.length === 0
       ? 0
-      : promptTokens.filter((token) => outputTokens.has(token)).length / promptTokens.length;
+      : promptTokens.filter((token) => outputTokens.has(token)).length /
+        promptTokens.length;
   if (promptTokens.length >= 5 && overlap > 0.8) {
     return {
       qualification: "stub_or_echo_detected",
@@ -154,16 +214,33 @@ export interface BrowserAISession {
 export async function createBrowserAISession(
   systemPrompt: string,
   onState?: (state: BrowserAIState, detail: string) => void,
+  progress?: (fraction: number) => void,
+  signal?: AbortSignal,
 ): Promise<BrowserAISession> {
   const api = languageModel();
-  if (!api || !api.create) {
-    throw new Error("browser-managed language model is not available");
+  if (!api?.create) {
+    throw new Error("Built-in AI is not available in this browser.");
   }
-  onState?.("loading", "Creating a browser-managed session (explicit user action).");
+  onState?.("loading", "Your browser is preparing the assistant.");
   const session = await api.create({
+    ...BROWSER_AI_MODEL_OPTIONS,
+    signal,
+    monitor(m: EventTarget) {
+      if (!m || typeof m.addEventListener !== "function") return;
+      m.addEventListener("downloadprogress", (event) => {
+        const loaded = (event as ProgressEvent).loaded;
+        if (Number.isFinite(loaded) && loaded >= 0 && loaded <= 1) {
+          progress?.(Math.min(1, Math.max(0, loaded)));
+        }
+      });
+    },
     initialPrompts: [{ role: "system", content: systemPrompt }],
   });
-  onState?.("ready", "Session created.");
+  if (!session?.prompt && !session?.promptStreaming) {
+    session?.destroy?.();
+    throw new Error("The browser did not provide a way to generate a response.");
+  }
+  onState?.("ready", "The assistant is ready.");
   return {
     session,
     mechanism: "browser_managed_prompt_api",
@@ -176,31 +253,50 @@ export async function runBrowserPrompt(
   prompt: string,
   onToken: (token: string) => void,
   onState?: (state: BrowserAIState, detail: string) => void,
+  signal?: AbortSignal,
 ): Promise<string> {
-  onState?.("running", "Streaming from the browser-managed model.");
+  onState?.("running", "Asking the assistant.");
   try {
     if (session.session.promptStreaming) {
-      const stream = session.session.promptStreaming(prompt);
+      const stream = session.session.promptStreaming(
+        prompt,
+        signal ? { signal } : undefined,
+      );
       const reader = stream.getReader();
       let output = "";
       for (;;) {
         const { done, value } = await reader.read();
         if (done) break;
-        output += value;
-        onToken(value);
+        if (!value) continue;
+        // Some implementations stream deltas; earlier Chromium builds streamed
+        // cumulative text. Handle both without duplicating the visible output.
+        if (output && value.startsWith(output)) {
+          const delta = value.slice(output.length);
+          output = value;
+          if (delta) onToken(delta);
+        } else {
+          output += value;
+          onToken(value);
+        }
       }
-      onState?.("ready", "Completed.");
+      onState?.("ready", "Response received.");
       return output;
     }
     if (session.session.prompt) {
-      const output = await session.session.prompt(prompt);
+      const output = await session.session.prompt(
+        prompt,
+        signal ? { signal } : undefined,
+      );
       onToken(output);
-      onState?.("ready", "Completed.");
+      onState?.("ready", "Response received.");
       return output;
     }
-    throw new Error("session exposes neither prompt nor promptStreaming");
+    throw new Error("The browser did not provide a way to generate a response.");
   } catch (error) {
-    onState?.("failed", `Browser-managed execution failed: ${String(error).slice(0, 200)}`);
+    onState?.(
+      "failed",
+      `The assistant could not finish the response: ${String(error).slice(0, 200)}`,
+    );
     throw error;
   }
 }

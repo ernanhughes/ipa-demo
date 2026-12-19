@@ -13,16 +13,19 @@ Target length: 3–4 minutes. Record only actual application interaction.
 | 4 | IPA Demo home | Open under `/demos/ipa-library/` | "The compiled edition: a static site with no backend." |
 | 5 | Library | Filter by collection and title | "Browsing and filtering run entirely in the browser." |
 | 6 | Search (keyword) | Search "open data" | "Keyword ranking over every indexed passage." |
-| 7 | Search (semantic) | Enable semantic search, wait for the model, search | "The browser downloads a small embedding model once, then ranks by meaning." |
+| 7 | Search (intelligent) | Open Search, wait for intelligent search to prepare, compare semantic | "The browser downloads a small embedding model once, then ranks by meaning." |
 | 8 | Search (hybrid) | Toggle hybrid | "Hybrid retrieval fuses both rankings by reciprocal rank." |
-| 9 | Research | Ask "What are the objectives of open data?" | "Extractive research returns verbatim, cited evidence." |
-| 10 | Research | Export Markdown and JSON | "Results leave as portable evidence." |
+| 9 | Research | Ask "What are the objectives of open data?" | "Cited research returns verbatim evidence." |
+| 10 | Research | Choose **Create research brief** and export Markdown and JSON | "Results leave as portable evidence." |
 | 11 | Document | Open a document, inspect passages | "Every passage carries a stable id and quote hash." |
-| 12 | Capabilities | Show the capability panel | "The application states exactly what the browser supports. Browser AI is optional and never simulated." |
-| 13 | Workspace | Show a saved brief | "The workspace persists locally." |
-| 14 | AI Bus (if published) | Open the product page | "Distributed through our ordinary static website." |
+| 12 | Workspace | Import the Ireland example, open the children's brief | "A researcher can continue from verified evidence." |
+| 13 | IPA Research Assistant | Show activation or unavailable state and Help Centre | "The assistant explains activation, download progress and alternatives in plain language." |
+| 14 | Workspace | Show research context and external AI handoff | "Nothing is sent to an external AI until the researcher chooses to paste it." |
+| 15 | AI Bus (if published) | Open the product page | "Distributed through our ordinary static website." |
 
 Do not show browser AI generation unless it actually executes in the browser
 used for recording. In the qualification browser it did not: the Prompt API was
-exposed and reported *downloadable*, but the executed output stated that the
-on-device model was unavailable and the text was echoed.
+exposed and reported *downloadable* (Playwright Chromium) or *unavailable*
+(installed Chrome), and the earlier Chromium runtime echoed its input with an
+explicit no-model message. The interface shows activation or unavailable
+guidance and never presents an echo as an answer.

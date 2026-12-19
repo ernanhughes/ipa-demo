@@ -55,13 +55,11 @@ import {
   setEnabled as setMemoryEnabled,
   type MemoryState,
 } from "./lib/researchMemory";
+import { Assistant, AssistantHelp } from "./Assistant";
 import {
-  createBrowserAISession,
   detectBrowserAI,
-  runBrowserPrompt,
-  type BrowserAICapability,
-  type BrowserAISession,
-  type BrowserAIState,
+  statusForCapability,
+  type AiStatus,
 } from "./lib/browserAI";
 
 interface LibraryState {
@@ -212,7 +210,7 @@ function SourceLink({ document, page }: { document: BundleDocument; page?: numbe
   return <span>Original not available in this edition - the extracted passage is shown above.</span>;
 }
 
-function Layout({ children }: { children: React.ReactNode }) {
+function Layout({ children, status }: { children: React.ReactNode; status: AiStatus }) {
   const links = [
     ["/", "Overview"],
     ["/library", "Library"],
@@ -222,7 +220,7 @@ function Layout({ children }: { children: React.ReactNode }) {
     ["/workspace", "Workspace"],
     ["/history", "History"],
     ["/institutions", "Institutions"],
-    ["/capabilities", "Capabilities"],
+    ["/assistant", "Research Assistant"],
     ["/about", "About"],
     ["/help", "Help"],
   ];
@@ -240,6 +238,13 @@ function Layout({ children }: { children: React.ReactNode }) {
             </NavLink>
           ))}
         </nav>
+        <Link
+          className="ai-indicator"
+          to="/assistant"
+          aria-label={`IPA Research Assistant: ${status}`}
+        >
+          {status}
+        </Link>
       </header>
       <main>{children}</main>
       <footer className="site">
@@ -268,7 +273,7 @@ function Overview({ library }: { library: LibraryState }) {
         </div>
         <div className="card">
           <h2>Search</h2>
-          <p className="muted">Keyword ranking over every passage, grouped by document.</p>
+          <p className="muted">Find passages by keyword or meaning. Hybrid search combines both.</p>
           <Link to="/search">Search →</Link>
         </div>
         <div className="card">
@@ -280,18 +285,23 @@ function Overview({ library }: { library: LibraryState }) {
           <h2>Research Projects</h2>
           <p className="muted">
             Keep sources, evidence, themes, questions and a draft research document together.
-            Unlike a quick research brief, a project persists in this browser.
+            Open a source and choose Save to project to collect evidence.
           </p>
           <Link to="/projects">Open research projects →</Link>
         </div>
         <div className="card">
           <h2>Workspace</h2>
-          <p className="muted">Saved briefs with Markdown and JSON export, stored locally.</p>
+          <p className="muted">Import the example on Irish AI policy, check sources and continue your research.</p>
           <Link to="/workspace">Open workspace →</Link>
+        </div>
+        <div className="card">
+          <h2>IPA Research Assistant</h2>
+          <p>Ask about evidence in a saved brief on supported devices.</p>
+          <Link to="/assistant">Open assistant →</Link>
         </div>
       </div>
       <div className="card">
-        <h2>Bundle identity</h2>
+        <details><summary>Library edition details</summary>
         <dl className="kv">
           <dt>Schema</dt><dd>{manifest.schema}</dd>
           <dt>Bundle version</dt><dd>{manifest.bundle_version}</dd>
@@ -299,7 +309,7 @@ function Overview({ library }: { library: LibraryState }) {
           <dt>Compiled at</dt><dd>{manifest.compiled_at}</dd>
           <dt>Corpus fingerprint</dt><dd><code>{manifest.corpus_fingerprint}</code></dd>
           <dt>Embedding model</dt><dd>{manifest.embeddings.model} ({manifest.embeddings.dimension} dims, {manifest.embeddings.dtype})</dd>
-        </dl>
+        </dl></details>
       </div>
     </>
   );
@@ -496,12 +506,12 @@ function SearchPage({ library }: { library: LibraryState }) {
   };
 
   const aiStatus = semanticReady
-    ? "AI search ready"
+    ? "Intelligent search ready"
     : aiFailed
-      ? "AI search unavailable - keyword search remains available"
+      ? "Intelligent search unavailable - keyword search remains available"
       : embedderStatus.state === "loading" && embedderStatus.progress?.progress != null
-        ? `Downloading search model… ${Math.round((embedderStatus.progress.progress ?? 0) * 100)}%`
-        : "Preparing AI search…";
+        ? `Preparing intelligent search… ${Math.round((embedderStatus.progress.progress ?? 0) * 100)}%`
+        : "Preparing intelligent search…";
 
   // Eligible institutional population: filters are applied to the candidate
   // set before ranking, never after an unbounded top-k.
@@ -585,8 +595,8 @@ function SearchPage({ library }: { library: LibraryState }) {
         <button className="btn" type="submit">Search</button>
       </form>
       <div className="card">
-        <div className="row" role="group" aria-label="Retrieval mode">
-          <span className="muted">Retrieval mode</span>
+        <div className="row" role="group" aria-label="Search mode">
+          <span className="muted">Search mode</span>
           {([
             ["hybrid", "Hybrid"],
             ["keyword", "Keyword"],
@@ -619,30 +629,35 @@ function SearchPage({ library }: { library: LibraryState }) {
         <p className="muted">Search queries are processed privately in your browser.</p>
         {!semanticReady && !aiFailed && embedderStatus.state === "loading" && (
           <p className="muted" aria-live="polite">
-            {embedderStatus.detail}
-            {embedderStatus.progress?.file
-              ? ` · ${embedderStatus.progress.file} ${Math.round((embedderStatus.progress.progress ?? 0) * 100)}%`
-              : ""}
+            Preparing intelligent search on this device.
           </p>
         )}
         {!semanticReady && !aiFailed && (
           <p className="notice amber">
-            Keyword results are shown while AI search prepares. The model is downloaded once and
-            cached by your browser.
+            Keyword results are shown while intelligent search prepares. The search
+            model is downloaded once and cached by your browser.
           </p>
         )}
         {aiFailed && (
           <p className="notice amber">
-            AI search unavailable - keyword search remains available.
+            Intelligent search unavailable - keyword search remains available.
           </p>
         )}
         {semanticReady && (
-          <p className="muted">
-            {embedderStatus.model} · exact cosine search over {library.manifest.embeddings.count} compiled passage vectors
+          <details><summary>Search details</summary><p className="muted">
+            {embedderStatus.model} · matches queries to related passages using stored meaning representations
             {semanticLatency !== null ? ` · last query ${semanticLatency} ms` : ""}
+          </p></details>
+        )}
+        {semanticError && (
+          <p className="notice red">
+            Intelligent search could not start on this device. Keyword search remains available.
+            <details>
+              <summary>Technical details</summary>
+              <code>{semanticError}</code>
+            </details>
           </p>
         )}
-        {semanticError && <p className="notice red">{semanticError}</p>}
       </div>
       {query && (
         <>
@@ -661,7 +676,7 @@ function SearchPage({ library }: { library: LibraryState }) {
                 )}
               </blockquote>
               <div className="muted">
-                Best passage score {hit.bestPassage.score.toFixed(3)} · {hit.passages.length} matching passages
+                Best match {hit.bestPassage.score.toFixed(3)} · {hit.passages.length} matching passages
               </div>
               <div className="muted">
                 <SourceLink document={hit.document} page={hit.bestPassage.passage.page_number} />
@@ -702,7 +717,7 @@ function ResearchPage({ library }: { library: LibraryState }) {
           onChange={(event) => setQuestion(event.target.value)}
         />
         <div className="row" style={{ marginTop: "0.5rem" }}>
-          <button className="btn" disabled={!question.trim()} onClick={run}>Run extractive research</button>
+          <button className="btn" disabled={!question.trim()} onClick={run}>Create research brief</button>
           {brief && (
             <>
               <button
@@ -727,8 +742,10 @@ function ResearchPage({ library }: { library: LibraryState }) {
       {brief && (
         <div className="card">
           <div className="row">
-            <span className={`badge ${brief.status === "answered" ? "green" : "amber"}`}>{brief.status}</span>
-            <span className="badge gray">{brief.mode}</span>
+            <span className={`badge ${brief.status === "answered" ? "green" : "amber"}`}>
+              {brief.status === "answered" ? "Evidence found" : "Insufficient evidence"}
+            </span>
+            <span className="badge gray">Quoted evidence</span>
             <span className="muted">{brief.groups.length} documents · {brief.groups.reduce((total, group) => total + group.passages.length, 0)} passages</span>
           </div>
           {brief.groups.map((group) => (
@@ -772,6 +789,7 @@ function WorkspacePage({library}:{library:LibraryState}) {
  const navigate=useNavigate();
  const resolve=useMemo(()=>corpus(library.documents,library.passages),[library]);
  return <><h1>Research workspace</h1>
+ <p>New here? Download the example, select <strong>Import workspace</strong> and review the four briefs before saving a new copy. Open a brief to ask about its evidence.</p>
  <a href={fixtureUrl} download="ipa-workspace-research-upgraded.json">Download the Ireland digital and AI policy workspace</a>
  <Portable storageKey="ipa.demo.workspace.v1" resolve={resolve} compile={compile} transfer={async(e,rows)=>{
  const p=transfer(e,rows);
@@ -779,95 +797,6 @@ function WorkspacePage({library}:{library:LibraryState}) {
  if(projects.length>=50||!saveProjects([p,...projects]))throw Error("Project storage full. Export and clear space first.");
  navigate("/projects/"+p.id);
  }}/></>;
-}
-
-function CapabilitiesPage({ library }: { library: LibraryState }) {
-  const [capability, setCapability] = useState<BrowserAICapability | null>(null);
-  const [session, setSession] = useState<BrowserAISession | null>(null);
-  const [state, setState] = useState<BrowserAIState | null>(null);
-  const [output, setOutput] = useState("");
-  const [prompt, setPrompt] = useState("Summarise what this research library does in one sentence.");
-  const check = async () => setCapability(await detectBrowserAI());
-  useEffect(() => {
-    void check();
-    return () => session?.destroy();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-  return (
-    <>
-      <h1>Capabilities</h1>
-      <div className="card">
-        <h2>Compiled bundle</h2>
-        <p><span className="badge green">supported</span> {library.manifest.capabilities.supported.join(", ")}</p>
-        <p><span className="badge amber">experimental</span> {library.manifest.capabilities.experimental.join(", ")}</p>
-        <p><span className="badge gray">unavailable</span> {library.manifest.capabilities.unavailable_in_this_release.join(", ")}</p>
-        <ul className="muted">
-          {library.manifest.capabilities.notes.map((note) => <li key={note}>{note}</li>)}
-        </ul>
-      </div>
-      <div className="card">
-        <h2>Browser-managed AI</h2>
-        <p className="muted">
-          Detected from the browser's own API. No model is downloaded without an
-          explicit action, and questions are never sent to a cloud inference service.
-        </p>
-        <button className="ghost" onClick={check}>Check capability</button>
-        <button className="ghost" style={{ marginLeft: "0.5rem" }} onClick={() => trace.download("ipa-browser-trace.json", { bundle: library.manifest.bundle_version })}>
-          Download execution trace
-        </button>
-        {capability && (
-          <>
-            <p style={{ marginTop: "0.6rem" }}>
-              <span className={`badge ${capability.supported ? "green" : "gray"}`}>{capability.state}</span>{" "}
-              {capability.detail}
-            </p>
-            <p className="muted">Mechanism: {capability.mechanism}</p>
-            {capability.supported && (
-              <div className="row" style={{ marginTop: "0.5rem" }}>
-                <button
-                  className="btn"
-                  onClick={async () => {
-                    try {
-                      const created = await createBrowserAISession(
-                        "You are a concise assistant for a document library. Answer only from the user's prompt.",
-                        (next, detail) => { setState(next); setOutput((previous) => `${previous}\n${detail}`); },
-                      );
-                      setSession(created);
-                    } catch (error) {
-                      setOutput(String(error));
-                    }
-                  }}
-                >
-                  Create session (explicit)
-                </button>
-                <button
-                  className="ghost"
-                  disabled={!session}
-                  onClick={async () => {
-                    if (!session) return;
-                    setOutput("");
-                    try {
-                      await runBrowserPrompt(session, prompt, (token) => setOutput((previous) => previous + token), setState);
-                    } catch { /* state records the failure */ }
-                  }}
-                >
-                  Run bounded prompt
-                </button>
-                <button className="ghost" disabled={!session} onClick={() => { session?.destroy(); setSession(null); setState(null); }}>
-                  Destroy session
-                </button>
-              </div>
-            )}
-            {capability.supported && (
-              <textarea value={prompt} onChange={(event) => setPrompt(event.target.value)} style={{ marginTop: "0.5rem" }} />
-            )}
-            {state && <p className="muted">State: {state}</p>}
-            {output && <pre className="export">{output}</pre>}
-          </>
-        )}
-      </div>
-    </>
-  );
 }
 
 function AboutPage() {
@@ -903,7 +832,7 @@ function AboutPage() {
 function HelpPage() {
   const items = [
     ["Where is the data?", "The compiled bundle is served as static files next to this application. No database or API is required."],
-    ["Does search use AI?", "Keyword ranking is deterministic. Browser-managed AI is optional and only appears where the browser provides it."],
+    ["Does search use AI?", "Hybrid search combines exact words with related meanings. It works independently of the assistant."],
     ["Is my research uploaded?", "No. Saved briefs live in this browser's local storage."],
     ["How do I export?", "Use Export Markdown or Export JSON on a research brief, or export the whole workspace."],
     ["Why is a document's original missing?", "Originals are distributed only when the release policy includes them; the full application always preserves them."],
@@ -911,7 +840,8 @@ function HelpPage() {
   ];
   return (
     <>
-      <h1>Help</h1>
+      <h1>Help Centre</h1>
+      <div className="card"><h2><Link to="/help/assistant">AI Research Assistant</Link></h2>Set up private assistance, ask about your evidence and find alternatives.</div>
       {items.map(([question, answer]) => (
         <div key={question} className="card">
           <h3>{question}</h3>
@@ -1028,7 +958,7 @@ function HistoryPage() {
             {entry.kind === "passage" && (
               <>
                 <Link to={`/documents/${entry.documentId}`}>{entry.documentTitle}</Link>
-                {" · chunk "}{entry.chunkIndex}
+                {" · passage "}{entry.chunkIndex}
                 {entry.section ? ` · ${entry.section}` : ""}
                 {entry.pageNumber ? ` · page ${entry.pageNumber}` : ""}
               </>
@@ -1051,7 +981,7 @@ function HistoryPage() {
       </div>
       <p className="muted">
         History stays in this browser only. Search queries may be sensitive; nothing is
-        sent to a server or telemetry. Bounded to the most recent entries.
+        sent to a server or telemetry. Only the most recent entries are kept.
       </p>
     </>
   );
@@ -1091,18 +1021,37 @@ function InstitutionsPage({ library }: { library: LibraryState }) {
 }
 export function App() {
   const { library, error, loading } = useLibrary();
+  const [status, setStatus] = useState<AiStatus>("Preparing AI");
+  useEffect(() => {
+    let live = true;
+    void detectBrowserAI().then((capability) => {
+      if (!live) return;
+      setStatus((current) =>
+        current === "Preparing AI" ? statusForCapability(capability) : current,
+      );
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
   if (loading) {
-    return <Layout><p>Loading the compiled library…</p></Layout>;
+    return (
+      <Layout status={status}>
+        <p>Loading the compiled library…</p>
+      </Layout>
+    );
   }
   if (error || !library) {
     return (
-      <Layout>
-        <div className="notice red">{error ?? "The compiled bundle could not be loaded."}</div>
+      <Layout status={status}>
+        <div className="notice red">
+          {error ?? "The compiled library could not be loaded."}
+        </div>
       </Layout>
     );
   }
   return (
-    <Layout>
+    <Layout status={status}>
       <Routes>
         <Route path="/" element={<Overview library={library} />} />
         <Route path="/library" element={<LibraryPage library={library} />} />
@@ -1114,7 +1063,8 @@ export function App() {
         <Route path="/workspace" element={<WorkspacePage library={library} />} />
         <Route path="/history" element={<HistoryPage />} />
         <Route path="/institutions" element={<InstitutionsPage library={library} />} />
-        <Route path="/capabilities" element={<CapabilitiesPage library={library} />} />
+        {["/assistant","/capabilities"].map(path=><Route key={path} path={path} element={<Assistant library={library} onStatus={setStatus}/>} />)}
+        <Route path="/help/assistant" element={<AssistantHelp/>} />
         <Route path="/qualification" element={<QualificationPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/help" element={<HelpPage />} />

@@ -24,7 +24,7 @@ test("compiled application works under a nested static path", async ({ page }) =
   await page
     .getByPlaceholder(/Ask a research question/)
     .fill("What are the objectives of open data?");
-  await page.getByRole("button", { name: "Run extractive research" }).click();
+  await page.getByRole("button", { name: "Create research brief" }).click();
   await expect(page.getByText(/documents ·/)).toBeVisible();
 
   await page.getByRole("link", { name: "Workspace", exact: true }).click();
@@ -126,7 +126,7 @@ test("cited passages link to the original source at the cited page", async ({ pa
   // Research briefs expose the same source action on their citations.
   await page.goto("./#/research");
   await page.locator("textarea").fill("What are Ireland's digital and artificial intelligence ambitions?");
-  await page.getByRole("button", { name: "Run extractive research" }).click();
+  await page.getByRole("button", { name: "Create research brief" }).click();
   await expect(
     page.getByText(/View source|Open original publication|Original not available/).first(),
   ).toBeVisible();

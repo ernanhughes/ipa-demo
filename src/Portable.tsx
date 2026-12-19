@@ -1,3 +1,4 @@
+import {Link} from "react-router-dom";
 import { useEffect, useState } from "react";
 import {
   LIMIT,
@@ -299,6 +300,7 @@ export function Portable({ storageKey, resolve, transfer, compile }: Props) {
             {!preview && (
               <>
                 <div className="tools">
+                  <Link to={"/assistant?brief="+encodeURIComponent(e.id)}>Ask about this brief</Link>
                   <button
                     onClick={() =>
                       setEditing(editing === e.id ? undefined : e.id)
@@ -434,9 +436,9 @@ export function Portable({ storageKey, resolve, transfer, compile }: Props) {
                   </form>
                 )}
                 <p>
-                  Only matched excerpts enter the context. Review your notes
-                  before sharing. Opening ChatGPT sends nothing until you paste
-                  and submit.
+                  Only matched excerpts enter the research context. Review your
+                  notes before sharing. Opening ChatGPT sends nothing until you
+                  paste and submit.
                 </p>
                 <div className="tools">
                   {[

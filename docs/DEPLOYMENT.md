@@ -60,13 +60,21 @@ context.
 
 ## 6. Model acquisition and caching
 
-The embedding model (~33 MB, `Xenova/bge-small-en-v1.5`) is **not** in `dist/`.
-It is downloaded from the Hugging Face CDN only after the visitor clicks
-**Enable semantic search**, then cached by the browser. Keyword search works with
-no download at all. Caching means later use should not need the network, but a
-complete offline run of the published site has not been qualified in this
-release: the offline qualification covered the application bundle and local
-inference, not the model CDN cache.
+The intelligent-search embedding model (~33 MB,
+`Xenova/bge-small-en-v1.5`) is **not** in `dist/`. It is loaded automatically
+when the visitor opens **Search**, downloaded from the Hugging Face CDN on first
+use and cached by the browser. Keyword search works immediately while it
+prepares, with no download required. Caching means later use should not need the
+network, but a complete offline run of the published site has not been
+qualified in this release: the offline qualification covered the application
+bundle and local inference, not the model CDN cache.
+
+Browser-managed generative AI is different: no download starts silently. If the
+browser reports that a model is downloadable, the IPA Research Assistant shows
+one **Enable AI Assistant** button and begins the browser-managed download only
+on that action. Progress appears only when the browser reports it. The Help
+Centre guide is served at `/help/assistant` from the `guide/` assets in the
+build; do not exclude them from the deployed directory.
 
 ## 7. AI Bus / Hugo publication example
 

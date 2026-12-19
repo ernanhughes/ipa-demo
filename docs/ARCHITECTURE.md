@@ -19,16 +19,21 @@ versioned contract `compiled-intelligence.bundle.v1`.
 ```
 src/
   App.tsx              routes and pages (HashRouter for static hosting)
+  Assistant.tsx        IPA Research Assistant activation, conversation, help article
   main.tsx             React entry
   styles.css           IPA colour palette, no UI framework dependency
+  assistant.css        assistant, status indicator and help layout
   lib/
     bundle.ts          bundle reader: manifest, lazy assets, embeddings, validation
     search.ts          tokenisation, BM25 passage ranking, document aggregation, highlights
-    research.ts        extractive brief, Markdown/JSON export
+    research.ts        cited research brief, Markdown/JSON export
     workspace.ts       local workspace persistence
-    browserAI.ts       browser-managed Prompt API adapter with explicit lifecycle
+    browserAI.ts       browser-managed Prompt API adapter with automatic capability detection
+    assistant.ts       research context selection, prompt contract, citation validation
     *.test.ts          Vitest unit tests
+  workers/             browser embedding worker
 public/bundle/         compiled knowledge bundle (from IPA Library export)
+public/guide/          Help Centre product screenshots
 dist/                  deployable static directory (npm run build)
 ```
 
@@ -36,19 +41,20 @@ dist/                  deployable static directory (npm run build)
 
 | Level | Capability | Status in this release |
 |---|---|---|
-| 0 | Compiled application: browse, keyword search, viewer, filters, extractive research, exports | Implemented |
-| 1 | Semantic intelligence with a browser query-embedding model | Not shipped (document embeddings are present; no query embedder) |
-| 2 | Browser-managed generative AI via the Prompt API | Capability-detected adapter; available only if the browser provides it |
+| 0 | Compiled application: browse, keyword search, filters, cited research briefs, workspace/projects, exports | Implemented |
+| 1 | Intelligent search with a browser query-embedding model | Implemented; initialises automatically on Search with keyword fallback |
+| 2 | Browser-managed generative AI via the Prompt API (IPA Research Assistant) | Product activation UX; capability-detected; available only where the browser provides an installed model |
 | 3 | Optional application-managed model | Not implemented |
 | 4 | Agent-accessible tools (WebMCP) | Not implemented |
 
-The application remains useful at Level 0.
+The application remains useful at Level 0 without any model.
 
 ## Intelligence forms
 
 - **Precomputed**: document metadata, passages, embeddings, corpus fingerprint.
 - **Deterministic**: BM25 ranking, filters, grouping, citations, hashes, exports.
-- **Runtime**: browser-managed AI, only with explicit user activation.
+- **Runtime**: intelligent search embeddings; browser-managed AI only where
+  genuinely available, with one-button activation when a download is required.
 
 ## Data flow
 
@@ -61,9 +67,10 @@ The application remains useful at Level 0.
 ## Privacy
 
 All computation happens in the visitor's browser. Saved research stays in
-`localStorage`. Questions are never sent to a cloud inference service by this
-application. The bundle contains only published public documents with explicit
-redistributable licences.
+`localStorage`. Assistant conversations stay in memory and are never sent to a
+cloud inference service by this application. External AI handoff is an explicit
+copy/export action in Workspace. The bundle contains only published public
+documents with explicit redistributable licences.
 
 ## Bundle structure (`compiled-intelligence.bundle.v1`)
 
@@ -86,9 +93,9 @@ Optional originals live in `originals/` only when a release profile includes the
 1. IPA Library queries published, non-private, licensed documents.
 2. The compiler writes a staging bundle, validates it and promotes it atomically.
 3. IPA Demo loads `manifest.json` at startup and lazily fetches documents and passages.
-4. Embeddings (8.9 MB) load only when semantic search is enabled.
+4. Intelligent search loads its embedding model on first use of Search and caches it in the browser; keyword ranking works immediately.
 5. Keyword ranking (BM25) always works; semantic ranking uses exact cosine; hybrid uses RRF.
-6. Research briefs are built extractively, saved to `localStorage`, and exported as Markdown/JSON.
+6. Research briefs are built deterministically, saved to `localStorage`, copied into Research Projects, and exported as Markdown/JSON or research context.
 
 ## Why no server is required
 

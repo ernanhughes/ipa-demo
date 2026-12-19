@@ -1,0 +1,25 @@
+{
+  "recordedAt": "2026-12-19T01:39:11.292Z",
+  "browserVersion": "160.0.8195.19",
+  "apiInfo": {
+    "exposed": "function",
+    "availability": "downloadable",
+    "error": null,
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36"
+  },
+  "uiStatus": "AI setup required",
+  "heading": "Enable your personal research assistant",
+  "enableButtonVisible": true,
+  "questionFormVisible": false,
+  "alternatives": [
+    "Search by keyword or meaning",
+    "Create a cited brief",
+    "Research Projects",
+    "Share research from Workspace"
+  ],
+  "outcome": "activation_required_no_download_initiated",
+  "detail": {
+    "message": "The browser reports that built-in AI requires a model download. Qualification did not start a large unattended download.",
+    "explanation": "The one-click Enable AI Assistant activation path is exercised with simulated API states in assistant.spec.ts."
+  }
+}

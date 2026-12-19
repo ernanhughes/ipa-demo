@@ -182,7 +182,7 @@ test("keyword search survives when the embedding model cannot load", async ({ pa
   await page.route("**cdn-lfs**", (route) => route.abort());
   await page.goto("./#/search?q=open%20data");
   // No manual step: the page initialises AI itself and reports the failure.
-  await expect(page.getByText("AI search unavailable - keyword search remains available").first()).toBeVisible({
+  await expect(page.getByText("Intelligent search unavailable - keyword search remains available").first()).toBeVisible({
     timeout: 180_000,
   });
   // The deterministic keyword result is still there; the failure did not disable it.
@@ -201,13 +201,13 @@ test("hybrid is the default, AI initialises automatically and reload uses the ca
   await expect(page.getByRole("button", { name: "Hybrid", exact: true })).toHaveAttribute("aria-pressed", "true");
   // The customer never enables AI manually.
   await expect(page.getByRole("button", { name: /Enable semantic search/ })).toHaveCount(0);
-  await expect(page.getByText("AI search ready")).toBeVisible({ timeout: 600_000 });
+  await expect(page.getByText("Intelligent search ready")).toBeVisible({ timeout: 600_000 });
   await expect(page.getByText(/passages in \d+ documents/)).toBeVisible();
   const firstLoadRequests = requests.length;
   expect(firstLoadRequests).toBeGreaterThan(0);
 
   await page.reload();
-  await expect(page.getByText("AI search ready")).toBeVisible({ timeout: 120_000 });
+  await expect(page.getByText("Intelligent search ready")).toBeVisible({ timeout: 120_000 });
   const reloadRequests = requests.length - firstLoadRequests;
   console.log(`Model-host requests: first load ${firstLoadRequests}, after reload ${reloadRequests}`);
   // The cached model avoids re-fetching what the first load downloaded.
@@ -218,7 +218,7 @@ test("selecting Semantic triggers model availability and semantic ranking", asyn
   test.setTimeout(900_000);
   await page.goto("./#/search?q=open%20data");
   await page.getByRole("button", { name: "Semantic", exact: true }).click();
-  await expect(page.getByText("AI search ready")).toBeVisible({ timeout: 600_000 });
+  await expect(page.getByText("Intelligent search ready")).toBeVisible({ timeout: 600_000 });
   await expect(page.getByRole("button", { name: "Semantic", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByText(/passages in \d+ documents/)).toBeVisible();
   await page.getByRole("button", { name: "Keyword", exact: true }).click();
@@ -238,44 +238,7 @@ test("keyword results are usable while AI search initialises", async ({ page }) 
   await page.goto("./#/search?q=open%20data");
   // Results are present before the model is ready.
   await expect(page.getByText(/passages in \d+ documents/)).toBeVisible({ timeout: 15_000 });
-  await expect(page.getByText("AI search ready")).toHaveCount(0);
-  await expect(page.getByText("AI search ready")).toBeVisible({ timeout: 600_000 });
+  await expect(page.getByText("Intelligent search ready")).toHaveCount(0);
+  await expect(page.getByText("Intelligent search ready")).toBeVisible({ timeout: 600_000 });
 });
 
-test("browser-managed AI capability is reported honestly", async ({ page }) => {
-  test.setTimeout(300_000);
-  await page.goto("./#/capabilities");
-  await page.getByRole("button", { name: "Check capability" }).click();
-  const state = page.locator(".badge").filter({ hasText: /supported|unsupported|unavailable|available|idle/i }).first();
-  await expect(state).toBeVisible();
-  const reported = (await state.textContent()) ?? "";
-  console.log(`Browser-managed AI capability in the qualification browser: ${reported.trim()}`);
-  const supported = /supported|available/i.test(reported) && !/unsupported|unavailable/i.test(reported);
-  if (!supported) {
-    await expect(page.getByRole("button", { name: "Create session (explicit)" })).toHaveCount(0);
-    return;
-  }
-  // The browser exposes the API: attempt its actual inference path.
-  await page.getByRole("button", { name: "Create session (explicit)" }).click();
-  const runPrompt = page.getByRole("button", { name: "Run bounded prompt" });
-  await expect(runPrompt).toBeVisible({ timeout: 60_000 });
-  await expect(runPrompt).toBeEnabled({ timeout: 120_000 }).catch(() => undefined);
-  const sessionState =
-    (await page.locator("p.muted").filter({ hasText: "State:" }).textContent().catch(() => null)) ?? "unknown";
-  console.log(`Browser-managed AI session state: ${sessionState}`);
-  if (await runPrompt.isEnabled()) {
-    await page.locator("textarea").last().fill("In one sentence, what is this document library?");
-    await runPrompt.click();
-    const output = page.locator("pre.export").first();
-    await expect(output).toBeVisible({ timeout: 180_000 });
-    const text = (await output.textContent()) ?? "";
-    console.log(`Browser-managed AI output: ${text.slice(0, 240)}`);
-    expect(text.trim().length).toBeGreaterThan(0);
-  } else {
-    // API advertised but no runnable session: record the exact limitation
-    // rather than claiming inference happened.
-    const output = (await page.locator("pre.export").first().textContent().catch(() => "")) ?? "";
-    console.log(`Browser-managed AI inference not executed: ${(output || sessionState).slice(0, 240)}`);
-    expect(sessionState).not.toBe("unknown");
-  }
-});

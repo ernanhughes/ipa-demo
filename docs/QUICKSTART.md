@@ -31,12 +31,19 @@ application loads `public/bundle/` at startup.
 ## 3. Try the core workflow
 
 1. Open **Library** and filter documents.
-2. Open **Search**, search for `open data`. Keyword results appear immediately.
-3. Click **Enable semantic search** to download the embedding model (~33 MB,
-   cached afterwards), then switch to `semantic` or `hybrid`.
-4. Open **Research**, ask a question, run extractive research, save it to the
-   workspace and export Markdown or JSON.
-5. Open **Capabilities** to see exactly what this browser supports.
+2. Open **Search**, search for `open data`. Hybrid is the default: keyword
+   results appear immediately while intelligent search prepares the embedding
+   model (~33 MB, cached afterwards) automatically.
+3. Open **Research**, ask a question, choose **Create research brief**, save it
+   to the workspace and export Markdown or JSON.
+4. Open **Workspace**, import the Ireland example workspace, then open the
+   children's brief and choose **Ask about this brief**.
+5. In **IPA Research Assistant**, follow the on-screen status: **AI setup
+   required** shows one **Enable AI Assistant** button; **AI available** lets
+   you ask a question; **AI unavailable** explains the limitation and offers
+   alternatives. **Setup help** opens the Help Centre guide.
+6. Use **Advanced Diagnostics** inside the assistant only for capability,
+   session and short diagnostic prompt checks and troubleshooting reports.
 
 ## 4. Build and serve the production distribution
 
@@ -60,6 +67,7 @@ npm run e2e       # Playwright against the built app on a nested path
 | Symptom | Cause | Fix |
 |---|---|---|
 | "Could not load the compiled bundle" | No `public/bundle/manifest.json` | Regenerate or restore the bundle |
-| Semantic button does not become ready | Network blocked or model download failed | Check the capability panel; keyword search still works |
+| Intelligent search does not become ready | Network blocked or model download failed | Keyword search still works; see Search details |
 | Blank page under a subpath | Assets served with an absolute base | Use the provided build (`base: "./"`) and hash routing |
-| Browser AI says unavailable | No Prompt API or no on-device model | Use extractive research; this is expected |
+| AI setup required | Browser reports the model must be downloaded | Click **Enable AI Assistant** on an unmetered connection |
+| AI unavailable / answer withheld | No built-in AI model or echo response detected | Use the alternative research tools; see `/help/assistant` |

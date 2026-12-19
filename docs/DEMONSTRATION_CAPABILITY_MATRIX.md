@@ -1,26 +1,33 @@
-# Demonstration capability matrix - IPA Demo v0.4.0
+# Demonstration capability matrix - IPA Demo v0.7.0 candidate
 
 Every advertised capability, classified by how it works and whether it is
-available in the delivered static demonstration. "Tested" means executed in
-the extracted release distribution during DELIVERY-01/02 qualification.
+available in the delivered static demonstration. "Simulated API states" means a
+controlled browser `LanguageModel` implementation exercised the UI; "executed"
+means the production code ran in the browser against the compiled bundle.
 
-| Capability | Class | Available | Tested | Evidence / note |
+| Capability | Class | Available | Qualified status | Evidence / note |
 |---|---|---|---|---|
-| Browse documents and collections | Deterministic | Yes | Yes | `e2e/demo.spec.ts` (collections filter, library listing) |
-| Metadata and academic details | Precomputed | Yes | Yes | Document page metadata card |
-| Keyword search | Deterministic | Yes | Yes | Search workflow; 0.750 Recall@10 on the judgment set |
-| Semantic search | **Live AI inference (embedding)** | Yes, after a one-time model download | Yes | Browser worker executed; 384-dim vectors; 0.720 Recall@10 / 0.895 MRR |
-| Hybrid search | Deterministic fusion over live semantic + keyword | Yes | Yes | RRF; 0.735 Recall@10 / 0.895 MRR / 0.732 nDCG@10 |
-| Scholarly record and citation export | Precomputed + deterministic | Yes | Yes | BibTeX download workflow; other formats in the record |
-| Extractive research brief | Deterministic (no language model) | Yes | Yes | Research workflow; evidence groups and limitations |
-| Research workspace and export | Deterministic (local storage) | Yes | Yes | Workspace workflow |
-| Bounded research history | Deterministic (local storage) | Yes | Yes | History page |
-| Institutional discovery and facets | Precomputed | Yes | Yes | Institutions page; search filters |
-| Browser-managed generative AI | **Runtime AI** | API detected, **no on-device model in the qualification browser** | Attempted | Session reached ready; prompt echoed with an explicit "model not available" message. Not claimed. |
-| Original PDF preview / PDF page navigation | Not distributed | No | No | Originals are excluded by default from the compiled edition; qualified in the full application |
-| Deposit, review, accounts, administration, preservation, analytics | Server application only | No | N/A | Demonstrated by the full IPA Library, not the static edition |
+| Browse documents and collections | Deterministic | Yes | Executed | `e2e/demo.spec.ts` |
+| Metadata, academic details and scholarly records | Precomputed | Yes | Executed | Document page; citation download |
+| Keyword search | Deterministic | Yes | Executed | Search workflow |
+| Intelligent search (semantic embeddings) | Live browser AI inference (embedding model) | Yes, automatic on Search with one-time model download | Executed | Worker ran; 0.720 Recall@10 / 0.895 MRR on development queries |
+| Hybrid search | Deterministic fusion over keyword + semantic | Yes, falls back to keyword | Executed | RRF; keyword remains usable during preparation/failure |
+| Cited research brief | Deterministic (no language model) | Yes | Executed | Research page; verbatim evidence groups |
+| IPA Research Assistant activation, status, progress, recovery and alternatives | Product UI around browser-managed AI | Yes | Simulated API states + real state observation | 16 Playwright tests; `e2e/browser-ai-real.spec.ts` |
+| IPA Research Assistant genuine inference | Runtime AI | Only where browser provides an installed on-device model | **Not observed in qualification browser** | Playwright Chromium reported `downloadable`; Chrome 158 headless `unavailable`. No genuine answer claimed. |
+| Echo/stub withholding | Deterministic classifier | Yes | Executed | Retained Chromium echo fixture rejected; assessed in simulated browser test |
+| Citation validation and findings/proposals separation | Deterministic | Yes | Executed | Unit + simulated browser tests |
+| Research workspace import, merge, export and project transfer | Deterministic (browser storage) | Yes | Executed | Portable workspace journeys |
+| Research Projects workbench | Deterministic (browser storage) | Yes | Executed | Project journey |
+| External AI handoff (Workspace copy/export prompt + blank ChatGPT link) | Deterministic export | Yes | Executed | Nothing sent until researcher pastes and submits |
+| IPA Research Assistant Help Centre guide | Static documentation | Yes | Executed | `/help/assistant`, four product screenshots; navigation tested |
+| Original PDF preview / PDF page navigation | Not distributed | No | No | Originals excluded by default; qualified in full application |
+| Deposits, review, accounts, administration, preservation, analytics | Server application only | No | N/A | Full IPA Library application |
 
 Classifications: **Live AI inference** (a model runs in the visitor's browser),
 **Deterministic** (fixed algorithms), **Precomputed** (compiled artefacts), or
 **Runtime AI** (optional device-provided model). The product page states the
 same split and never advertises unavailable functionality.
+
+Compatibility and official browser requirements:
+[BROWSER_AI_COMPATIBILITY_MATRIX.md](BROWSER_AI_COMPATIBILITY_MATRIX.md).

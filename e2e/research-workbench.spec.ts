@@ -20,9 +20,9 @@ test("research workbench journey: discover, clip, organise, compose, export, rec
   await page.goto("./#/documents/35");
   await expect(page.getByRole("heading", { name: /Digital Ireland/ })).toBeVisible();
   await page.getByRole("button", { name: "Find related passages" }).first().click();
-  await expect(page.getByText(/Related by passage embedding similarity/)).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByText(/These passages discuss similar ideas/)).toBeVisible({ timeout: 60_000 });
   await page.getByRole("button", { name: "Find related research" }).click();
-  await expect(page.getByText(/similarity 0\./).first()).toBeVisible({ timeout: 120_000 });
+  await expect(page.getByText(/match 0\./).first()).toBeVisible({ timeout: 120_000 });
 
   // 3. Clip a source passage into the project.
   await page.getByRole("button", { name: "Save to project" }).first().click();

@@ -18,7 +18,10 @@ No query is sent to a cloud inference service. No PostgreSQL, FastAPI or dedicat
 
 ## Live demonstration
 
-Planned URL: **https://aibussin.com/demos/ipa-library/** - **not yet published** (the AI Bus repository was not available for deployment). The deployable artifact is produced locally.
+Published URL: **https://aibussin.com/demos/ipa-library/** (currently serving the
+qualified v0.5.0 demonstration). The v0.7.0 IPA Research Assistant candidate is
+prepared and validated locally; publication requires explicit owner
+authorisation and does not happen automatically.
 
 ## Features
 
@@ -28,16 +31,14 @@ Planned URL: **https://aibussin.com/demos/ipa-library/** - **not yet published**
 | Academic metadata display and citation export (APA, Harvard, BibTeX, RIS) | Implemented |
 | Advanced discovery filters, disjunctive facets and sorting | Implemented |
 | Keyword search (BM25 over passages) | Implemented and browser-tested |
-| Semantic search (browser query embeddings + exact cosine over 5,790 compiled vectors) | Implemented and browser-executed in Chromium |
+| Intelligent search (browser query embeddings + exact cosine over compiled vectors) | Automatic on Search; implemented and browser-executed in Chromium |
 | Hybrid retrieval (reciprocal rank fusion) | Implemented and browser-executed |
 | Browser-based embedding inference (transformers.js ONNX/WASM in a Web Worker) | Implemented and executed |
-| Evidence-backed extractive research with verbatim, cited passages | Implemented and browser-tested |
-| Source citations (document id, passage id, quote SHA-256) | Implemented |
-| Research Workspace with local persistence | Implemented and tested |
-| Markdown and JSON export | Implemented and tested |
-| Browser intelligence capability inspection and fallback | Implemented and browser-tested |
-| Execution traces (Observatory-compatible vocabulary, no prompts) | Implemented; generation events unexercised |
-| Browser-managed generative AI | **Experimental / not qualified** - the API may exist while no on-device model executes |
+| Cited research briefs with verbatim passages | Implemented and browser-tested |
+| Research workspace import/merge/export and Research Projects | Implemented and browser-tested |
+| Markdown, JSON and research-context export | Implemented and tested |
+| IPA Research Assistant activation experience and Help Centre | Implemented; simulated API-state browser tests passed |
+| Browser-managed generative AI genuine inference | **Not observed in qualification browser / not claimed** - activation, echo rejection and citation checks are implemented |
 | Optional application-managed generative model | **Not implemented** |
 | WebMCP tools | **Not implemented** |
 
@@ -143,14 +144,23 @@ Full instructions, including Hugo content, nested paths, MIME requirements and r
 
 | Capability | Requirement |
 |---|---|
-| Core application (browse, keyword search, extractive research, workspace) | Any modern browser with JavaScript |
-| Semantic search | Browser with WebAssembly and Web Workers; the embedding model (~33 MB) is downloaded once on explicit request and cached |
-| Browser-managed generative AI | A browser that exposes the Prompt API **and** a genuinely functioning on-device model, with explicit user activation |
+| Core application (browse, keyword search, cited research briefs, workspace, projects) | Any modern browser with JavaScript |
+| Intelligent search | Browser with WebAssembly and Web Workers; the embedding model (~33 MB) loads automatically on first Search use and is cached |
+| IPA Research Assistant (browser-managed AI) | A browser that exposes the Prompt API **and** a genuinely functioning on-device model. If the model is downloadable, one **Enable AI Assistant** button starts it; unsupported/unavailable browsers get clear alternatives |
 | Optional application-managed generation | Not implemented |
 
-Qualification results: Chromium, the Chrome channel and Edge all pass the core application. Semantic search was qualified only in Chromium. Firefox was not executed.
+Qualification results: Chromium and the Chrome channel pass the core application
+and browser tests. Intelligent search was qualified in Chromium. Firefox was not
+executed. Compatibility and official device requirements are in
+[docs/BROWSER_AI_COMPATIBILITY_MATRIX.md](docs/BROWSER_AI_COMPATIBILITY_MATRIX.md).
 
-**Important:** the Prompt API can be exposed and report `downloadable` while no on-device model exists. In the qualification environment a session was created and returned output that stated: *"On-device model is not available in Chromium, this API is just echoing back the input."* API presence and a non-empty response are **not** evidence of inference. Live generative inference is **not qualified**.
+**Important:** the Prompt API can be exposed and report `downloadable` while no
+on-device model is installed. In qualification, Playwright Chromium 160
+reported `downloadable` and installed Chrome 158 headless reported `unavailable`.
+The earlier Chromium runtime echoed its input with an explicit no-model message.
+API presence, session creation and a non-empty response are **not** evidence of
+inference. Echo output and unverifiable citations are withheld; live generative
+inference is **not qualified**.
 
 ## Performance and evaluation
 
@@ -182,14 +192,15 @@ These are development measurements on ten queries, not independently validated o
 - Institutional sign-in (SAML 2.0, OpenID Connect), multi-factor authentication, groups and group permissions exist only in the full application. The static edition has no accounts and needs no sign-in; it contains only documents that were public to anonymous visitors when it was compiled. Its release validator rejects session, invitation and reset tokens, grant and membership records, identity-provider settings and MFA material.
 - Each document page shows its compiled scholarly record (creators with ORCID, publisher, resource type, licence, versions, related publications) with BibTeX, RIS, CSL JSON, JSON-LD and Dublin Core downloads; DataCite XML appears only for records with a registered DOI. DOI registration and OAI-PMH harvesting are full-application services.
 - Embedding provenance (model, revision, dimension, normalisation) is recorded in the bundle manifest.
-- Workspace content is stored in the browser's `localStorage`.
-- The embedding model is downloaded only after an explicit user action.
+- Workspace content is stored in the browser's `localStorage`; assistant conversations are held in memory only.
+- Intelligent search downloads its embedding model from the Hugging Face CDN on first use of Search. Browser-managed AI downloads a model only after the explicit **Enable AI Assistant** action.
+- External AI handoff is explicit in Workspace: nothing is sent until the researcher copies/exports context and pastes it into another provider.
 - Release payloads are checksummed, and rollback bundles are kept outside the published tree.
 - **Everything in a static publication bundle must be treated as publicly accessible.** Do not compile private material.
 
 ## Limitations
 
-- Browser-managed generative AI is not qualified; the observed Chromium runtime was a stub/echo.
+- Genuine browser-managed generative AI inference was not observed in the qualification browser and is not claimed; the activation experience, echo rejection, citation validation and alternatives are implemented and qualified.
 - No optional application-managed generative model is implemented.
 - Retrieval evaluation covers ten development queries only.
 - Browser compatibility is incomplete (no Firefox execution; semantic search qualified only in Chromium).
@@ -233,6 +244,8 @@ Secret scanning runs in CI with Gitleaks.
 - [Deployment](docs/DEPLOYMENT.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Browser AI runtime](docs/BROWSER_AI_RUNTIME.md)
+- [Browser compatibility and capability matrix](docs/BROWSER_AI_COMPATIBILITY_MATRIX.md)
+- [Browser AI qualification](docs/BROWSER_AI_QUALIFICATION.md)
 - [Evaluation](docs/EVALUATION.md)
 - [Release process](docs/RELEASE_PROCESS.md)
 - [Troubleshooting](docs/TROUBLESHOOTING.md)

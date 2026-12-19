@@ -133,7 +133,7 @@ export function FindRelatedPassages({
       <button className="ghost" onClick={() => void find()}>Find related passages</button>
       {open && (
         <span className="card" style={{ display: "block", marginTop: "0.4rem" }}>
-          <span className="muted">Related by passage embedding similarity. Similarity is not agreement.</span>
+          <span className="muted">These passages discuss similar ideas. Check whether their conclusions agree.</span>
           {error && <p className="notice red">{error}</p>}
           {!related && !error && <p className="muted">Comparing passages…</p>}
           {related && related.length === 0 && <p className="muted">No other passage is sufficiently related.</p>}
@@ -142,7 +142,7 @@ export function FindRelatedPassages({
               <h4>Other passages in this document</h4>
               {sameDocument.map((hit) => (
                 <div key={hit.passage.id} className="item">
-                  <div className="muted">chunk {hit.passage.chunk_index} · score {hit.score.toFixed(3)}</div>
+                  <div className="muted">Passage {hit.passage.chunk_index} · match {hit.score.toFixed(3)}</div>
                   <p>{hit.passage.text.slice(0, 320)}{hit.passage.text.length > 320 ? "…" : ""}</p>
                   <ClipButton document={hit.document} passage={hit.passage} compact />
                 </div>
@@ -156,8 +156,8 @@ export function FindRelatedPassages({
                 <div key={hit.passage.id} className="item">
                   <Link to={`/documents/${hit.document.id}`}><strong>{hit.document.title}</strong></Link>
                   <div className="muted">
-                    chunk {hit.passage.chunk_index}
-                    {hit.passage.page_number ? ` · page ${hit.passage.page_number}` : ""} · score {hit.score.toFixed(3)}
+                    Passage {hit.passage.chunk_index}
+                    {hit.passage.page_number ? ` · page ${hit.passage.page_number}` : ""} · match {hit.score.toFixed(3)}
                   </div>
                   <p>{hit.passage.text.slice(0, 320)}{hit.passage.text.length > 320 ? "…" : ""}</p>
                   <ClipButton document={hit.document} passage={hit.passage} compact />
@@ -198,9 +198,9 @@ export function RelatedResearch({
     <div className="card">
       <h2>Related research</h2>
       <p className="muted">
-        Publications with similar compiled content, measured by document embedding similarity.
-        Similarity is not evidence that they agree or reach the same conclusions, and synthetic
-        demonstration records are excluded.
+        Publications that cover similar ground, based on their indexed content. A close match is
+        not evidence that they agree or reach the same conclusions, and synthetic demonstration
+        records are excluded.
       </p>
       {related === null && <button className="ghost" onClick={() => void find()}>Find related research</button>}
       {error && <p className="notice red">{error}</p>}
@@ -213,7 +213,7 @@ export function RelatedResearch({
               <div className="muted">
                 {item.document.publication_date ? `${item.document.publication_date.slice(0, 10)} · ` : ""}
                 {item.document.collection_id ? `collection ${item.document.collection_id} · ` : ""}
-                similarity {item.score.toFixed(3)}
+                match {item.score.toFixed(3)}
               </div>
               <Link to={`/documents/${item.document.id}`} className="muted">Open the record</Link>
             </div>
