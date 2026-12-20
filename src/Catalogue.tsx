@@ -396,11 +396,13 @@ export function Catalogue({ library }: { library: Library }) {
           </a>
         </div>
       )}
-      {notice && (
-        <p role="status" className="notice green">
-          {notice} <Link to="/workspace">Open workspace</Link>
-        </p>
-      )}
+      <div role="status" aria-live="polite">
+        {notice && (
+          <p className="notice green">
+            {notice} <Link to="/workspace">Open workspace</Link>
+          </p>
+        )}
+      </div>
 
       {mode === "ask" && (
         <section className="cat-ask-result">

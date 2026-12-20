@@ -90,7 +90,7 @@ export function ClipButton({
       </select>
       <button className={compact ? "ghost" : "btn"} onClick={() => void clip()}>Save to project</button>
       {message && <span className="badge green">{message}</span>}
-      {error && <span className="notice red">{error}</span>}
+      {error && <span role="alert" className="notice red">{error}</span>}
     </span>
   );
 }
@@ -134,7 +134,7 @@ export function FindRelatedPassages({
       {open && (
         <span className="card" style={{ display: "block", marginTop: "0.4rem" }}>
           <span className="muted">These passages discuss similar ideas. Check whether their conclusions agree.</span>
-          {error && <p className="notice red">{error}</p>}
+          {error && <p role="alert" className="notice red">{error}</p>}
           {!related && !error && <p className="muted">Comparing passages…</p>}
           {related && related.length === 0 && <p className="muted">No other passage is sufficiently related.</p>}
           {sameDocument.length > 0 && (
@@ -203,7 +203,7 @@ export function RelatedResearch({
         records are excluded.
       </p>
       {related === null && <button className="ghost" onClick={() => void find()}>Find related research</button>}
-      {error && <p className="notice red">{error}</p>}
+      {error && <p role="alert" className="notice red">{error}</p>}
       {related && related.length === 0 && <p className="muted">No related publication in this edition.</p>}
       {related && related.length > 0 && (
         <div className="list">

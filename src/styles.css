@@ -36,6 +36,7 @@ h3 { font-size: 0.95rem; margin: 0.6rem 0 0.3rem; }
 .grid { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
 input, select, textarea, button {
   font: inherit;
+  max-width: 100%; /* WCAG 1.4.10: long option text must not force horizontal scrolling at 320px */
   padding: 0.5rem 0.65rem;
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -65,3 +66,23 @@ th, td { text-align: left; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(
 .kv dt { color: #5b6b7c; }
 code, pre { font-family: "Cascadia Code", Consolas, monospace; font-size: 0.82rem; }
 pre.export { background: #0f1b2b; color: #d7e3f1; padding: 0.8rem; border-radius: 8px; overflow: auto; max-height: 360px; }
+
+/* IPA-D2 accessibility: skip link visible on focus, main focus target, focusable scroll regions. */
+.skip-link { position: absolute; left: -9999px; top: auto; }
+.skip-link:focus { left: 1rem; top: 1rem; z-index: 100; background: #fff; color: #082c4d; padding: 0.5rem 1rem;
+  border-radius: 6px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); font-weight: 600; outline: 2px solid #4b4794; }
+main:focus { outline: none; }
+[data-scroll-managed]:focus-visible { outline: 2px solid #4b4794; outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* Respect reduced-motion preferences (IPA-D2): no spinning, sliding or smooth-scrolling animation.
+   Status text beside every spinner still conveys progress. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
