@@ -23,3 +23,11 @@ are labelled as synthetic in the corpus documentation.
 
 This is an independent demonstrator. It is not an official service of the
 Institute of Public Administration.
+
+## Library and courses
+
+The library photograph comes from the [IPA Library](https://www.ipa.ie/library/).
+Course titles, disciplines and types come from the [IPA course directory](https://www.ipa.ie/courses/all-courses/).
+Course suggestions are generated locally by this demonstration.
+Figtree and Roboto Slab are distributed under the SIL Open Font License.
+Icons are from Lucide.

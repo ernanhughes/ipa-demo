@@ -1,0 +1,1573 @@
+{
+  "types": [
+    "Undergraduate",
+    "Postgraduate",
+    "Professionally Certified",
+    "Senior Public Service",
+    "Short Courses"
+  ],
+  "disciplines": [
+    "Finance and Procurement",
+    "Governance and Public Administration",
+    "Healthcare",
+    "Human Resources",
+    "Law and Rights",
+    "Leadership and Management",
+    "Local Government",
+    "Professional Capabilities",
+    "Sustainability, Environment and Housing",
+    "Technology and Transformation"
+  ],
+  "courses": [
+    {
+      "title": "A-Z of Irish Local Government",
+      "slug": "a-z-of-irish-local-government",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Local Government"
+      ]
+    },
+    {
+      "title": "Administrative Law: Introduction to Principles and Practices",
+      "slug": "administrative-law-introduction-to-principles-and-practices",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Law and Rights",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "AgilePM® Foundation Certification Programme",
+      "slug": "agilepm-foundation-certification-programme",
+      "types": [
+        "Professionally Certified",
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Leadership and Management",
+        "Professional Capabilities",
+        "Technology and Transformation"
+      ]
+    },
+    {
+      "title": "AI Essentials",
+      "slug": "ai-essentials",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Professional Capabilities",
+        "Technology and Transformation"
+      ]
+    },
+    {
+      "title": "Artificial Intelligence Masterclass",
+      "slug": "artificial-intelligence-masterclass",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Leadership and Management",
+        "Professional Capabilities",
+        "Technology and Transformation"
+      ]
+    },
+    {
+      "title": "Assistant Principal Officer Programme",
+      "slug": "assistant-principal-officer-programme",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Leadership and Management",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Audit and Risk Committee Member Training",
+      "slug": "audit-and-risk-committee-member-training",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Governance and Public Administration"
+      ]
+    },
+    {
+      "title": "Bachelor of Arts (Hons) in Public Management",
+      "slug": "bachelor-of-arts-hons-public-management",
+      "types": [
+        "Undergraduate"
+      ],
+      "disciplines": [
+        "Finance and Procurement",
+        "Governance and Public Administration",
+        "Healthcare",
+        "Human Resources",
+        "Law and Rights",
+        "Leadership and Management",
+        "Local Government",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Bachelor of Arts (Hons) in Public Management (Healthcare Management)",
+      "slug": "bachelor-of-arts-hons-in-public-management-healthcare-management",
+      "types": [
+        "Undergraduate"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Healthcare",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Bachelor of Arts (Hons) in Public Management (HRM)",
+      "slug": "bachelor-of-arts-hons-in-public-management-hrm",
+      "types": [
+        "Undergraduate"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Human Resources"
+      ]
+    },
+    {
+      "title": "Bachelor of Arts (Hons) in Public Management (Law and the Administration of Justice)",
+      "slug": "bachelor-of-arts-hons-in-public-management-law-and-the-administration-of-justice",
+      "types": [
+        "Undergraduate"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Law and Rights"
+      ]
+    },
+    {
+      "title": "Bachelor of Arts (Hons) in Public Management (Local Government)",
+      "slug": "bachelor-of-arts-hons-in-public-management-local-government",
+      "types": [
+        "Undergraduate"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Local Government"
+      ]
+    },
+    {
+      "title": "Board Secretary: Duties and Priorities",
+      "slug": "board-secretary-duties-and-priorities",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Governance and Public Administration"
+      ]
+    },
+    {
+      "title": "Building Line Manager Capacity at Grade 5",
+      "slug": "building-line-manager-capacity-at-grade-5",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Leadership and Management",
+        "Local Government",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Building Line Manager Capacity at Grade 6",
+      "slug": "building-line-manager-capacity-at-grade-6",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Leadership and Management",
+        "Local Government",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Certificate in Audit Skills",
+      "slug": "certificate-in-audit-skills",
+      "types": [
+        "Professionally Certified"
+      ],
+      "disciplines": [
+        "Finance and Procurement",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Certificate in EU Essentials for Public Servants",
+      "slug": "certificate-in-eu-essentials-for-public-servants",
+      "types": [
+        "Undergraduate"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Certificate in GDPR and Data Protection",
+      "slug": "certificate-in-gdpr-and-data-protection",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Law and Rights",
+        "Professional Capabilities",
+        "Technology and Transformation"
+      ]
+    },
+    {
+      "title": "Certificate in Health Services",
+      "slug": "certificate-in-health-services",
+      "types": [
+        "Undergraduate"
+      ],
+      "disciplines": [
+        "Healthcare"
+      ]
+    },
+    {
+      "title": "Certificate in Housing Studies",
+      "slug": "certificate-in-housing-studies",
+      "types": [
+        "Undergraduate"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Local Government",
+        "Sustainability, Environment and Housing"
+      ]
+    },
+    {
+      "title": "Certificate in Local Government Studies",
+      "slug": "certificate-in-local-government-studies",
+      "types": [
+        "Undergraduate"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Local Government"
+      ]
+    },
+    {
+      "title": "Certificate in Project Management",
+      "slug": "certificate-in-project-management",
+      "types": [
+        "Undergraduate"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Leadership and Management",
+        "Professional Capabilities",
+        "Technology and Transformation"
+      ]
+    },
+    {
+      "title": "Certificate in Public Management",
+      "slug": "certificate-in-public-management",
+      "types": [
+        "Undergraduate"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Leadership and Management",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Certificate in Public Procurement",
+      "slug": "certificate-in-public-procurement",
+      "types": [
+        "Undergraduate"
+      ],
+      "disciplines": [
+        "Finance and Procurement",
+        "Governance and Public Administration",
+        "Leadership and Management",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Certified Mediation Training Programme",
+      "slug": "certified-mediation-training-programme",
+      "types": [
+        "Professionally Certified"
+      ],
+      "disciplines": [
+        "Human Resources",
+        "Leadership and Management",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "CIPD Foundation Certificate in People Practice",
+      "slug": "cipd-foundation-certificate-in-people-practice",
+      "types": [
+        "Professionally Certified"
+      ],
+      "disciplines": [
+        "Human Resources",
+        "Leadership and Management",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Clerical Officer Programme",
+      "slug": "clerical-officer-programme",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Climate Action and Sustainability Governance",
+      "slug": "climate-action-and-sustainability-governance",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Sustainability, Environment and Housing"
+      ]
+    },
+    {
+      "title": "Climate Action: Context and Challenges (Micro-Credential)",
+      "slug": "climate-action-context-and-challenges-micro-credential-2",
+      "types": [
+        "Undergraduate"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Local Government",
+        "Sustainability, Environment and Housing"
+      ]
+    },
+    {
+      "title": "Code of Governance for Local Authorities",
+      "slug": "code-of-governance-for-local-authorities",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Local Government"
+      ]
+    },
+    {
+      "title": "Code of Practice for the Governance of State Bodies",
+      "slug": "code-of-practice-for-the-governance-of-state-bodies",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Governance and Public Administration"
+      ]
+    },
+    {
+      "title": "Commercial Rates Law",
+      "slug": "commercial-rates-law",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Law and Rights",
+        "Local Government",
+        "Sustainability, Environment and Housing"
+      ]
+    },
+    {
+      "title": "Competency Based Interviewee Preparation",
+      "slug": "competency-based-interviewee-preparation",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Human Resources",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Competency Based Interviewer Preparation",
+      "slug": "competency-based-interviewer-preparation",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Human Resources",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Competency Based Shortlisting in Recruitment and Selection",
+      "slug": "competency-based-shortlisting-in-recruitment-and-selection",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Human Resources",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Corporate Governance for State and Public Service Bodies",
+      "slug": "corporate-governance-for-state-and-public-service-bodies",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Governance and Public Administration"
+      ]
+    },
+    {
+      "title": "Courtroom Skills",
+      "slug": "courtroom-skills",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Law and Rights",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Debt Collection Techniques",
+      "slug": "debt-collection-techniques",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Finance and Procurement",
+        "Local Government",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Diploma in Health Services Policy",
+      "slug": "diploma-in-health-services-policy",
+      "types": [
+        "Undergraduate"
+      ],
+      "disciplines": [
+        "Healthcare"
+      ]
+    },
+    {
+      "title": "Diploma in Human Resource Management",
+      "slug": "diploma-in-human-resource-management",
+      "types": [
+        "Undergraduate"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Human Resources",
+        "Leadership and Management"
+      ]
+    },
+    {
+      "title": "Diploma in People Management",
+      "slug": "diploma-in-people-management",
+      "types": [
+        "Undergraduate"
+      ],
+      "disciplines": [
+        "Human Resources",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Diploma in Law",
+      "slug": "diploma-in-law",
+      "types": [
+        "Undergraduate"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Law and Rights",
+        "Leadership and Management"
+      ]
+    },
+    {
+      "title": "Diploma in Local Government Studies",
+      "slug": "diploma-in-local-government-studies",
+      "types": [
+        "Undergraduate"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Local Government",
+        "Sustainability, Environment and Housing"
+      ]
+    },
+    {
+      "title": "Diploma in Management",
+      "slug": "diploma-in-management",
+      "types": [
+        "Undergraduate"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Leadership and Management",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Diploma in Public Management",
+      "slug": "diploma-in-public-management",
+      "types": [
+        "Undergraduate"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Law and Rights",
+        "Leadership and Management"
+      ]
+    },
+    {
+      "title": "Doctorate in Governance",
+      "slug": "doctorate-in-governance",
+      "types": [
+        "Postgraduate"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Leadership and Management"
+      ]
+    },
+    {
+      "title": "Domestic Violence and Abuse (DVA) – Its impact in the Workplace",
+      "slug": "domestic-violence-and-abuse-dva-its-impact-in-the-workplace",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Human Resources",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Emerging Leaders Graduate Programme",
+      "slug": "emerging-leaders-graduate-programme",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Leadership and Management"
+      ]
+    },
+    {
+      "title": "Employment Law - Discipline, Grievance and Workplace Investigations",
+      "slug": "employment-law-discipline-grievance-and-workplace-investigations",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Human Resources",
+        "Law and Rights",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Employment Law - Preventing Bullying and Harassment and Protecting Dignity in the Workplace",
+      "slug": "employment-law-preventing-bullying-and-harassment-and-protecting-dignity-in-the-workplace",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Human Resources",
+        "Law and Rights",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Employment Law - Whistle Blowing and Protected Disclosures",
+      "slug": "employment-law-whistle-blowing-and-protected-disclosures",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Human Resources",
+        "Law and Rights",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Employment Law Essentials",
+      "slug": "employment-law-essentials",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Human Resources",
+        "Law and Rights",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Essentials of Change Management",
+      "slug": "essentials-of-change-management",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Leadership and Management",
+        "Professional Capabilities",
+        "Technology and Transformation"
+      ]
+    },
+    {
+      "title": "Executive Officer Programme",
+      "slug": "executive-officer-programme",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Leadership and Management",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Freedom of Information for Decision Makers",
+      "slug": "freedom-of-information-for-decision-makers",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Law and Rights",
+        "Local Government",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "GDPR and Data Protection Programme for DPOs in the Public Service",
+      "slug": "gdpr-and-data-protection-programme-for-dpos-in-the-public-service",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Law and Rights",
+        "Professional Capabilities",
+        "Technology and Transformation"
+      ]
+    },
+    {
+      "title": "Higher Executive Officer Programme",
+      "slug": "higher-executive-officer-programme",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Leadership and Management",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "HR for Line Managers",
+      "slug": "hr-for-line-managers",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Human Resources",
+        "Leadership and Management"
+      ]
+    },
+    {
+      "title": "Human-Centred Design Fundamentals",
+      "slug": "human-centred-design-fundamentals",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Professional Capabilities",
+        "Technology and Transformation"
+      ]
+    },
+    {
+      "title": "Implementing the AI Guidelines",
+      "slug": "implementing-the-ai-guidelines",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Professional Capabilities",
+        "Technology and Transformation"
+      ]
+    },
+    {
+      "title": "Innovation Fundamentals",
+      "slug": "innovation-fundamentals",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Leadership and Management",
+        "Professional Capabilities",
+        "Technology and Transformation"
+      ]
+    },
+    {
+      "title": "Innovation Masterclass",
+      "slug": "innovation-masterclass",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Leadership and Management",
+        "Professional Capabilities",
+        "Technology and Transformation"
+      ]
+    },
+    {
+      "title": "Introduction to GDPR",
+      "slug": "introduction-to-gdpr",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Law and Rights",
+        "Professional Capabilities",
+        "Technology and Transformation"
+      ]
+    },
+    {
+      "title": "Introduction to the Legislative Process",
+      "slug": "introduction-to-the-legislative-process",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Law and Rights",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Ireland for EU Enlargement",
+      "slug": "ireland-for-eu-enlargement",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Governance and Public Administration"
+      ]
+    },
+    {
+      "title": "ITIL® 5 Foundation",
+      "slug": "itil-5-foundation",
+      "types": [
+        "Professionally Certified",
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Professional Capabilities",
+        "Technology and Transformation"
+      ]
+    },
+    {
+      "title": "Kotter Core Change Certification",
+      "slug": "kotter-core-change-certification",
+      "types": [
+        "Professionally Certified",
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Leadership and Management",
+        "Professional Capabilities",
+        "Technology and Transformation"
+      ]
+    },
+    {
+      "title": "Kotter Executive Masterclass",
+      "slug": "kotter-executive-masterclass",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Leadership and Management",
+        "Professional Capabilities",
+        "Technology and Transformation"
+      ]
+    },
+    {
+      "title": "Kotter Foundations of Change",
+      "slug": "kotter-foundations-of-change",
+      "types": [
+        "Professionally Certified",
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Leadership and Management",
+        "Professional Capabilities",
+        "Technology and Transformation"
+      ]
+    },
+    {
+      "title": "Leadership Accelerator Programme",
+      "slug": "leadership-accelerator-programme",
+      "types": [
+        "Senior Public Service"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Leadership and Management"
+      ]
+    },
+    {
+      "title": "Leading in Complexity: Strategy and Design for Public Service Challenges",
+      "slug": "leading-in-complexity",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Leadership and Management",
+        "Professional Capabilities",
+        "Technology and Transformation"
+      ]
+    },
+    {
+      "title": "Legislative Process Training",
+      "slug": "legislative-process-training",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Law and Rights",
+        "Local Government"
+      ]
+    },
+    {
+      "title": "Life Events Service Design",
+      "slug": "life-events-service-design",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Professional Capabilities",
+        "Technology and Transformation"
+      ]
+    },
+    {
+      "title": "Linked Open Data Introduction",
+      "slug": "linked-open-data-introduction",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Professional Capabilities",
+        "Technology and Transformation"
+      ]
+    },
+    {
+      "title": "Local Government Fundamentals",
+      "slug": "local-government-fundamentals",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Local Government"
+      ]
+    },
+    {
+      "title": "Local Government Modules for Elected Members",
+      "slug": "local-government-modules-for-elected-members",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Local Government"
+      ]
+    },
+    {
+      "title": "Local Government Policy in Practice",
+      "slug": "local-government-policy-in-practice",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Local Government"
+      ]
+    },
+    {
+      "title": "Making Sense of AI: A Public Service Introduction",
+      "slug": "making-sense-of-ai",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Professional Capabilities",
+        "Technology and Transformation"
+      ]
+    },
+    {
+      "title": "Managing Conflict with Confidence: Focusing on Resolution",
+      "slug": "managing-conflict-with-confidence-focusing-on-resolution",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Leadership and Management",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Managing in a Hybrid Environment",
+      "slug": "managing-in-a-hybrid-environment",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Leadership and Management",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Managing the Performance of My Team",
+      "slug": "managing-the-performance-of-my-team",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Human Resources",
+        "Leadership and Management",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Managing your Personal Safety at Work",
+      "slug": "managing-your-personal-safety-at-work",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Human Resources",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Master of Arts (Healthcare Management)",
+      "slug": "master-of-arts-healthcare-management",
+      "types": [
+        "Postgraduate"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Healthcare"
+      ]
+    },
+    {
+      "title": "Master of Arts (Human Resource Management)",
+      "slug": "master-of-arts-human-resource-management",
+      "types": [
+        "Postgraduate"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Human Resources"
+      ]
+    },
+    {
+      "title": "Master of Arts (Leadership and Strategy)",
+      "slug": "master-of-arts-leadership-and-strategy",
+      "types": [
+        "Postgraduate"
+      ],
+      "disciplines": [
+        "Human Resources",
+        "Leadership and Management",
+        "Professional Capabilities",
+        "Technology and Transformation"
+      ]
+    },
+    {
+      "title": "Master of Arts (Local Government Management)",
+      "slug": "master-of-arts-local-government-management",
+      "types": [
+        "Postgraduate"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Local Government"
+      ]
+    },
+    {
+      "title": "Master of Arts (Public Management)",
+      "slug": "master-of-arts-public-management",
+      "types": [
+        "Postgraduate"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Law and Rights",
+        "Leadership and Management"
+      ]
+    },
+    {
+      "title": "Master of Economic Science (MEconSc) in Policy Analysis",
+      "slug": "master-of-economic-science-meconsc-in-policy-analysis",
+      "types": [
+        "Postgraduate"
+      ],
+      "disciplines": [
+        "Finance and Procurement",
+        "Governance and Public Administration",
+        "Leadership and Management"
+      ]
+    },
+    {
+      "title": "Master of Science in Public Planning Leadership and Strategy",
+      "slug": "master-of-science-in-public-planning-leadership-and-strategy",
+      "types": [
+        "Postgraduate"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Human Resources"
+      ]
+    },
+    {
+      "title": "Mastering Conflict for Effective Leadership",
+      "slug": "mastering-conflict-for-effective-leadership",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Leadership and Management",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Mediation Skills for Managers",
+      "slug": "mediation-skills-for-managers",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Human Resources",
+        "Leadership and Management",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Minute Taking for Meetings",
+      "slug": "minute-taking-for-meetings",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Move2ICT CompTIA A+",
+      "slug": "move2ict-comptia-a",
+      "types": [
+        "Professionally Certified"
+      ],
+      "disciplines": [
+        "Professional Capabilities",
+        "Technology and Transformation"
+      ]
+    },
+    {
+      "title": "Moving into Management",
+      "slug": "moving-into-management",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Leadership and Management",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Neurodiversity Awareness Workshop",
+      "slug": "neurodiversity-awareness-workshop",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Human Resources",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Open Data Anonymisation and Data Protection",
+      "slug": "open-data-anonymisation-and-data-protection",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Professional Capabilities",
+        "Technology and Transformation"
+      ]
+    },
+    {
+      "title": "Open Data Introduction",
+      "slug": "open-data-introduction",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Professional Capabilities",
+        "Technology and Transformation"
+      ]
+    },
+    {
+      "title": "Pensions Network Event",
+      "slug": "pensions-network-event",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Periodic Critical Reviews (PCRs) for Non-Commercial State Bodies",
+      "slug": "periodic-critical-reviews-pcrs-for-non-commercial-state-bodies",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Governance and Public Administration"
+      ]
+    },
+    {
+      "title": "Personal Resilience and Wellbeing",
+      "slug": "personal-resilience-and-wellbeing",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Postgraduate Diploma in Policy Analysis",
+      "slug": "postgraduate-diploma-in-policy-analysis",
+      "types": [
+        "Postgraduate"
+      ],
+      "disciplines": [
+        "Finance and Procurement",
+        "Governance and Public Administration",
+        "Leadership and Management",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Postgraduate Diploma in Public Management",
+      "slug": "postgraduate-diploma-in-public-management",
+      "types": [
+        "Postgraduate"
+      ],
+      "disciplines": [
+        "Leadership and Management"
+      ]
+    },
+    {
+      "title": "Practical Data Management and Reporting with Power BI",
+      "slug": "practical-data-management-and-reporting-with-power-bi",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Professional Capabilities",
+        "Technology and Transformation"
+      ]
+    },
+    {
+      "title": "Presentation Skills",
+      "slug": "presentation-skills",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Prince2® Foundation Course and Certification",
+      "slug": "prince2-foundation-course-and-certification",
+      "types": [
+        "Professionally Certified",
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Leadership and Management",
+        "Professional Capabilities",
+        "Technology and Transformation"
+      ]
+    },
+    {
+      "title": "PRINCE2® Practitioner Course and Certification",
+      "slug": "prince2-practitioner-course-and-certification",
+      "types": [
+        "Professionally Certified",
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Leadership and Management",
+        "Professional Capabilities",
+        "Technology and Transformation"
+      ]
+    },
+    {
+      "title": "Professional Certificate in Governance",
+      "slug": "professional-certificate-in-governance",
+      "types": [
+        "Postgraduate"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Law and Rights",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Professional Certificate in Public Administration and Policy",
+      "slug": "professional-certificate-in-public-administration-and-policy",
+      "types": [
+        "Undergraduate"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Law and Rights",
+        "Leadership and Management"
+      ]
+    },
+    {
+      "title": "Professional Diploma in Health Economics",
+      "slug": "professional-diploma-in-health-economics",
+      "types": [
+        "Undergraduate"
+      ],
+      "disciplines": [
+        "Healthcare"
+      ]
+    },
+    {
+      "title": "Professional Diploma in Housing Studies",
+      "slug": "professional-diploma-in-housing-studies",
+      "types": [
+        "Undergraduate"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Local Government",
+        "Sustainability, Environment and Housing"
+      ]
+    },
+    {
+      "title": "Professional Diploma in Human Rights and Equality",
+      "slug": "professional-diploma-in-human-rights-and-equality",
+      "types": [
+        "Undergraduate"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Law and Rights",
+        "Leadership and Management"
+      ]
+    },
+    {
+      "title": "Professional Diploma in Official Statistics for Policy Evaluation",
+      "slug": "professional-diploma-in-official-statistics-for-policy-evaluation",
+      "types": [
+        "Undergraduate"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Leadership and Management",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Professional Diploma in Project Management",
+      "slug": "professional-diploma-in-project-management",
+      "types": [
+        "Undergraduate"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Leadership and Management",
+        "Professional Capabilities",
+        "Technology and Transformation"
+      ]
+    },
+    {
+      "title": "Professional Diploma in Public Service Innovation",
+      "slug": "professional-diploma-in-public-service-innovation",
+      "types": [
+        "Undergraduate"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Leadership and Management",
+        "Professional Capabilities",
+        "Technology and Transformation"
+      ]
+    },
+    {
+      "title": "Project Governance",
+      "slug": "project-governance",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Leadership and Management",
+        "Professional Capabilities",
+        "Technology and Transformation"
+      ]
+    },
+    {
+      "title": "Project Management in Practice",
+      "slug": "project-management-in-practice",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Leadership and Management",
+        "Professional Capabilities",
+        "Technology and Transformation"
+      ]
+    },
+    {
+      "title": "Publishing Open Data",
+      "slug": "publishing-open-data",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Professional Capabilities",
+        "Technology and Transformation"
+      ]
+    },
+    {
+      "title": "Quality Customer Service",
+      "slug": "quality-customer-service",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Risk Management for Public Service Organisations and State Agencies",
+      "slug": "risk-management-for-public-service-organisations-and-state-agencies",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Governance and Public Administration"
+      ]
+    },
+    {
+      "title": "Scenarios and Roleplay Training for Housing Practitioners",
+      "slug": "scenarios-and-roleplay-training-for-housing-practitioners",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Local Government",
+        "Professional Capabilities",
+        "Sustainability, Environment and Housing"
+      ]
+    },
+    {
+      "title": "Social Media Strategy and Smartphone Videography",
+      "slug": "social-media-strategy-and-smartphone-videography",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Local Government",
+        "Professional Capabilities",
+        "Technology and Transformation"
+      ]
+    },
+    {
+      "title": "Social Media Strategy for Public Service Organisations",
+      "slug": "social-media-strategy-for-public-service-organisations",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Leadership and Management",
+        "Professional Capabilities",
+        "Technology and Transformation"
+      ]
+    },
+    {
+      "title": "Standards for Private Rented Accommodation",
+      "slug": "standards-for-private-rented-accommodation",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Local Government",
+        "Sustainability, Environment and Housing"
+      ]
+    },
+    {
+      "title": "Strategic Leadership Programme – Executive Leadership Stream",
+      "slug": "strategic-leadership-programme-executive-leadership-stream",
+      "types": [
+        "Senior Public Service"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Leadership and Management"
+      ]
+    },
+    {
+      "title": "Strategic Leadership Programme – Senior Leadership Stream",
+      "slug": "strategic-leadership-programme-senior-leadership",
+      "types": [
+        "Senior Public Service"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Leadership and Management"
+      ]
+    },
+    {
+      "title": "Strategic Policy Committees Training",
+      "slug": "strategic-policy-committee-training",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Governance and Public Administration",
+        "Local Government",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "The Directors of Institutes and Schools of Public Administration (DISPA) meeting",
+      "slug": "dispa-event-2026",
+      "types": [],
+      "disciplines": []
+    },
+    {
+      "title": "The Role of the Contact Person in the Dignity at Work Process",
+      "slug": "the-role-of-the-contact-person-in-the-dignity-at-work-process",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Human Resources",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Time Management",
+      "slug": "time-management",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Training Needs Analysis / Learning Needs Analysis",
+      "slug": "training-needs-analysis-learning-needs-analysis",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Human Resources",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Unconscious Bias Awareness",
+      "slug": "unconscious-bias-awareness",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Understanding Company Accounts",
+      "slug": "understanding-company-accounts",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Finance and Procurement",
+        "Local Government",
+        "Professional Capabilities"
+      ]
+    },
+    {
+      "title": "Unlocking the Power of Microsoft Copilot for the Public Service",
+      "slug": "unlocking-the-power-of-microsoft-copilot-for-the-public-service",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Professional Capabilities",
+        "Technology and Transformation"
+      ]
+    },
+    {
+      "title": "Using Open Data: Analytics and Visualisation (Advanced)",
+      "slug": "using-open-data-analytics-and-visualisation-advanced",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Professional Capabilities",
+        "Technology and Transformation"
+      ]
+    },
+    {
+      "title": "Using Open Data: Analytics and Visualisation (Introduction)",
+      "slug": "using-open-data-analytics-and-visualisation",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Professional Capabilities",
+        "Technology and Transformation"
+      ]
+    },
+    {
+      "title": "Working in a Hybrid Environment",
+      "slug": "working-in-a-hybrid-environment",
+      "types": [
+        "Short Courses"
+      ],
+      "disciplines": [
+        "Professional Capabilities"
+      ]
+    }
+  ]
+}

@@ -10,7 +10,7 @@ test("compiled application works under a nested static path", async ({ page }) =
   const manifest = await (await page.request.get("./bundle/manifest.json")).json();
   await expect(page.getByText(`${manifest.documents.length} public documents`)).toBeVisible();
 
-  await page.getByRole("link", { name: "Browse the library →" }).click();
+  await page.getByRole("link", { name: "Browse the library" }).click();
   await expect(page.getByRole("heading", { name: "Library" })).toBeVisible();
   await page.getByPlaceholder("Filter by title…").fill("Open Data");
   await expect(page.getByText(/Open Data Strategy/).first()).toBeVisible();
@@ -71,7 +71,7 @@ test("compiled edition: collections, metadata inspection, missing source, refres
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("./");
   await expect(page.getByRole("heading", { name: "IPA Library", exact: true })).toBeVisible();
-  await page.getByRole("link", { name: "Browse the library →" }).click();
+  await page.getByRole("link", { name: "Browse the library" }).click();
   await expect(page.getByRole("heading", { name: "Library" })).toBeVisible();
 
   expect(consoleErrors).toEqual([]);

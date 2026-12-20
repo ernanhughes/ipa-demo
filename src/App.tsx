@@ -1,3 +1,4 @@
+import { Courses, Brand, Landing, RelatedCourse } from "./Courses";
 import fixtureUrl from "../research/ipa-workspace-research-upgraded.json?url";
 import { Portable } from "./Portable";
 import { corpus,compile,transfer } from "./lib/transfer";
@@ -56,6 +57,7 @@ import {
   type MemoryState,
 } from "./lib/researchMemory";
 import { Assistant, AssistantHelp } from "./Assistant";
+import { Catalogue, CatalogueHelp, SavedCataloguePanel } from "./Catalogue";
 import {
   detectBrowserAI,
   statusForCapability,
@@ -215,7 +217,9 @@ function Layout({ children, status }: { children: React.ReactNode; status: AiSta
     ["/", "Overview"],
     ["/library", "Library"],
     ["/search", "Search"],
+    ["/catalogue", "IPA Catalogue"],
     ["/research", "Research"],
+    ["/courses", "Courses"],
     ["/projects", "Research Projects"],
     ["/workspace", "Workspace"],
     ["/history", "History"],
@@ -225,12 +229,9 @@ function Layout({ children, status }: { children: React.ReactNode; status: AiSta
     ["/help", "Help"],
   ];
   return (
-    <>
+    <div className="ipaPublic">
       <header className="site">
-        <div className="brand">
-          IPA
-          <small>Compiled browser edition</small>
-        </div>
+        <Brand />
         <nav>
           {links.map(([to, label]) => (
             <NavLink key={to} to={to} end={to === "/"} className={({ isActive }) => (isActive ? "active" : "")}>
@@ -252,7 +253,7 @@ function Layout({ children, status }: { children: React.ReactNode; status: AiSta
         is re-used under the PSI licence (CC BY 4.0) with attribution. This is an
         independent demonstrator and is not an official IPA service.
       </footer>
-    </>
+    </div>
   );
 }
 
@@ -260,26 +261,13 @@ function Overview({ library }: { library: LibraryState }) {
   const { manifest, documents, passages } = library;
   return (
     <>
-      <h1>IPA Library</h1>
-      <p className="muted">
-        A compiled edition of the intelligent research library. Browsing, search,
-        evidence extraction and workspace exports run entirely in this browser.
-      </p>
+      <Landing browse="/library" research="/research"
+        summary={`Search ${documents.length} public documents and ${passages.length.toLocaleString()} indexed passages, or find an IPA course related to your research.`} />
       <div className="grid">
         <div className="card">
-          <h2>Library</h2>
-          <p className="muted">{documents.length} public documents · {passages.length} indexed passages</p>
-          <Link to="/library">Browse the library →</Link>
-        </div>
-        <div className="card">
-          <h2>Search</h2>
-          <p className="muted">Find passages by keyword or meaning. Hybrid search combines both.</p>
-          <Link to="/search">Search →</Link>
-        </div>
-        <div className="card">
-          <h2>Research</h2>
-          <p className="muted">Ask a question and collect verbatim, cited evidence.</p>
-          <Link to="/research">Start research →</Link>
+          <h2>Library search</h2>
+          <p className="muted">Find passages by keyword or meaning across the collection.</p>
+          <Link to="/search">Search the library</Link>
         </div>
         <div className="card">
           <h2>Research Projects</h2>
@@ -293,6 +281,11 @@ function Overview({ library }: { library: LibraryState }) {
           <h2>Workspace</h2>
           <p className="muted">Import the example on Irish AI policy, check sources and continue your research.</p>
           <Link to="/workspace">Open workspace →</Link>
+        </div>
+        <div className="card">
+          <h2>IPA Catalogue</h2>
+          <p>Search the live public IPA Library catalogue alongside this Digital Repository.</p>
+          <Link to="/catalogue">Search IPA Library →</Link>
         </div>
         <div className="card">
           <h2>IPA Research Assistant</h2>
@@ -330,6 +323,7 @@ function LibraryPage({ library }: { library: LibraryState }) {
   return (
     <>
       <h1>Library</h1>
+      <p><Link to="/courses">Browse IPA courses by discipline</Link></p>
       <div className="card row">
         <input
           placeholder="Filter by title…"
@@ -390,6 +384,7 @@ function DocumentPage({ library }: { library: LibraryState }) {
   return (
     <>
       <h1>{document.title}</h1>
+      <RelatedCourse title={document.title} subjects={subjectNames as string[]} />
       <div className="card">
         <dl className="kv">
           <dt>Document id</dt><dd>{document.id}</dd>
@@ -796,7 +791,8 @@ function WorkspacePage({library}:{library:LibraryState}) {
  const projects=loadProjects();
  if(projects.length>=50||!saveProjects([p,...projects]))throw Error("Project storage full. Export and clear space first.");
  navigate("/projects/"+p.id);
- }}/></>;
+ }}/>
+ <SavedCataloguePanel /></>;
 }
 
 function AboutPage() {
@@ -842,6 +838,7 @@ function HelpPage() {
     <>
       <h1>Help Centre</h1>
       <div className="card"><h2><Link to="/help/assistant">AI Research Assistant</Link></h2>Set up private assistance, ask about your evidence and find alternatives.</div>
+      <div className="card"><h2><Link to="/help/catalogue">IPA Catalogue Integration</Link></h2>Search the live public IPA Library catalogue, check availability, retrieve accessible documents and ask the assistant.</div>
       {items.map(([question, answer]) => (
         <div key={question} className="card">
           <h3>{question}</h3>
@@ -1056,7 +1053,9 @@ export function App() {
         <Route path="/" element={<Overview library={library} />} />
         <Route path="/library" element={<LibraryPage library={library} />} />
         <Route path="/documents/:id" element={<DocumentPage library={library} />} />
+        <Route path="/courses" element={<Courses />} />
         <Route path="/search" element={<SearchPage library={library} />} />
+        <Route path="/catalogue" element={<Catalogue library={library} />} />
         <Route path="/research" element={<ResearchPage library={library} />} />
         <Route path="/projects" element={<ProjectsPage />} />
         <Route path="/projects/:id" element={<ProjectPage />} />
@@ -1065,6 +1064,7 @@ export function App() {
         <Route path="/institutions" element={<InstitutionsPage library={library} />} />
         {["/assistant","/capabilities"].map(path=><Route key={path} path={path} element={<Assistant library={library} onStatus={setStatus}/>} />)}
         <Route path="/help/assistant" element={<AssistantHelp/>} />
+        <Route path="/help/catalogue" element={<CatalogueHelp/>} />
         <Route path="/qualification" element={<QualificationPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/help" element={<HelpPage />} />
