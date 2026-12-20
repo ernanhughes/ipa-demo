@@ -763,9 +763,10 @@ test.describe("IPA Research Assistant - simulated browser API states", () => {
     for (let index = 0; index < 4; index += 1) {
       const image = images.nth(index);
       await expect(image).toHaveJSProperty("complete", true);
+      await expect(image.locator("..")).toHaveAttribute("href", (await image.getAttribute("src"))!);
       expect(
         await image.evaluate((element: HTMLImageElement) => element.naturalWidth),
-      ).toBeGreaterThan(0);
+      ).toBeGreaterThan(1500);
     }
     await expect(page.getByText("Open Advanced Diagnostics in the assistant")).toBeHidden();
     await page.getByText("Diagnostics and qualification").click();
@@ -863,3 +864,61 @@ test.describe("IPA Research Assistant - simulated browser API states", () => {
     );
   });
 });
+
+// Regenerate only on request, against a fresh build. The two browser capability
+// states are simulated. No synthetic answer is displayed in the guide.
+if (process.env.IPA_CAPTURE_GUIDE === "1") {
+  test.describe("Guide captures", () => {
+    test.use({ viewport: { width: 1220, height: 1450 }, deviceScaleFactor: 2 });
+    const output = (name: string) => `public/guide/${name}.png`;
+    async function through(page: Page, selector: string, name: string) {
+      await page.evaluate(() => document.fonts.ready);
+      const end = await page.locator(selector).last().boundingBox();
+      if (!end) throw Error("Missing guide content");
+      await page.screenshot({
+        path: output(name), animations: "disabled", caret: "hide",
+        clip: { x: 0, y: 0, width: 1220, height: Math.ceil(end.y + end.height + 12) },
+      });
+    }
+    test("workspace and evidence", async ({ page }) => {
+      await installMockAI(page, { availability: "downloadable" });
+      await page.goto("./#/workspace");
+      await page.locator(".portable input[type=file]").setInputFiles(
+        "research/ipa-workspace-research-upgraded.json",
+      );
+      await expect(page.locator(".portable > details")).toHaveCount(4);
+      await through(page, ".portable > details", "workspace");
+      await page.getByText("Import as new workspace").click();
+      await expect(page.getByRole("status")).toContainText("Workspace saved");
+      await page.setViewportSize({ width: 840, height: 1250 });
+      const brief = page.locator(".portable > details").last();
+      await brief.locator("summary").first().click();
+      const quote = brief.locator("article").filter({ hasText: "Researcher annotation" }).first();
+      await expect(quote).toContainText("Verified in passage");
+      await page.mouse.move(0, 0);
+      const box = await quote.boundingBox();
+      if (!box) throw Error("Missing verified excerpt");
+      await page.screenshot({
+        path: output("evidence"),
+        clip: { ...box, x: box.x - 16, width: box.width + 32 },
+      });
+    });
+    for (const availability of ["downloadable", "available"] as const) {
+      test(availability, async ({ page }) => {
+        await installMockAI(page, { availability });
+        await seedWorkspace(page);
+        await openAssistant(page);
+        if (availability === "downloadable") {
+          await expect(page.getByRole("button", { name: "Enable AI Assistant" })).toBeVisible();
+          await through(page, ".ai-panel", "assistant-setup");
+        } else {
+          await expect(page.getByText("8 of 8 verified excerpts selected")).toBeVisible();
+          await page.getByRole("textbox", { name: "Ask a question" }).fill(
+            "Which actions address children directly?",
+          );
+          await through(page, ".ai-columns", "assistant-ready");
+        }
+      });
+    }
+  });
+}

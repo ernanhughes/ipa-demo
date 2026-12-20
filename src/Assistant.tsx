@@ -919,6 +919,15 @@ export function Assistant({ library, onStatus }: AssistantProps) {
   );
 }
 
+function GuideImage({ name, alt }: { name: string; alt: string }) {
+  const src = `./guide/${name}.png`;
+  return (
+    <a href={src} target="_blank" rel="noreferrer" aria-label={`Open full-size image in a new tab. ${alt}`}>
+      <img src={src} alt={alt} />
+    </a>
+  );
+}
+
 export function AssistantHelp() {
   return (
     <article className="assistant guide">
@@ -950,8 +959,8 @@ export function AssistantHelp() {
         directly and choose a saved brief there.
       </p>
       <figure>
-        <img
-          src="./guide/workspace.png"
+        <GuideImage
+          name="workspace"
           alt="The Ireland workspace import preview showing four briefs and the choice to import a new copy."
         />
         <figcaption>
@@ -974,13 +983,12 @@ export function AssistantHelp() {
         developer settings are normally needed on a supported device.
       </p>
       <figure>
-        <img
-          src="./guide/assistant-setup.png"
+        <GuideImage
+          name="assistant-setup"
           alt="The assistant setup screen with one Enable AI Assistant button and a note about the one-time model download."
         />
         <figcaption>
-          One obvious activation button when your browser reports that a download
-          is required.
+          Choose Enable AI Assistant to start the one-time download.
         </figcaption>
       </figure>
       <p>
@@ -1000,8 +1008,8 @@ export function AssistantHelp() {
         page link to the original source.
       </p>
       <figure>
-        <img
-          src="./guide/evidence.png"
+        <GuideImage
+          name="evidence"
           alt="A verified Irish policy excerpt with its page link, separate from the researcher’s annotation."
         />
         <figcaption>
@@ -1010,12 +1018,12 @@ export function AssistantHelp() {
         </figcaption>
       </figure>
       <figure>
-        <img
-          src="./guide/assistant-ready.png"
-          alt="The assistant ready screen showing the selected research brief, evidence selection and question box."
+        <GuideImage
+          name="assistant-ready"
+          alt="The AI available screen showing the selected research brief, evidence selection and question box."
         />
         <figcaption>
-          Once the assistant is ready, ask a question about the selected excerpts.
+          Check the number of selected excerpts, then enter your question.
         </figcaption>
       </figure>
       <p>

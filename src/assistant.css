@@ -269,3 +269,18 @@ header.site nav {
     overflow-wrap: anywhere;
   }
 }
+
+.guide figure a {
+  display: block;
+  cursor: zoom-in;
+}
+.guide figure a:hover img,
+.guide figure a:focus-visible img {
+  border-color: var(--navy);
+}
+.guide figure figcaption {
+  margin-top: .6rem;
+  padding-left: .75rem;
+  border-left: 3px solid var(--gold);
+  font-size: 1rem;
+}
