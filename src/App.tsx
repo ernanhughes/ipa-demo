@@ -1,3 +1,5 @@
+import { MAIN_ID, SkipLink, usePageChrome } from "./components/PageChrome";
+import { installScrollRegions } from "./lib/scrollRegions";
 import { Courses, Brand, Landing, RelatedCourse } from "./Courses";
 import fixtureUrl from "../research/ipa-workspace-research-upgraded.json?url";
 import { Portable } from "./Portable";
@@ -213,6 +215,8 @@ function SourceLink({ document, page }: { document: BundleDocument; page?: numbe
 }
 
 function Layout({ children, status }: { children: React.ReactNode; status: AiStatus }) {
+  const main = usePageChrome();
+  useEffect(() => installScrollRegions(), []);
   const links = [
     ["/", "Overview"],
     ["/library", "Library"],
@@ -230,9 +234,10 @@ function Layout({ children, status }: { children: React.ReactNode; status: AiSta
   ];
   return (
     <div className="ipaPublic">
+      <SkipLink />
       <header className="site">
         <Brand />
-        <nav>
+        <nav aria-label="Main">
           {links.map(([to, label]) => (
             <NavLink key={to} to={to} end={to === "/"} className={({ isActive }) => (isActive ? "active" : "")}>
               {label}
@@ -247,7 +252,7 @@ function Layout({ children, status }: { children: React.ReactNode; status: AiSta
           {status}
         </Link>
       </header>
-      <main>{children}</main>
+      <main ref={main} id={MAIN_ID} tabIndex={-1}>{children}</main>
       <footer className="site">
         Compiled from IPA Library public documents. Government of Ireland material
         is re-used under the PSI licence (CC BY 4.0) with attribution. This is an
@@ -326,12 +331,14 @@ function LibraryPage({ library }: { library: LibraryState }) {
       <p><Link to="/courses">Browse IPA courses by discipline</Link></p>
       <div className="card row">
         <input
+          aria-label="Filter by title"
           placeholder="Filter by title…"
           value={filter}
           onChange={(event) => setFilter(event.target.value)}
           style={{ flex: 1, minWidth: 220 }}
         />
         <select
+          aria-label="Collection"
           value={collectionId}
           onChange={(event) =>
             setCollectionId(event.target.value === "" ? "" : Number(event.target.value))

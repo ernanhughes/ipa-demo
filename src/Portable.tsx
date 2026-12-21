@@ -196,7 +196,8 @@ export function Portable({ storageKey, resolve, transfer, compile }: Props) {
         browser. Projects are separate copies.
       </p>
       {error && <p role="alert">{error}</p>}
-      {message && <p role="status">{message}</p>}
+      {/* The live region is always present so the message is announced when it appears (4.1.3). */}
+      <div role="status" aria-live="polite">{message && <p>{message}</p>}</div>
       {preview && (
         <div className="tools">
           <strong>

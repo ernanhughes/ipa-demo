@@ -124,7 +124,7 @@ export function ProjectsPage() {
             onChange={(event) => void importFile(event.target.files?.[0] ?? null)} />
         </label>
       </div>
-      {error && <p className="notice red">{error}</p>}
+      {error && <p role="alert" className="notice red">{error}</p>}
       <div className="list">
         {projects.length === 0 && <p className="muted">No research projects yet. Create one above.</p>}
         {projects.map((project) => (

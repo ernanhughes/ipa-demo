@@ -11,7 +11,8 @@ export default defineConfig({
     // archive instead of the development build.
     command: `node scripts/serve-nested.mjs ${process.env.DEMO_SERVE_DIR || "dist"}`,
     url: "http://127.0.0.1:5299/demos/ipa-library/",
-    reuseExistingServer: true,
+    // Never reuse a running server when testing an extracted archive: it would test the wrong build.
+    reuseExistingServer: !process.env.DEMO_SERVE_DIR,
     timeout: 60_000,
   },
 });
